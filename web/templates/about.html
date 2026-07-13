@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}关于 OBD Test ToolKit{% endblock %}
+{% block content %}
+
+<div class="mx-auto" style="max-width: 780px;">
+
+  {# ================ Hero Card (顶部标题) ================ #}
+  <div class="card shadow-sm mb-4">
+    <div class="card-body p-4">
+      <div class="d-flex align-items-center gap-3">
+        <div style="font-size:3.2rem; line-height:1; flex-shrink:0">🛡️</div>
+        <div class="flex-grow-1">
+          <h4 class="mb-2 fw-bold" style="color:#1e3a8a">OBD Test ToolKit</h4>
+          <div class="mb-2">
+            <span class="badge bg-primary-subtle text-primary-emphasis fw-normal" style="padding:.3rem .7rem; font-size:.85rem">
+              v{{ app_version }}
+            </span>
+          </div>
+          <div class="text-muted small">面向 ISO/SAE 21434 的 OBD-II / UDS 诊断栈渗透测试工具</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {# ================ 作者与联系方式 ================ #}
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-white py-3">
+      <h5 class="mb-0 fw-semibold" style="color:#1e3a8a">作者与联系方式</h5>
+    </div>
+    <div class="card-body p-4">
+      <div class="d-flex gap-4 mb-3">
+        <div style="font-size:3.5rem; line-height:1; flex-shrink:0">👨‍💻</div>
+        <div class="flex-grow-1">
+          <div class="mb-3">{{ author.role }}</div>
+          <div class="mb-3">
+            <a href="{{ author.website_url }}" target="_blank" rel="noopener"
+               class="text-decoration-none fw-semibold" style="font-size:1.05rem">
+              <i class="bi bi-globe text-primary"></i>
+              {{ author.website }}
+            </a>
+          </div>
+          <div class="text-muted">{{ author.note }}</div>
+        </div>
+      </div>
+      <hr class="my-3">
+      <div class="small text-muted">
+        本工具基于 TSMaster MiniProgram (C++ 脚本 SDK) 与开源库 (Flask / Jinja2 / Bootstrap) 构建,
+        遵循各自原始开源协议. 工具本身供项目内部安全评估使用, 不提供商业支持授权.
+      </div>
+    </div>
+  </div>
+
+  {# ================ 项目背景 ================ #}
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-white py-3">
+      <h5 class="mb-0 fw-semibold" style="color:#1e3a8a">项目背景</h5>
+    </div>
+    <div class="card-body p-4">
+      <p>
+        <strong>ISO/SAE 21434《道路车辆 — 网络安全工程》</strong>要求主机厂和供应商在
+        整个产品生命周期内持续开展网络安全活动, 其中包括对车载 ECU 诊断栈的
+        <strong>渗透测试 (Penetration Testing)</strong> 与安全评估.
+      </p>
+      <p>
+        <strong>OBD-II 接口</strong>是所有量产乘用车法规强制提供的通用入口,
+        其上运行的 <strong>UDS (ISO 14229)</strong> 诊断协议承担诊断/编程/数据读取的所有职责.
+        攻击者接触到 OBD 接口后, 可通过 UDS 服务读取敏感数据 (VIN / 校准 / seed) 、覆盖 ECU 内存、
+        甚至刷写固件, 是车联网安全的核心攻击面.
+      </p>
+      <p>
+        传统渗透测试普遍存在<strong>流程零散、判定主观、报告不一致</strong>的问题 ——
+        不同测试员对同一辆车得出不同结论, 不同车型的报告无法横向对比,
+        导致安全评估质量高度依赖个人经验.
+      </p>
+      <p>
+        <strong>OBD Test ToolKit</strong> 的目标是为汽车安全团队提供一套
+        <strong>自托管、免许可费、开箱即用</strong>的诊断栈渗透测试工具,
+        将主流 UDS 探测方法整合到统一的 12 阶段流水线, 输出符合 21434 审计要求的结构化评估报告.
+      </p>
+
+      <hr class="my-4">
+
+      <h6 class="fw-semibold mb-3" style="color:#1e3a8a">核心特性</h6>
+      <ul class="mb-0" style="line-height:2">
+        <li><strong>12 阶段结构化流程</strong> — 从拓扑发现到 Fuzz, 依赖锁定, 无遗漏</li>
+        <li><strong>三段架构</strong> — TSMaster C++ 脚本 (发帧) + Python parser (解析) + Flask Web UI (可视化)</li>
+        <li><strong>红线保护</strong> — SID / DID / Routine / 内存范围 黑名单, 各 phase 自动跳过越界探测</li>
+        <li><strong>双日志格式</strong> — txt 供人类阅读, BLF 供 TSMaster / CANoe 回放</li>
+        <li><strong>正式 HTML 报告</strong> — 自包含 CSS, 可直接分发, 打印友好</li>
+        <li><strong>知识中心</strong> — 每 phase 内联帮助 + UDS 术语总索引</li>
+        <li><strong>离线运行</strong> — 本地单用户, 部署机可无外网, 隐私安全</li>
+      </ul>
+    </div>
+  </div>
+
+  {# ================ 版本更新记录 ================ #}
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-white py-3">
+      <h5 class="mb-0 fw-semibold" style="color:#1e3a8a">版本更新记录</h5>
+    </div>
+    <div class="card-body p-4">
+      {% for rel in changelog %}
+      <div class="mb-4 {% if not loop.last %}pb-4 border-bottom{% endif %}">
+        <div class="d-flex justify-content-between align-items-baseline mb-3">
+          <h6 class="mb-0 fw-semibold">
+            <span class="badge {% if loop.first %}bg-primary{% else %}bg-secondary{% endif %} fs-6" style="padding:.4rem .8rem">
+              v{{ rel.version }}
+            </span>
+            {% if loop.first %}
+            <span class="badge bg-success-subtle text-success-emphasis ms-2" style="padding:.3rem .6rem">当前版本</span>
+            {% endif %}
+          </h6>
+          <small class="text-muted">{{ rel.date }}</small>
+        </div>
+        <ul class="mb-0" style="line-height:1.9">
+          {% for h in rel.highlights %}
+          <li>{{ h }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

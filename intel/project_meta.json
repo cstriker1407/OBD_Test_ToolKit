@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "project_id": "demo_oem_1.0.1",
+  "project_name": "DEMO CAR OBD测试",
+  "version": "2026.01",
+  "test_date": "2026-06-26",
+  "tester": "常城",
+  "vehicle_type_redacted": "demo_Vxx",
+  "obd_interface": {
+    "baudrate_kbps": 500,
+    "channel": 1
+  },
+  "notes": "黑盒模式测试"
+}

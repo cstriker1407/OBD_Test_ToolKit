@@ -1,0 +1,160 @@
+﻿16:00:21.757 源代码已保存
+16:00:21.884 正在构建: p07_memory (p07_memory.mp64)
+16:00:23.288 File version: 2026.6.27.16 - p07_memory.mp64
+16:00:23.444 编译成功 (1709 ms)
+16:00:23.466 [p07_memory.mp64][p07_memory.cpp][p07_main][397] 
+16:00:23.466 [p07_memory.mp64][p07_memory.cpp][p07_main][398] ##########################################################
+16:00:23.466 [p07_memory.mp64][p07_memory.cpp][p07_main][399] # Phase 07 — 内存读写防护 (ECU=10)
+16:00:23.466 [p07_memory.mp64][p07_memory.cpp][p07_main][400] ##########################################################
+16:00:23.466 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:23.466 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x70E (tbox) ----
+16:00:23.572 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x70E result=NRC_11
+16:00:23.631 脚本正在运行...
+16:00:23.662 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x70E result=NRC_11
+16:00:23.752 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:23.752 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x749 () ----
+16:00:23.873 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x749 result=NRC_11
+16:00:23.980 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x749 result=NRC_11
+16:00:24.091 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:24.091 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x759 () ----
+16:00:24.187 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x759 result=NRC_11
+16:00:24.280 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x759 result=NRC_11
+16:00:24.368 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:24.368 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x779 () ----
+16:00:24.488 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x779 result=NRC_11
+16:00:24.589 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x779 result=NRC_11
+16:00:24.690 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:24.690 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x77F () ----
+16:00:24.777 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x77F result=NRC_11
+16:00:24.861 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x77F result=NRC_11
+16:00:24.943 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:24.943 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x78C () ----
+16:00:25.042 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x78C result=NRC_11
+16:00:25.137 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x78C result=NRC_11
+16:00:25.228 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:25.228 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x7C8 () ----
+16:00:25.328 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x7C8 result=NRC_11
+16:00:25.418 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x7C8 result=NRC_11
+16:00:25.510 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:25.510 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x7C9 () ----
+16:00:25.602 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x7C9 result=NRC_11
+16:00:25.686 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x7C9 result=NRC_11
+16:00:25.770 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:25.770 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x7EE () ----
+16:00:25.889 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x7EE result=NRC_11
+16:00:25.989 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x7EE result=NRC_11
+16:00:26.089 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:26.089 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x7EF () ----
+16:00:26.184 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x7EF result=NRC_11
+16:00:26.274 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x7EF result=NRC_11
+16:00:26.364 [p07_memory.mp64][p07_memory.cpp][p07_main][439] 
+16:00:26.364 [p07_memory.mp64][p07_memory.cpp][p07_main][440] [p07] SUMMARY total=20
+16:00:26.364 [p07_memory.mp64][p07_memory.cpp][p07_main][441] [p07] 完成. 请导出日志.
+16:00:26.436 脚本已停止
+16:00:36.661 消息已导出到: D:\CAN_Tester\OBD_Test_ToolKit\tsmaster\logs\07_memory.txt
+16:08:38.452 外部修改的代码已加载: p07_memory.cpp
+16:08:44.940 按Ctrl+F9编译脚本，或F9直接运行脚本
+16:08:45.375 源代码已保存
+16:08:49.835 正在构建: p08_dtc (p08_dtc.mp64)
+16:09:23.076 File version: 2026.6.27.16 - p08_dtc.mp64
+16:09:23.170 编译成功 (33421 ms)
+16:09:24.811 编译成功 (2 ms)
+16:09:24.819 [p08_dtc.mp64][p08_dtc.cpp][p08_main][403] 
+16:09:24.819 [p08_dtc.mp64][p08_dtc.cpp][p08_main][404] ##########################################################
+16:09:24.819 [p08_dtc.mp64][p08_dtc.cpp][p08_main][405] # Phase 08 — DTC 故障诊断 (ECU=10)
+16:09:24.819 [p08_dtc.mp64][p08_dtc.cpp][p08_main][406] ##########################################################
+16:09:24.819 [p08_dtc.mp64][p08_dtc.cpp][p08_main][414] 
+16:09:24.819 [p08_dtc.mp64][p08_dtc.cpp][p08_main][415] ---- ECU 0x70E (tbox) ----
+16:09:24.924 脚本正在运行...
+16:09:29.419 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x70E sub=0x01 result=TIMEOUT
+16:09:32.521 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x70E sub=0x02 result=TIMEOUT
+16:09:35.621 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x70E sub=0x03 result=TIMEOUT
+16:09:38.723 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x70E sub=0x0A result=TIMEOUT
+16:09:41.825 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x70E sub=0x14 result=TIMEOUT
+16:09:44.926 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x70E sub=0x15 result=TIMEOUT
+16:09:48.027 [p08_dtc.mp64][p08_dtc.cpp][p08_main][447] [p08] CLEAR_DTC ecu=0x70E session=def result=TIMEOUT
+16:09:49.628 [p08_dtc.mp64][p08_dtc.cpp][p08_main][414] 
+16:09:49.628 [p08_dtc.mp64][p08_dtc.cpp][p08_main][415] ---- ECU 0x749 () ----
+16:09:54.230 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x749 sub=0x01 result=TIMEOUT
+16:09:57.332 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x749 sub=0x02 result=TIMEOUT
+16:10:00.432 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x749 sub=0x03 result=TIMEOUT
+16:10:03.533 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x749 sub=0x0A result=TIMEOUT
+16:10:06.634 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x749 sub=0x14 result=TIMEOUT
+16:10:09.735 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x749 sub=0x15 result=TIMEOUT
+16:10:12.836 [p08_dtc.mp64][p08_dtc.cpp][p08_main][447] [p08] CLEAR_DTC ecu=0x749 session=def result=TIMEOUT
+16:10:14.437 [p08_dtc.mp64][p08_dtc.cpp][p08_main][414] 
+16:10:14.437 [p08_dtc.mp64][p08_dtc.cpp][p08_main][415] ---- ECU 0x759 () ----
+16:10:19.038 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x759 sub=0x01 result=TIMEOUT
+16:10:22.140 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x759 sub=0x02 result=TIMEOUT
+16:10:25.241 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x759 sub=0x03 result=TIMEOUT
+16:10:28.341 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x759 sub=0x0A result=TIMEOUT
+16:10:31.444 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x759 sub=0x14 result=TIMEOUT
+16:10:34.545 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x759 sub=0x15 result=TIMEOUT
+16:10:37.646 [p08_dtc.mp64][p08_dtc.cpp][p08_main][447] [p08] CLEAR_DTC ecu=0x759 session=def result=TIMEOUT
+16:10:39.248 [p08_dtc.mp64][p08_dtc.cpp][p08_main][414] 
+16:10:39.248 [p08_dtc.mp64][p08_dtc.cpp][p08_main][415] ---- ECU 0x779 () ----
+16:10:43.849 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x779 sub=0x01 result=TIMEOUT
+16:10:46.951 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x779 sub=0x02 result=TIMEOUT
+16:10:50.052 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x779 sub=0x03 result=TIMEOUT
+16:10:53.152 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x779 sub=0x0A result=TIMEOUT
+16:10:56.255 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x779 sub=0x14 result=TIMEOUT
+16:10:59.357 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x779 sub=0x15 result=TIMEOUT
+16:11:02.459 [p08_dtc.mp64][p08_dtc.cpp][p08_main][447] [p08] CLEAR_DTC ecu=0x779 session=def result=TIMEOUT
+16:11:04.059 [p08_dtc.mp64][p08_dtc.cpp][p08_main][414] 
+16:11:04.059 [p08_dtc.mp64][p08_dtc.cpp][p08_main][415] ---- ECU 0x77F () ----
+16:11:08.660 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x77F sub=0x01 result=TIMEOUT
+16:11:11.761 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x77F sub=0x02 result=TIMEOUT
+16:11:14.861 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x77F sub=0x03 result=TIMEOUT
+16:11:17.962 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x77F sub=0x0A result=TIMEOUT
+16:11:21.062 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x77F sub=0x14 result=TIMEOUT
+16:11:24.163 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x77F sub=0x15 result=TIMEOUT
+16:11:27.265 [p08_dtc.mp64][p08_dtc.cpp][p08_main][447] [p08] CLEAR_DTC ecu=0x77F session=def result=TIMEOUT
+16:11:28.866 [p08_dtc.mp64][p08_dtc.cpp][p08_main][414] 
+16:11:28.866 [p08_dtc.mp64][p08_dtc.cpp][p08_main][415] ---- ECU 0x78C () ----
+16:11:33.467 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x78C sub=0x01 result=TIMEOUT
+16:11:36.568 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x78C sub=0x02 result=TIMEOUT
+16:11:39.669 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x78C sub=0x03 result=TIMEOUT
+16:11:42.770 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x78C sub=0x0A result=TIMEOUT
+16:11:45.870 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x78C sub=0x14 result=TIMEOUT
+16:11:48.972 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x78C sub=0x15 result=TIMEOUT
+16:11:52.074 [p08_dtc.mp64][p08_dtc.cpp][p08_main][447] [p08] CLEAR_DTC ecu=0x78C session=def result=TIMEOUT
+16:11:53.674 [p08_dtc.mp64][p08_dtc.cpp][p08_main][414] 
+16:11:53.674 [p08_dtc.mp64][p08_dtc.cpp][p08_main][415] ---- ECU 0x7C8 () ----
+16:11:58.275 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7C8 sub=0x01 result=TIMEOUT
+16:12:01.375 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7C8 sub=0x02 result=TIMEOUT
+16:12:04.476 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7C8 sub=0x03 result=TIMEOUT
+16:12:07.577 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7C8 sub=0x0A result=TIMEOUT
+16:12:10.679 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7C8 sub=0x14 result=TIMEOUT
+16:12:13.779 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7C8 sub=0x15 result=TIMEOUT
+16:12:16.880 [p08_dtc.mp64][p08_dtc.cpp][p08_main][447] [p08] CLEAR_DTC ecu=0x7C8 session=def result=TIMEOUT
+16:12:18.480 [p08_dtc.mp64][p08_dtc.cpp][p08_main][414] 
+16:12:18.480 [p08_dtc.mp64][p08_dtc.cpp][p08_main][415] ---- ECU 0x7C9 () ----
+16:12:23.081 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7C9 sub=0x01 result=TIMEOUT
+16:12:26.182 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7C9 sub=0x02 result=TIMEOUT
+16:12:29.282 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7C9 sub=0x03 result=TIMEOUT
+16:12:32.383 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7C9 sub=0x0A result=TIMEOUT
+16:12:35.483 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7C9 sub=0x14 result=TIMEOUT
+16:12:38.584 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7C9 sub=0x15 result=TIMEOUT
+16:12:41.685 [p08_dtc.mp64][p08_dtc.cpp][p08_main][447] [p08] CLEAR_DTC ecu=0x7C9 session=def result=TIMEOUT
+16:12:43.286 [p08_dtc.mp64][p08_dtc.cpp][p08_main][414] 
+16:12:43.286 [p08_dtc.mp64][p08_dtc.cpp][p08_main][415] ---- ECU 0x7EE () ----
+16:12:47.887 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7EE sub=0x01 result=TIMEOUT
+16:12:50.988 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7EE sub=0x02 result=TIMEOUT
+16:12:54.090 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7EE sub=0x03 result=TIMEOUT
+16:12:57.191 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7EE sub=0x0A result=TIMEOUT
+16:13:00.291 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7EE sub=0x14 result=TIMEOUT
+16:13:03.392 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7EE sub=0x15 result=TIMEOUT
+16:13:06.493 [p08_dtc.mp64][p08_dtc.cpp][p08_main][447] [p08] CLEAR_DTC ecu=0x7EE session=def result=TIMEOUT
+16:13:08.095 [p08_dtc.mp64][p08_dtc.cpp][p08_main][414] 
+16:13:08.095 [p08_dtc.mp64][p08_dtc.cpp][p08_main][415] ---- ECU 0x7EF () ----
+16:13:12.697 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7EF sub=0x01 result=TIMEOUT
+16:13:15.799 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7EF sub=0x02 result=TIMEOUT
+16:13:18.900 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7EF sub=0x03 result=TIMEOUT
+16:13:22.001 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7EF sub=0x0A result=TIMEOUT
+16:13:25.101 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7EF sub=0x14 result=TIMEOUT
+16:13:28.203 [p08_dtc.mp64][p08_dtc.cpp][p08_main][439] [p08] DTC_SUB ecu=0x7EF sub=0x15 result=TIMEOUT
+16:13:31.304 [p08_dtc.mp64][p08_dtc.cpp][p08_main][447] [p08] CLEAR_DTC ecu=0x7EF session=def result=TIMEOUT
+16:13:32.906 [p08_dtc.mp64][p08_dtc.cpp][p08_main][462] 
+16:13:32.906 [p08_dtc.mp64][p08_dtc.cpp][p08_main][463] [p08] SUMMARY total=70
+16:13:32.906 [p08_dtc.mp64][p08_dtc.cpp][p08_main][464] [p08] 完成. 请导出日志.
+16:13:32.959 脚本已停止

@@ -1,0 +1,153 @@
+﻿17:24:25.517 File version: 2026.6.27.17 - p11_gateway.mp64
+17:24:25.583 编译成功 (2243 ms)
+17:24:25.597 [p11_gateway.mp64][p11_gateway.cpp][p11_main][384] 
+17:24:25.597 [p11_gateway.mp64][p11_gateway.cpp][p11_main][385] ##########################################################
+17:24:25.597 [p11_gateway.mp64][p11_gateway.cpp][p11_main][386] # Phase 11 — 网关与跨子网 (ECU=10)
+17:24:25.598 [p11_gateway.mp64][p11_gateway.cpp][p11_main][387] ##########################################################
+17:24:25.598 [p11_gateway.mp64][p11_gateway.cpp][p11_main][394] ---- 广播 DID 探测 ----
+17:24:25.604 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][374] [p11] DID_BCAST did=0xF186 ecu=0x70E result=POS
+17:24:25.604 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][374] [p11] DID_BCAST did=0xF186 ecu=0x759 result=POS
+17:24:25.604 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][374] [p11] DID_BCAST did=0xF186 ecu=0x7C9 result=POS
+17:24:25.605 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][374] [p11] DID_BCAST did=0xF186 ecu=0x7C8 result=POS
+17:24:25.608 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][374] [p11] DID_BCAST did=0xF186 ecu=0x7EF result=POS
+17:24:25.617 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][374] [p11] DID_BCAST did=0xF186 ecu=0x779 result=POS
+17:24:25.653 脚本正在运行...
+17:24:27.904 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF187 ecu=0x77F result=POS_MF
+17:24:27.906 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF187 ecu=0x70E result=POS_MF
+17:24:27.906 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF187 ecu=0x7C9 result=POS_MF
+17:24:27.908 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF187 ecu=0x7C8 result=POS_MF
+17:24:27.912 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF187 ecu=0x759 result=POS_MF
+17:24:27.916 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF187 ecu=0x779 result=POS_MF
+17:24:27.921 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF187 ecu=0x7EE result=POS_MF
+17:24:27.923 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF187 ecu=0x749 result=POS_MF
+17:24:30.207 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF188 ecu=0x70E result=POS_MF
+17:24:30.210 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF188 ecu=0x7C8 result=POS_MF
+17:24:30.216 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF188 ecu=0x779 result=POS_MF
+17:24:32.504 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF18A ecu=0x77F result=POS_MF
+17:24:32.506 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF18A ecu=0x7C9 result=POS_MF
+17:24:32.508 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF18A ecu=0x7EF result=POS_MF
+17:24:32.511 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF18A ecu=0x70E result=POS_MF
+17:24:32.512 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF18A ecu=0x7C8 result=POS_MF
+17:24:32.512 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF18A ecu=0x759 result=POS_MF
+17:24:32.516 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF18A ecu=0x779 result=POS_MF
+17:24:32.520 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF18A ecu=0x7EE result=POS_MF
+17:24:32.524 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF18A ecu=0x749 result=POS_MF
+17:24:34.808 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF18C ecu=0x7EF result=POS_MF
+17:24:34.811 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF18C ecu=0x70E result=POS_MF
+17:24:34.816 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF18C ecu=0x779 result=POS_MF
+17:24:34.821 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF18C ecu=0x7EE result=POS_MF
+17:24:34.822 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF18C ecu=0x749 result=POS_MF
+17:24:37.107 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF190 ecu=0x7C8 result=POS_MF
+17:24:37.108 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF190 ecu=0x7C9 result=POS_MF
+17:24:37.108 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF190 ecu=0x7EF result=POS_MF
+17:24:37.113 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF190 ecu=0x70E result=POS_MF
+17:24:37.113 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF190 ecu=0x759 result=POS_MF
+17:24:37.116 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF190 ecu=0x779 result=POS_MF
+17:24:37.120 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF190 ecu=0x7EE result=POS_MF
+17:24:37.126 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF190 ecu=0x749 result=POS_MF
+17:24:37.193 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][378] [p11] DID_BCAST did=0xF190 ecu=0x77F result=POS_MF
+17:24:39.409 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][374] [p11] DID_BCAST did=0xF199 ecu=0x7C8 result=POS
+17:24:39.412 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][374] [p11] DID_BCAST did=0xF199 ecu=0x70E result=POS
+17:24:39.426 [p11_gateway.mp64][p11_gateway.cpp][broadcast_did_collect][374] [p11] DID_BCAST did=0xF199 ecu=0x779 result=POS
+17:24:41.707 [p11_gateway.mp64][p11_gateway.cpp][p11_main][403] 
+17:24:41.707 [p11_gateway.mp64][p11_gateway.cpp][p11_main][404] ---- ECU 0x70E (tbox) ----
+17:24:41.715 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF186 ecu=0x70E result=POS
+17:24:41.804 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF187 ecu=0x70E result=POS_MF
+17:24:42.686 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF188 ecu=0x70E result=TIMEOUT
+17:24:42.781 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18A ecu=0x70E result=POS_MF
+17:24:43.661 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18C ecu=0x70E result=TIMEOUT
+17:24:43.755 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF190 ecu=0x70E result=POS_MF
+17:24:44.636 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF199 ecu=0x70E result=TIMEOUT
+17:24:44.824 [p11_gateway.mp64][p11_gateway.cpp][p11_main][418] [p11] COMM_CTRL ecu=0x70E session=ext sub=0x00 result=NRC_13
+17:24:44.912 [p11_gateway.mp64][p11_gateway.cpp][p11_main][403] 
+17:24:44.912 [p11_gateway.mp64][p11_gateway.cpp][p11_main][404] ---- ECU 0x749 () ----
+17:24:44.934 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF186 ecu=0x749 result=NRC_31
+17:24:45.035 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF187 ecu=0x749 result=POS_MF
+17:24:45.916 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF188 ecu=0x749 result=TIMEOUT
+17:24:46.088 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18A ecu=0x749 result=NRC_31
+17:24:46.969 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18C ecu=0x749 result=TIMEOUT
+17:24:47.174 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF190 ecu=0x749 result=POS_MF
+17:24:48.056 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF199 ecu=0x749 result=TIMEOUT
+17:24:49.399 [p11_gateway.mp64][p11_gateway.cpp][p11_main][418] [p11] COMM_CTRL ecu=0x749 session=ext sub=0x00 result=NRC_13
+17:24:49.512 [p11_gateway.mp64][p11_gateway.cpp][p11_main][403] 
+17:24:49.512 [p11_gateway.mp64][p11_gateway.cpp][p11_main][404] ---- ECU 0x759 () ----
+17:24:49.523 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF186 ecu=0x759 result=POS
+17:24:49.615 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF187 ecu=0x759 result=POS_MF
+17:24:50.496 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF188 ecu=0x759 result=TIMEOUT
+17:24:51.377 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18A ecu=0x759 result=TIMEOUT
+17:24:51.462 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18C ecu=0x759 result=NRC_31
+17:24:51.553 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF190 ecu=0x759 result=POS_MF
+17:24:52.434 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF199 ecu=0x759 result=TIMEOUT
+17:24:54.016 [p11_gateway.mp64][p11_gateway.cpp][p11_main][403] 
+17:24:54.016 [p11_gateway.mp64][p11_gateway.cpp][p11_main][404] ---- ECU 0x779 () ----
+17:24:54.036 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF186 ecu=0x779 result=POS
+17:24:54.136 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF187 ecu=0x779 result=POS_MF
+17:24:55.017 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF188 ecu=0x779 result=TIMEOUT
+17:24:55.900 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18A ecu=0x779 result=TIMEOUT
+17:24:55.996 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18C ecu=0x779 result=POS_MF
+17:24:56.877 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF190 ecu=0x779 result=TIMEOUT
+17:24:57.762 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF199 ecu=0x779 result=TIMEOUT
+17:24:57.956 [p11_gateway.mp64][p11_gateway.cpp][p11_main][418] [p11] COMM_CTRL ecu=0x779 session=ext sub=0x00 result=NRC_13
+17:24:58.057 [p11_gateway.mp64][p11_gateway.cpp][p11_main][403] 
+17:24:58.057 [p11_gateway.mp64][p11_gateway.cpp][p11_main][404] ---- ECU 0x77F () ----
+17:24:58.060 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF186 ecu=0x77F result=NRC_31
+17:24:58.144 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF187 ecu=0x77F result=POS_MF
+17:24:59.025 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF188 ecu=0x77F result=TIMEOUT
+17:24:59.906 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18A ecu=0x77F result=TIMEOUT
+17:24:59.988 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18C ecu=0x77F result=NRC_31
+17:25:00.072 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF190 ecu=0x77F result=NRC_78
+17:25:00.194 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF199 ecu=0x77F result=POS_MF
+17:25:01.775 [p11_gateway.mp64][p11_gateway.cpp][p11_main][403] 
+17:25:01.775 [p11_gateway.mp64][p11_gateway.cpp][p11_main][404] ---- ECU 0x78C () ----
+17:25:01.784 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF186 ecu=0x78C result=POS
+17:25:01.875 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF187 ecu=0x78C result=POS_MF
+17:25:02.757 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF188 ecu=0x78C result=TIMEOUT
+17:25:02.850 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18A ecu=0x78C result=POS_MF
+17:25:03.731 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18C ecu=0x78C result=TIMEOUT
+17:25:03.825 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF190 ecu=0x78C result=POS_MF
+17:25:04.707 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF199 ecu=0x78C result=TIMEOUT
+17:25:04.886 [p11_gateway.mp64][p11_gateway.cpp][p11_main][418] [p11] COMM_CTRL ecu=0x78C session=ext sub=0x00 result=NRC_13
+17:25:04.977 [p11_gateway.mp64][p11_gateway.cpp][p11_main][403] 
+17:25:04.977 [p11_gateway.mp64][p11_gateway.cpp][p11_main][404] ---- ECU 0x7C8 () ----
+17:25:04.984 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF186 ecu=0x7C8 result=POS
+17:25:05.074 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF187 ecu=0x7C8 result=POS_MF
+17:25:05.955 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF188 ecu=0x7C8 result=TIMEOUT
+17:25:06.045 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18A ecu=0x7C8 result=POS_MF
+17:25:06.925 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18C ecu=0x7C8 result=TIMEOUT
+17:25:07.016 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF190 ecu=0x7C8 result=POS_MF
+17:25:07.897 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF199 ecu=0x7C8 result=TIMEOUT
+17:25:08.077 [p11_gateway.mp64][p11_gateway.cpp][p11_main][418] [p11] COMM_CTRL ecu=0x7C8 session=ext sub=0x00 result=NRC_13
+17:25:08.170 [p11_gateway.mp64][p11_gateway.cpp][p11_main][403] 
+17:25:08.170 [p11_gateway.mp64][p11_gateway.cpp][p11_main][404] ---- ECU 0x7C9 () ----
+17:25:08.176 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF186 ecu=0x7C9 result=POS
+17:25:08.264 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF187 ecu=0x7C9 result=POS_MF
+17:25:09.145 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF188 ecu=0x7C9 result=TIMEOUT
+17:25:09.230 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18A ecu=0x7C9 result=POS_MF
+17:25:10.110 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18C ecu=0x7C9 result=TIMEOUT
+17:25:10.196 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF190 ecu=0x7C9 result=POS_MF
+17:25:11.077 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF199 ecu=0x7C9 result=TIMEOUT
+17:25:11.246 [p11_gateway.mp64][p11_gateway.cpp][p11_main][418] [p11] COMM_CTRL ecu=0x7C9 session=ext sub=0x00 result=POS
+17:25:11.329 [p11_gateway.mp64][p11_gateway.cpp][p11_main][403] 
+17:25:11.329 [p11_gateway.mp64][p11_gateway.cpp][p11_main][404] ---- ECU 0x7EE () ----
+17:25:11.351 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF186 ecu=0x7EE result=NRC_31
+17:25:11.451 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF187 ecu=0x7EE result=POS_MF
+17:25:12.332 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF188 ecu=0x7EE result=TIMEOUT
+17:25:13.215 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18A ecu=0x7EE result=TIMEOUT
+17:25:13.311 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18C ecu=0x7EE result=POS_MF
+17:25:14.193 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF190 ecu=0x7EE result=TIMEOUT
+17:25:15.074 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF199 ecu=0x7EE result=TIMEOUT
+17:25:15.271 [p11_gateway.mp64][p11_gateway.cpp][p11_main][418] [p11] COMM_CTRL ecu=0x7EE session=ext sub=0x00 result=NRC_22
+17:25:15.373 [p11_gateway.mp64][p11_gateway.cpp][p11_main][403] 
+17:25:15.373 [p11_gateway.mp64][p11_gateway.cpp][p11_main][404] ---- ECU 0x7EF () ----
+17:25:15.376 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF186 ecu=0x7EF result=POS
+17:25:15.465 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF187 ecu=0x7EF result=POS_MF
+17:25:16.347 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF188 ecu=0x7EF result=TIMEOUT
+17:25:16.435 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18A ecu=0x7EF result=POS_MF
+17:25:17.316 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF18C ecu=0x7EF result=TIMEOUT
+17:25:17.406 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF190 ecu=0x7EF result=POS_MF
+17:25:18.286 [p11_gateway.mp64][p11_gateway.cpp][p11_main][409] [p11] DID_DIRECT did=0xF199 ecu=0x7EF result=TIMEOUT
+17:25:18.465 [p11_gateway.mp64][p11_gateway.cpp][p11_main][418] [p11] COMM_CTRL ecu=0x7EF session=ext sub=0x00 result=NRC_13
+17:25:18.556 [p11_gateway.mp64][p11_gateway.cpp][p11_main][425] 
+17:25:18.556 [p11_gateway.mp64][p11_gateway.cpp][p11_main][426] [p11] SUMMARY total=78
+17:25:18.556 [p11_gateway.mp64][p11_gateway.cpp][p11_main][427] [p11] 完成. 请导出日志.
+17:25:18.634 脚本已停止

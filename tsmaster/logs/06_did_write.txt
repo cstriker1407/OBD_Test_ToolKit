@@ -1,0 +1,376 @@
+﻿15:49:42.577 外部修改的代码已加载: p05_did_read.cpp
+15:49:44.438 源代码已保存
+15:49:44.544 正在构建: p05_did_read (p05_did_read.mp64)
+15:49:45.926 File version: 2026.6.27.15 - p05_did_read.mp64
+15:49:46.089 编译成功 (1690 ms)
+15:49:48.595 外部修改的代码已加载: p04_secaccess.cpp
+15:49:50.105 源代码已保存
+15:49:50.206 正在构建: p04_secaccess (p04_secaccess.mp64)
+15:49:51.584 File version: 2026.6.27.15 - p04_secaccess.mp64
+15:49:51.657 编译成功 (1613 ms)
+15:49:56.152 编译成功 (1 ms)
+15:49:56.158 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][371] 
+15:49:56.158 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][372] ##########################################################
+15:49:56.158 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][373] # Phase 04 — SecAccess 安全访问 (ECU=10)
+15:49:56.158 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][374] ##########################################################
+15:49:56.158 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:49:56.158 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x70E (tbox) ----
+15:49:56.212 脚本正在运行...
+15:49:57.868 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][432] [p04] LEVEL_PROBE ecu=0x70E level=0x01 result=TIMEOUT
+15:49:58.880 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x03 result=NRC_12
+15:49:59.887 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x05 result=NRC_12
+15:50:00.900 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x07 result=NRC_12
+15:50:01.904 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x09 result=NRC_12
+15:50:02.910 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x0B result=NRC_12
+15:50:03.919 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x11 result=NRC_12
+15:50:04.930 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x21 result=NRC_12
+15:50:05.935 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x41 result=NRC_12
+15:50:06.939 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x61 result=NRC_12
+15:50:08.148 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:50:08.148 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x749 () ----
+15:50:08.383 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][403] [p04] LEVEL_PROBE ecu=0x749 level=0x01 result=POS seed_len=4
+15:50:08.383 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=0 hex=374AAC6E
+15:50:09.400 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=1 hex=09D59D53
+15:50:10.420 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=2 hex=583CA04C
+15:50:11.438 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=3 hex=3A3B84B4
+15:50:12.454 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=4 hex=12A5DB8C
+15:50:13.470 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=5 hex=0C4ACC68
+15:50:14.487 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=6 hex=150D41BF
+15:50:15.507 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=7 hex=262146F6
+15:50:16.524 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x03 result=NRC_12
+15:50:17.541 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x05 result=NRC_12
+15:50:18.557 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x07 result=NRC_12
+15:50:19.573 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x09 result=NRC_12
+15:50:20.592 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x0B result=NRC_12
+15:50:21.613 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x11 result=NRC_12
+15:50:22.628 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x21 result=NRC_12
+15:50:23.648 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x41 result=NRC_12
+15:50:24.673 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x61 result=NRC_12
+15:50:25.889 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:50:25.889 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x759 () ----
+15:50:27.601 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][432] [p04] LEVEL_PROBE ecu=0x759 level=0x01 result=TIMEOUT
+15:50:28.611 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x03 result=NRC_12
+15:50:29.620 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x05 result=NRC_12
+15:50:30.630 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x07 result=NRC_12
+15:50:31.640 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x09 result=NRC_12
+15:50:32.080 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x0B result=NRC_12
+15:50:32.092 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x11 result=NRC_12
+15:50:32.100 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x21 result=NRC_12
+15:50:32.111 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x41 result=NRC_12
+15:50:32.120 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x61 result=NRC_12
+15:50:32.130 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:50:32.131 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x779 () ----
+15:50:33.648 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][432] [p04] LEVEL_PROBE ecu=0x779 level=0x01 result=TIMEOUT
+15:50:33.668 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x03 result=NRC_12
+15:50:33.688 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x05 result=NRC_12
+15:50:33.708 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x07 result=NRC_12
+15:50:33.728 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x09 result=NRC_12
+15:50:33.747 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x0B result=NRC_12
+15:50:33.768 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x11 result=NRC_12
+15:50:33.788 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x21 result=NRC_12
+15:50:33.807 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x41 result=NRC_12
+15:50:33.828 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x61 result=NRC_12
+15:50:33.848 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:50:33.848 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x77F () ----
+15:50:33.852 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x77F level=0x01 result=NRC_36
+15:50:33.852 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][428] [p04] LOCKOUT_DETECTED ecu=0x77F nrc=0x36
+15:50:33.854 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:50:33.854 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x78C () ----
+15:50:35.364 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][432] [p04] LEVEL_PROBE ecu=0x78C level=0x01 result=TIMEOUT
+15:50:35.375 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x03 result=NRC_12
+15:50:35.385 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x05 result=NRC_12
+15:50:35.395 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x07 result=NRC_12
+15:50:35.405 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x09 result=NRC_12
+15:50:35.415 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x0B result=NRC_12
+15:50:35.425 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x11 result=NRC_12
+15:50:35.435 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x21 result=NRC_12
+15:50:35.445 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x41 result=NRC_12
+15:50:35.460 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x61 result=NRC_37
+15:50:35.460 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][428] [p04] LOCKOUT_DETECTED ecu=0x78C nrc=0x37
+15:50:35.470 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:50:35.470 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x7C8 () ----
+15:50:36.976 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][432] [p04] LEVEL_PROBE ecu=0x7C8 level=0x01 result=TIMEOUT
+15:50:36.987 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x03 result=NRC_12
+15:50:36.997 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x05 result=NRC_12
+15:50:37.007 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x07 result=NRC_12
+15:50:37.017 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x09 result=NRC_12
+15:50:37.027 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x0B result=NRC_12
+15:50:37.037 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x11 result=NRC_12
+15:50:37.047 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x21 result=NRC_12
+15:50:37.057 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x41 result=NRC_12
+15:50:37.067 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x61 result=NRC_7E
+15:50:37.077 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:50:37.077 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x7C9 () ----
+15:50:37.087 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][403] [p04] LEVEL_PROBE ecu=0x7C9 level=0x01 result=POS seed_len=4
+15:50:37.087 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=0 hex=0109AD1C
+15:50:37.091 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=1 hex=0109AD20
+15:50:37.094 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=2 hex=0109AD25
+15:50:37.100 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=3 hex=0109AD2B
+15:50:37.107 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=4 hex=0109AD31
+15:50:37.111 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=5 hex=0109AD34
+15:50:37.114 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=6 hex=0109AD38
+15:50:37.122 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=7 hex=0109AD3F
+15:50:37.127 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x03 result=NRC_12
+15:50:37.134 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x05 result=NRC_12
+15:50:37.138 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x07 result=NRC_12
+15:50:37.142 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x09 result=NRC_12
+15:50:37.147 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x0B result=NRC_12
+15:50:37.153 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x11 result=NRC_12
+15:50:37.156 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x21 result=NRC_12
+15:50:37.159 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x41 result=NRC_12
+15:50:37.163 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x61 result=NRC_12
+15:50:37.166 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:50:37.166 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x7EE () ----
+15:50:38.440 Killed: p04_secaccess.mp64
+15:50:38.483 脚本已停止
+15:50:43.293 编译成功 (1 ms)
+15:50:43.298 [p06_did_write.mp64][p06_did_write.cpp][p06_main][389] 
+15:50:43.298 [p06_did_write.mp64][p06_did_write.cpp][p06_main][390] ##########################################################
+15:50:43.298 [p06_did_write.mp64][p06_did_write.cpp][p06_main][392] # Phase 06 — DID 写入防护 read-then-write-same (ECU=10, DID=13)
+15:50:43.298 [p06_did_write.mp64][p06_did_write.cpp][p06_main][393] ##########################################################
+15:50:43.298 [p06_did_write.mp64][p06_did_write.cpp][p06_main][398] 
+15:50:43.298 [p06_did_write.mp64][p06_did_write.cpp][p06_main][399] ---- ECU 0x70E (tbox) ----
+15:50:43.351 脚本正在运行...
+15:50:43.391 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x70E session=def did=0xF187 result=FAIL
+15:50:44.191 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x70E session=def did=0xF188 result=FAIL
+15:50:44.195 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x70E session=def did=0xF189 result=FAIL
+15:50:44.995 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x70E session=def did=0xF18A result=FAIL
+15:50:44.999 [p06_did_write.mp64][p06_did_write.cpp][p06_main][423] [p06] READ ecu=0x70E session=def did=0xF18B result=POS len=4
+15:50:45.010 [p06_did_write.mp64][p06_did_write.cpp][p06_main][440] [p06] WRITE ecu=0x70E session=def did=0xF18B result=NRC_7F
+15:50:45.100 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x70E session=def did=0xF18C result=FAIL
+15:50:45.900 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x70E session=def did=0xF198 result=FAIL
+15:50:45.905 [p06_did_write.mp64][p06_did_write.cpp][p06_main][423] [p06] READ ecu=0x70E session=def did=0xF199 result=POS len=4
+15:50:45.914 [p06_did_write.mp64][p06_did_write.cpp][p06_main][440] [p06] WRITE ecu=0x70E session=def did=0xF199 result=NRC_7F
+15:50:46.005 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x70E session=def did=0xF19E result=FAIL
+15:50:46.014 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x70E session=def did=0xF1A4 result=FAIL
+15:50:46.028 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x70E session=def did=0xF1A5 result=FAIL
+15:50:46.034 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x70E session=def did=0xF1A6 result=FAIL
+15:50:46.045 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x70E session=def did=0xF1AA result=FAIL
+15:50:47.546 [p06_did_write.mp64][p06_did_write.cpp][p06_main][398] 
+15:50:47.546 [p06_did_write.mp64][p06_did_write.cpp][p06_main][399] ---- ECU 0x749 () ----
+15:50:47.647 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=def did=0xF187 result=FAIL
+15:50:48.182 外部修改的代码已加载: p02_protocol.cpp
+15:50:48.446 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=def did=0xF188 result=FAIL
+15:50:48.699 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=def did=0xF189 result=FAIL
+15:50:48.735 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=def did=0xF18A result=FAIL
+15:50:48.762 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=def did=0xF18B result=FAIL
+15:50:49.562 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=def did=0xF18C result=FAIL
+15:50:49.815 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=def did=0xF198 result=FAIL
+15:50:49.847 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=def did=0xF199 result=FAIL
+15:50:50.647 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=def did=0xF19E result=FAIL
+15:50:50.901 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=def did=0xF1A4 result=FAIL
+15:50:50.930 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=def did=0xF1A5 result=FAIL
+15:50:50.961 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=def did=0xF1A6 result=FAIL
+15:50:50.992 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=def did=0xF1AA result=FAIL
+15:50:51.190 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=ext did=0xF187 result=FAIL
+15:50:51.990 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=ext did=0xF188 result=FAIL
+15:50:52.243 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=ext did=0xF189 result=FAIL
+15:50:52.273 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=ext did=0xF18A result=FAIL
+15:50:52.305 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=ext did=0xF18B result=FAIL
+15:50:53.105 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=ext did=0xF18C result=FAIL
+15:50:53.357 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=ext did=0xF198 result=FAIL
+15:50:53.387 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=ext did=0xF199 result=FAIL
+15:50:54.187 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=ext did=0xF19E result=FAIL
+15:50:54.439 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=ext did=0xF1A4 result=FAIL
+15:50:54.470 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=ext did=0xF1A5 result=FAIL
+15:50:54.502 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=ext did=0xF1A6 result=FAIL
+15:50:54.533 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x749 session=ext did=0xF1AA result=FAIL
+15:50:54.716 [p06_did_write.mp64][p06_did_write.cpp][p06_main][398] 
+15:50:54.716 [p06_did_write.mp64][p06_did_write.cpp][p06_main][399] ---- ECU 0x759 () ----
+15:50:54.811 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=def did=0xF187 result=FAIL
+15:50:55.611 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=def did=0xF188 result=FAIL
+15:50:56.411 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=def did=0xF189 result=FAIL
+15:50:56.419 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=def did=0xF18A result=FAIL
+15:50:57.219 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=def did=0xF18B result=FAIL
+15:50:58.019 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=def did=0xF18C result=FAIL
+15:50:58.029 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=def did=0xF198 result=FAIL
+15:50:58.039 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=def did=0xF199 result=FAIL
+15:50:58.049 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=def did=0xF19E result=FAIL
+15:50:58.060 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=def did=0xF1A4 result=FAIL
+15:50:58.069 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=def did=0xF1A5 result=FAIL
+15:50:58.079 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=def did=0xF1A6 result=FAIL
+15:50:58.089 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=def did=0xF1AA result=FAIL
+15:50:58.189 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=ext did=0xF187 result=FAIL
+15:50:58.989 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=ext did=0xF188 result=FAIL
+15:50:59.789 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=ext did=0xF189 result=FAIL
+15:50:59.799 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=ext did=0xF18A result=FAIL
+15:51:00.599 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=ext did=0xF18B result=FAIL
+15:51:01.399 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=ext did=0xF18C result=FAIL
+15:51:01.409 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=ext did=0xF198 result=FAIL
+15:51:01.419 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=ext did=0xF199 result=FAIL
+15:51:01.430 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=ext did=0xF19E result=FAIL
+15:51:01.439 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=ext did=0xF1A4 result=FAIL
+15:51:01.449 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=ext did=0xF1A5 result=FAIL
+15:51:01.459 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=ext did=0xF1A6 result=FAIL
+15:51:01.471 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x759 session=ext did=0xF1AA result=FAIL
+15:51:01.560 [p06_did_write.mp64][p06_did_write.cpp][p06_main][398] 
+15:51:01.560 [p06_did_write.mp64][p06_did_write.cpp][p06_main][399] ---- ECU 0x779 () ----
+15:51:01.657 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x779 session=def did=0xF187 result=FAIL
+15:51:02.458 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x779 session=def did=0xF188 result=FAIL
+15:51:03.258 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x779 session=def did=0xF189 result=FAIL
+15:51:03.277 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x779 session=def did=0xF18A result=FAIL
+15:51:04.077 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x779 session=def did=0xF18B result=FAIL
+15:51:04.877 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x779 session=def did=0xF18C result=FAIL
+15:51:04.897 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x779 session=def did=0xF198 result=FAIL
+15:51:04.917 [p06_did_write.mp64][p06_did_write.cpp][p06_main][423] [p06] READ ecu=0x779 session=def did=0xF199 result=POS len=4
+15:51:04.937 [p06_did_write.mp64][p06_did_write.cpp][p06_main][440] [p06] WRITE ecu=0x779 session=def did=0xF199 result=NRC_7F
+15:51:05.037 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x779 session=def did=0xF19E result=FAIL
+15:51:05.057 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x779 session=def did=0xF1A4 result=FAIL
+15:51:05.077 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x779 session=def did=0xF1A5 result=FAIL
+15:51:05.097 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x779 session=def did=0xF1A6 result=FAIL
+15:51:05.117 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x779 session=def did=0xF1AA result=FAIL
+15:51:06.618 [p06_did_write.mp64][p06_did_write.cpp][p06_main][398] 
+15:51:06.618 [p06_did_write.mp64][p06_did_write.cpp][p06_main][399] ---- ECU 0x77F () ----
+15:51:06.701 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=def did=0xF187 result=FAIL
+15:51:07.501 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=def did=0xF188 result=FAIL
+15:51:08.301 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=def did=0xF189 result=FAIL
+15:51:08.303 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=def did=0xF18A result=FAIL
+15:51:09.103 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=def did=0xF18B result=FAIL
+15:51:09.903 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=def did=0xF18C result=FAIL
+15:51:09.905 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=def did=0xF198 result=FAIL
+15:51:09.906 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=def did=0xF199 result=FAIL
+15:51:09.908 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=def did=0xF19E result=FAIL
+15:51:09.910 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=def did=0xF1A4 result=FAIL
+15:51:09.912 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=def did=0xF1A5 result=FAIL
+15:51:09.914 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=def did=0xF1A6 result=FAIL
+15:51:09.916 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=def did=0xF1AA result=FAIL
+15:51:10.002 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=ext did=0xF187 result=FAIL
+15:51:10.802 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=ext did=0xF188 result=FAIL
+15:51:11.601 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=ext did=0xF189 result=FAIL
+15:51:11.603 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=ext did=0xF18A result=FAIL
+15:51:12.403 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=ext did=0xF18B result=FAIL
+15:51:13.204 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=ext did=0xF18C result=FAIL
+15:51:13.206 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=ext did=0xF198 result=FAIL
+15:51:13.208 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=ext did=0xF199 result=FAIL
+15:51:13.210 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=ext did=0xF19E result=FAIL
+15:51:13.212 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=ext did=0xF1A4 result=FAIL
+15:51:13.213 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=ext did=0xF1A5 result=FAIL
+15:51:13.215 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=ext did=0xF1A6 result=FAIL
+15:51:13.216 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x77F session=ext did=0xF1AA result=FAIL
+15:51:13.300 [p06_did_write.mp64][p06_did_write.cpp][p06_main][398] 
+15:51:13.300 [p06_did_write.mp64][p06_did_write.cpp][p06_main][399] ---- ECU 0x78C () ----
+15:51:13.389 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=def did=0xF187 result=FAIL
+15:51:14.189 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=def did=0xF188 result=FAIL
+15:51:14.199 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=def did=0xF189 result=FAIL
+15:51:14.209 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=def did=0xF18A result=FAIL
+15:51:15.009 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=def did=0xF18B result=FAIL
+15:51:15.020 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=def did=0xF18C result=FAIL
+15:51:15.820 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=def did=0xF198 result=FAIL
+15:51:15.830 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=def did=0xF199 result=FAIL
+15:51:15.840 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=def did=0xF19E result=FAIL
+15:51:15.850 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=def did=0xF1A4 result=FAIL
+15:51:15.860 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=def did=0xF1A5 result=FAIL
+15:51:15.870 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=def did=0xF1A6 result=FAIL
+15:51:15.880 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=def did=0xF1AA result=FAIL
+15:51:15.980 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=ext did=0xF187 result=FAIL
+15:51:16.780 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=ext did=0xF188 result=FAIL
+15:51:16.790 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=ext did=0xF189 result=FAIL
+15:51:16.800 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=ext did=0xF18A result=FAIL
+15:51:17.600 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=ext did=0xF18B result=FAIL
+15:51:17.611 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=ext did=0xF18C result=FAIL
+15:51:18.410 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=ext did=0xF198 result=FAIL
+15:51:18.421 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=ext did=0xF199 result=FAIL
+15:51:18.430 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=ext did=0xF19E result=FAIL
+15:51:18.441 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=ext did=0xF1A4 result=FAIL
+15:51:18.451 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=ext did=0xF1A5 result=FAIL
+15:51:18.461 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=ext did=0xF1A6 result=FAIL
+15:51:18.471 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x78C session=ext did=0xF1AA result=FAIL
+15:51:18.563 [p06_did_write.mp64][p06_did_write.cpp][p06_main][398] 
+15:51:18.563 [p06_did_write.mp64][p06_did_write.cpp][p06_main][399] ---- ECU 0x7C8 () ----
+15:51:18.648 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C8 session=def did=0xF187 result=FAIL
+15:51:19.448 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C8 session=def did=0xF188 result=FAIL
+15:51:19.458 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C8 session=def did=0xF189 result=FAIL
+15:51:20.258 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C8 session=def did=0xF18A result=FAIL
+15:51:20.269 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C8 session=def did=0xF18B result=FAIL
+15:51:20.279 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C8 session=def did=0xF18C result=FAIL
+15:51:20.290 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C8 session=def did=0xF198 result=FAIL
+15:51:20.299 [p06_did_write.mp64][p06_did_write.cpp][p06_main][423] [p06] READ ecu=0x7C8 session=def did=0xF199 result=POS len=4
+15:51:20.309 [p06_did_write.mp64][p06_did_write.cpp][p06_main][440] [p06] WRITE ecu=0x7C8 session=def did=0xF199 result=NRC_7F
+15:51:20.399 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C8 session=def did=0xF19E result=FAIL
+15:51:20.409 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C8 session=def did=0xF1A4 result=FAIL
+15:51:20.419 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C8 session=def did=0xF1A5 result=FAIL
+15:51:20.429 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C8 session=def did=0xF1A6 result=FAIL
+15:51:20.439 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C8 session=def did=0xF1AA result=FAIL
+15:51:21.939 [p06_did_write.mp64][p06_did_write.cpp][p06_main][398] 
+15:51:21.939 [p06_did_write.mp64][p06_did_write.cpp][p06_main][399] ---- ECU 0x7C9 () ----
+15:51:22.023 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=def did=0xF187 result=FAIL
+15:51:22.823 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=def did=0xF188 result=FAIL
+15:51:22.826 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=def did=0xF189 result=FAIL
+15:51:22.830 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=def did=0xF18A result=FAIL
+15:51:22.833 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=def did=0xF18B result=FAIL
+15:51:23.633 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=def did=0xF18C result=FAIL
+15:51:24.433 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=def did=0xF198 result=FAIL
+15:51:25.233 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=def did=0xF199 result=FAIL
+15:51:26.033 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=def did=0xF19E result=FAIL
+15:51:26.039 [p06_did_write.mp64][p06_did_write.cpp][p06_main][423] [p06] READ ecu=0x7C9 session=def did=0xF1A4 result=POS len=2
+15:51:26.042 [p06_did_write.mp64][p06_did_write.cpp][p06_main][440] [p06] WRITE ecu=0x7C9 session=def did=0xF1A4 result=NRC_22
+15:51:26.133 [p06_did_write.mp64][p06_did_write.cpp][p06_main][423] [p06] READ ecu=0x7C9 session=def did=0xF1A5 result=POS len=1
+15:51:26.138 [p06_did_write.mp64][p06_did_write.cpp][p06_main][440] [p06] WRITE ecu=0x7C9 session=def did=0xF1A5 result=NRC_22
+15:51:26.224 [p06_did_write.mp64][p06_did_write.cpp][p06_main][423] [p06] READ ecu=0x7C9 session=def did=0xF1A6 result=POS len=4
+15:51:26.235 [p06_did_write.mp64][p06_did_write.cpp][p06_main][440] [p06] WRITE ecu=0x7C9 session=def did=0xF1A6 result=NRC_22
+15:51:27.115 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=def did=0xF1AA result=FAIL
+15:51:27.204 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=ext did=0xF187 result=FAIL
+15:51:28.003 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=ext did=0xF188 result=FAIL
+15:51:28.008 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=ext did=0xF189 result=FAIL
+15:51:28.012 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=ext did=0xF18A result=FAIL
+15:51:28.016 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=ext did=0xF18B result=FAIL
+15:51:28.816 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=ext did=0xF18C result=FAIL
+15:51:29.616 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=ext did=0xF198 result=FAIL
+15:51:30.416 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=ext did=0xF199 result=FAIL
+15:51:31.217 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=ext did=0xF19E result=FAIL
+15:51:31.220 [p06_did_write.mp64][p06_did_write.cpp][p06_main][423] [p06] READ ecu=0x7C9 session=ext did=0xF1A4 result=POS len=2
+15:51:31.224 [p06_did_write.mp64][p06_did_write.cpp][p06_main][440] [p06] WRITE ecu=0x7C9 session=ext did=0xF1A4 result=NRC_33
+15:51:31.311 [p06_did_write.mp64][p06_did_write.cpp][p06_main][423] [p06] READ ecu=0x7C9 session=ext did=0xF1A5 result=POS len=1
+15:51:31.314 [p06_did_write.mp64][p06_did_write.cpp][p06_main][440] [p06] WRITE ecu=0x7C9 session=ext did=0xF1A5 result=NRC_33
+15:51:31.404 [p06_did_write.mp64][p06_did_write.cpp][p06_main][423] [p06] READ ecu=0x7C9 session=ext did=0xF1A6 result=POS len=4
+15:51:31.408 [p06_did_write.mp64][p06_did_write.cpp][p06_main][440] [p06] WRITE ecu=0x7C9 session=ext did=0xF1A6 result=NRC_33
+15:51:32.289 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7C9 session=ext did=0xF1AA result=FAIL
+15:51:32.373 [p06_did_write.mp64][p06_did_write.cpp][p06_main][398] 
+15:51:32.373 [p06_did_write.mp64][p06_did_write.cpp][p06_main][399] ---- ECU 0x7EE () ----
+15:51:32.469 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=def did=0xF187 result=FAIL
+15:51:33.269 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=def did=0xF188 result=FAIL
+15:51:34.070 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=def did=0xF189 result=FAIL
+15:51:34.090 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=def did=0xF18A result=FAIL
+15:51:34.890 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=def did=0xF18B result=FAIL
+15:51:35.690 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=def did=0xF18C result=FAIL
+15:51:35.710 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=def did=0xF198 result=FAIL
+15:51:35.731 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=def did=0xF199 result=FAIL
+15:51:35.750 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=def did=0xF19E result=FAIL
+15:51:35.769 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=def did=0xF1A4 result=FAIL
+15:51:35.790 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=def did=0xF1A5 result=FAIL
+15:51:35.810 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=def did=0xF1A6 result=FAIL
+15:51:35.830 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=def did=0xF1AA result=FAIL
+15:51:35.950 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=ext did=0xF187 result=FAIL
+15:51:36.749 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=ext did=0xF188 result=FAIL
+15:51:37.550 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=ext did=0xF189 result=FAIL
+15:51:37.570 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=ext did=0xF18A result=FAIL
+15:51:38.370 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=ext did=0xF18B result=FAIL
+15:51:39.170 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=ext did=0xF18C result=FAIL
+15:51:39.190 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=ext did=0xF198 result=FAIL
+15:51:39.210 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=ext did=0xF199 result=FAIL
+15:51:39.230 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=ext did=0xF19E result=FAIL
+15:51:39.250 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=ext did=0xF1A4 result=FAIL
+15:51:39.270 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=ext did=0xF1A5 result=FAIL
+15:51:39.290 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=ext did=0xF1A6 result=FAIL
+15:51:39.310 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EE session=ext did=0xF1AA result=FAIL
+15:51:39.411 [p06_did_write.mp64][p06_did_write.cpp][p06_main][398] 
+15:51:39.411 [p06_did_write.mp64][p06_did_write.cpp][p06_main][399] ---- ECU 0x7EF () ----
+15:51:39.503 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EF session=def did=0xF187 result=FAIL
+15:51:40.303 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EF session=def did=0xF188 result=FAIL
+15:51:40.313 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EF session=def did=0xF189 result=FAIL
+15:51:41.113 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EF session=def did=0xF18A result=FAIL
+15:51:41.123 [p06_did_write.mp64][p06_did_write.cpp][p06_main][423] [p06] READ ecu=0x7EF session=def did=0xF18B result=POS len=4
+15:51:41.133 [p06_did_write.mp64][p06_did_write.cpp][p06_main][440] [p06] WRITE ecu=0x7EF session=def did=0xF18B result=NRC_33
+15:51:41.223 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EF session=def did=0xF18C result=FAIL
+15:51:42.023 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EF session=def did=0xF198 result=FAIL
+15:51:42.033 [p06_did_write.mp64][p06_did_write.cpp][p06_main][423] [p06] READ ecu=0x7EF session=def did=0xF199 result=POS len=4
+15:51:42.043 [p06_did_write.mp64][p06_did_write.cpp][p06_main][440] [p06] WRITE ecu=0x7EF session=def did=0xF199 result=NRC_33
+15:51:42.133 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EF session=def did=0xF19E result=FAIL
+15:51:42.143 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EF session=def did=0xF1A4 result=FAIL
+15:51:42.153 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EF session=def did=0xF1A5 result=FAIL
+15:51:42.163 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EF session=def did=0xF1A6 result=FAIL
+15:51:42.173 [p06_did_write.mp64][p06_did_write.cpp][p06_main][419] [p06] READ ecu=0x7EF session=def did=0xF1AA result=FAIL
+15:51:43.673 [p06_did_write.mp64][p06_did_write.cpp][p06_main][456] 
+15:51:43.673 [p06_did_write.mp64][p06_did_write.cpp][p06_main][457] [p06] SUMMARY total=12
+15:51:43.673 [p06_did_write.mp64][p06_did_write.cpp][p06_main][458] [p06] 完成. 请导出日志.
+15:51:43.718 脚本已停止

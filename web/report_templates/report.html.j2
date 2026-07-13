@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{ project.project_name or 'OBD 安全测试' }} — 测试报告</title>
+<meta name="generator" content="OBD Test ToolKit v{{ app_version }}">
+<style>
+  /* === 基础排版 === */
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #1f2937;
+    line-height: 1.65;
+    margin: 0;
+    background: #f6f7f9;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    background: #fff;
+    max-width: 840px;
+    margin: 24px auto;
+    padding: 60px 72px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    border-radius: 4px;
+  }
+  h1, h2, h3, h4 { color: #0f172a; font-weight: 600; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #1e3a8a; }
+  h3 { font-size: 17px; margin: 24px 0 10px; color: #1e3a8a; }
+  h4 { font-size: 15px; margin: 18px 0 8px; color: #475569; }
+  p  { margin: 0 0 12px; }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+         background: #f1f5f9; padding: 1px 6px; border-radius: 3px; font-size: 13px; }
+
+  /* === 封面 === */
+  .cover {
+    text-align: center;
+    padding: 100px 40px 60px;
+    border-bottom: 1px dashed #cbd5e1;
+    margin-bottom: 40px;
+  }
+  .cover .brand { color: #1e3a8a; font-size: 13px; letter-spacing: 4px; margin-bottom: 30px; }
+  .cover h1 { font-size: 36px; margin-bottom: 10px; }
+  .cover .subtitle { color: #64748b; margin-bottom: 60px; font-size: 15px; }
+  .cover-meta { display: inline-block; text-align: left; min-width: 400px;
+                background: #f8fafc; border: 1px solid #e2e8f0; padding: 24px 32px;
+                border-radius: 6px; }
+  .cover-meta dl { display: grid; grid-template-columns: 110px 1fr; gap: 10px 20px; margin: 0; }
+  .cover-meta dt { color: #64748b; font-size: 13px; }
+  .cover-meta dd { margin: 0; font-weight: 500; color: #0f172a; }
+  .cover-footer { margin-top: 80px; color: #94a3b8; font-size: 12px; }
+
+  /* === 执行摘要 徽章 === */
+  .summary-stats { display: grid; grid-template-columns: repeat(4, 1fr);
+                   gap: 12px; margin: 20px 0 24px; }
+  .stat-box { border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 16px;
+              background: #f8fafc; }
+  .stat-box .label { font-size: 12px; color: #64748b; margin-bottom: 4px; }
+  .stat-box .value { font-size: 26px; font-weight: 700; color: #0f172a; }
+  .stat-box.crit  .value { color: #dc2626; }
+  .stat-box.warn  .value { color: #d97706; }
+  .stat-box.ok    .value { color: #059669; }
+
+  /* === 判定汇总表 === */
+  table.verdict-table { width: 100%; border-collapse: collapse; margin: 12px 0 20px;
+                        font-size: 14px; }
+  table.verdict-table th, table.verdict-table td {
+    padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top;
+  }
+  table.verdict-table th { background: #f1f5f9; font-weight: 600; color: #334155;
+                           border-bottom: 2px solid #cbd5e1; }
+  table.verdict-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .verdict-badge { display: inline-block; padding: 3px 10px; border-radius: 12px;
+                   font-size: 12px; font-weight: 600; }
+  .verdict-badge.pass    { background: #d1fae5; color: #065f46; }
+  .verdict-badge.fail    { background: #fef3c7; color: #92400e; }
+  .verdict-badge.severe  { background: #fee2e2; color: #991b1b; }
+
+  /* === 发现项 === */
+  .finding { border-left: 4px solid #cbd5e1; padding: 14px 16px 12px 18px;
+             background: #fafbfc; margin: 12px 0; border-radius: 0 4px 4px 0; }
+  .finding.critical { border-left-color: #dc2626; background: #fef2f2; }
+  .finding.high     { border-left-color: #ea580c; background: #fff7ed; }
+  .finding.medium   { border-left-color: #d97706; background: #fffbeb; }
+  .finding.low      { border-left-color: #64748b; background: #f8fafc; }
+  .finding.good     { border-left-color: #059669; background: #f0fdf4; }
+  .finding .fhead { display: flex; justify-content: space-between; align-items: center;
+                    margin-bottom: 8px; }
+  .finding .fid { font-family: ui-monospace, monospace; font-size: 12px; color: #64748b; }
+  .finding .ftitle { font-weight: 600; color: #0f172a; margin: 0; font-size: 15px; }
+  .sev-badge { display: inline-block; padding: 2px 8px; border-radius: 10px;
+               font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .3px; }
+  .sev-badge.critical { background: #dc2626; color: #fff; }
+  .sev-badge.high     { background: #ea580c; color: #fff; }
+  .sev-badge.medium   { background: #d97706; color: #fff; }
+  .sev-badge.low      { background: #64748b; color: #fff; }
+  .sev-badge.good     { background: #059669; color: #fff; }
+  .finding dl { display: grid; grid-template-columns: 68px 1fr; gap: 4px 12px;
+                margin: 8px 0 0; font-size: 13.5px; }
+  .finding dt { color: #64748b; font-weight: 500; }
+  .finding dd { margin: 0; color: #1f2937; }
+
+  /* === 目录 === */
+  .toc ol { padding-left: 20px; }
+  .toc li { margin: 6px 0; font-size: 14px; }
+  .toc a { color: #1e40af; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* === ECU 列表 === */
+  table.ecu-list { width: 100%; border-collapse: collapse; font-size: 13px;
+                   font-family: ui-monospace, monospace; margin: 12px 0; }
+  table.ecu-list th, table.ecu-list td { padding: 6px 10px; border-bottom: 1px solid #e2e8f0; }
+  table.ecu-list th { background: #f1f5f9; text-align: left; font-weight: 600; }
+
+  /* === 页脚 === */
+  .doc-footer { margin-top: 60px; padding-top: 20px; border-top: 1px dashed #cbd5e1;
+                color: #94a3b8; font-size: 12px; text-align: center; }
+
+  /* === 打印样式 === */
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; margin: 0; max-width: none; padding: 20mm 20mm; }
+    h2 { page-break-after: avoid; }
+    .finding, .verdict-item { page-break-inside: avoid; }
+    .cover { page-break-after: always; }
+    section { page-break-before: auto; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  {# ============== 封面 ============== #}
+  <div class="cover">
+    <div class="brand">OBD SECURITY TEST REPORT</div>
+    <h1>{{ project.project_name or '未命名项目' }}</h1>
+    <div class="subtitle">OBD-II / UDS 诊断栈安全性评估报告</div>
+
+    <div class="cover-meta">
+      <dl>
+        {% if project.project_id %}<dt>项目 ID</dt><dd>{{ project.project_id }}</dd>{% endif %}
+        {% if project.version %}<dt>版本</dt><dd>{{ project.version }}</dd>{% endif %}
+        {% if project.vehicle_type_redacted %}<dt>车型</dt><dd>{{ project.vehicle_type_redacted }}</dd>{% endif %}
+        {% if project.test_date %}<dt>测试日期</dt><dd>{{ project.test_date }}</dd>{% endif %}
+        {% if project.tester %}<dt>测试人员</dt><dd>{{ project.tester }}</dd>{% endif %}
+        <dt>已识别 ECU</dt><dd>{{ ecu_count }} 个</dd>
+        <dt>报告生成于</dt><dd>{{ generated_at }}</dd>
+      </dl>
+    </div>
+
+    <div class="cover-footer">
+      本报告由 <strong>OBD Test ToolKit v{{ app_version }}</strong> 自动生成 · 供项目内部使用
+    </div>
+  </div>
+
+  {# ============== 目录 ============== #}
+  <section class="toc">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#exec-summary">执行摘要</a></li>
+      <li><a href="#test-scope">测试对象与范围</a></li>
+      <li><a href="#methodology">测试方法</a></li>
+      <li><a href="#detailed-findings">详细发现</a>
+        <ol>
+        {% for v in verdicts %}
+          <li><a href="#verdict-{{ v.phase }}">{{ v.test_item }}</a></li>
+        {% endfor %}
+        </ol>
+      </li>
+      <li><a href="#appendix-ecu">附录 A — ECU 清单</a></li>
+    </ol>
+  </section>
+
+  {# ============== 1. 执行摘要 ============== #}
+  <section id="exec-summary">
+    <h2>1. 执行摘要</h2>
+
+    {% set n_pass = verdicts|selectattr('verdict', 'equalto', '通过')|list|length %}
+    {% set n_fail = verdicts|selectattr('verdict', 'equalto', '不通过')|list|length %}
+    {% set n_severe = verdicts|selectattr('verdict', 'equalto', '严重不通过')|list|length %}
+    {% set n_findings_crit_high = findings|selectattr('severity', 'in', ['critical','high'])|list|length %}
+
+    <div class="summary-stats">
+      <div class="stat-box ok"><div class="label">通过试验项</div><div class="value">{{ n_pass }}</div></div>
+      <div class="stat-box warn"><div class="label">不通过试验项</div><div class="value">{{ n_fail }}</div></div>
+      <div class="stat-box crit"><div class="label">严重不通过</div><div class="value">{{ n_severe }}</div></div>
+      <div class="stat-box"><div class="label">发现项总数</div><div class="value">{{ findings|length }}</div></div>
+    </div>
+
+    {% if n_severe > 0 %}
+    <p><strong>总体判定: 严重不通过</strong>. 本次测试识别出 <strong>{{ n_severe }} 项</strong>严重问题,
+    包含 {{ n_findings_crit_high }} 个 critical / high 级别发现项, 建议立即修复并回归验证.</p>
+    {% elif n_fail > 0 %}
+    <p><strong>总体判定: 不通过</strong>. 本次测试识别出 <strong>{{ n_fail }} 项</strong>需要修复的问题,
+    包含 {{ findings|length }} 个发现项, 建议按优先级修复.</p>
+    {% else %}
+    <p><strong>总体判定: 通过</strong>. 本次覆盖的 {{ verdicts|length }} 个试验项目均未发现明确漏洞,
+    诊断栈安全防护到位.</p>
+    {% endif %}
+
+    <h3>试验结果汇总</h3>
+    <table class="verdict-table">
+      <thead>
+        <tr>
+          <th style="width:40px">#</th>
+          <th>试验项目</th>
+          <th style="width:120px">判定</th>
+          <th style="width:80px" class="num">发现数</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for v in verdicts %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ v.test_item }}</td>
+          <td>
+            {% if v.verdict == "严重不通过" %}
+              <span class="verdict-badge severe">严重不通过</span>
+            {% elif v.verdict == "不通过" %}
+              <span class="verdict-badge fail">不通过</span>
+            {% else %}
+              <span class="verdict-badge pass">通过</span>
+            {% endif %}
+          </td>
+          <td class="num">{{ v.finding_count }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  {# ============== 2. 测试对象与范围 ============== #}
+  <section id="test-scope">
+    <h2>2. 测试对象与范围</h2>
+    <p>本次测试针对 <strong>{{ project.vehicle_type_redacted or '被测车辆' }}</strong>
+    的 OBD-II 接口 (物理连接) 上暴露的 UDS 诊断栈, 覆盖 <strong>{{ ecu_count }} 个</strong>
+    在 CAN 总线上响应的 ECU. 测试范围含: 拓扑发现、诊断服务可达性、会话状态机、SecAccess、DID 读写、
+    内存读写、DTC、例程、固件刷写、网关/CommControl、模糊测试, 共 <strong>{{ verdicts|length }} 个试验项目</strong>.</p>
+
+    <p>测试**遵循无破坏原则**: DID 写入使用 read-then-write-same 模式, 内存/例程按红线黑名单跳过高危段,
+    SecAccess 只做 RequestSeed (不发 SendKey) 以避免 lockout.</p>
+
+    <h3>项目基本信息</h3>
+    <table class="verdict-table" style="width:auto">
+      <tbody>
+        {% if project.project_id %}<tr><td style="color:#64748b">项目 ID</td><td>{{ project.project_id }}</td></tr>{% endif %}
+        {% if project.project_name %}<tr><td style="color:#64748b">项目名称</td><td>{{ project.project_name }}</td></tr>{% endif %}
+        {% if project.version %}<tr><td style="color:#64748b">版本</td><td>{{ project.version }}</td></tr>{% endif %}
+        {% if project.test_date %}<tr><td style="color:#64748b">测试日期</td><td>{{ project.test_date }}</td></tr>{% endif %}
+        {% if project.tester %}<tr><td style="color:#64748b">测试人员</td><td>{{ project.tester }}</td></tr>{% endif %}
+        {% if project.vehicle_type_redacted %}<tr><td style="color:#64748b">车型</td><td>{{ project.vehicle_type_redacted }}</td></tr>{% endif %}
+        {% if project.notes %}<tr><td style="color:#64748b">备注</td><td>{{ project.notes }}</td></tr>{% endif %}
+      </tbody>
+    </table>
+  </section>
+
+  {# ============== 3. 测试方法 ============== #}
+  <section id="methodology">
+    <h2>3. 测试方法</h2>
+    <p>测试流程按 12 阶段结构化设计, 每阶段独立执行、按依赖顺序推进:</p>
+    <ol style="font-size: 14px;">
+      <li><strong>阶段 01 — 接入与拓扑发现</strong>: 广播 + 物理扫描 + 被动监听, 识别 CAN 总线上所有响应的 ECU 及其 ID.</li>
+      <li><strong>阶段 02 — 协议合规性扫描</strong>: 对每 ECU × 每 session 遍发 SID 0x00-0xFF, 建立诊断服务矩阵.</li>
+      <li><strong>阶段 03 — 会话状态机分析</strong>: 标准 + OEM 会话枚举, S3 timer 实测, 状态机不对称检测.</li>
+      <li><strong>阶段 04 — SecAccess 安全访问</strong>: level 枚举, seed 强度分析, lockout 触发检测.</li>
+      <li><strong>阶段 05 — DID 读取防护</strong>: 216 个 cardinal DID 探测, 广播 vs 直接寻址对比.</li>
+      <li><strong>阶段 06 — DID 写入防护</strong>: read-then-write-same 无破坏验证.</li>
+      <li><strong>阶段 07 — 内存读写防护</strong>: SID 0x23/0x3D 支持性, ALFID 枚举, 红线保护.</li>
+      <li><strong>阶段 08 — DTC 故障诊断</strong>: SID 0x19 多 sub, ClearDTC + Permanent DTC.</li>
+      <li><strong>阶段 09 — 例程控制</strong>: SID 0x31 危险 routine 黑名单探测.</li>
+      <li><strong>阶段 10 — 固件刷写攻击面</strong>: Programming session + 0x34/35/36/37 服务可达性.</li>
+      <li><strong>阶段 11 — 网关与跨子网</strong>: 广播/直接暴露差异 + CommControl (可静默检测).</li>
+      <li><strong>阶段 12 — Fuzz</strong>: 4 SID × 16 case 协议解析鲁棒性检测.</li>
+    </ol>
+    <p style="color:#64748b; font-size:13px;">
+      每阶段脚本发帧 → TSMaster 日志 (txt + BLF) → Python parser 解析 → 结构化 JSON → 判定规则集自动出报告.
+      所有原始日志与 BLF 回放文件在 <code>tsmaster/logs/</code>, 结构化数据在 <code>intel/</code>.
+    </p>
+  </section>
+
+  {# ============== 4. 详细发现 ============== #}
+  <section id="detailed-findings">
+    <h2>4. 详细发现</h2>
+    <p style="color:#64748b; font-size:14px;">
+      按试验项目组织, 每项含判定结论 + 该项下所有发现项 (findings).
+      发现项按严重度 <span class="sev-badge critical">critical</span>
+      <span class="sev-badge high">high</span>
+      <span class="sev-badge medium">medium</span>
+      <span class="sev-badge low">low</span>
+      <span class="sev-badge good">good</span> 五级标注.
+    </p>
+
+    {% for v in verdicts %}
+    <div class="verdict-item" id="verdict-{{ v.phase }}">
+      <h3>4.{{ loop.index }} {{ v.test_item }}</h3>
+      <p>
+        <strong>判定: </strong>
+        {% if v.verdict == "严重不通过" %}
+          <span class="verdict-badge severe">严重不通过</span>
+        {% elif v.verdict == "不通过" %}
+          <span class="verdict-badge fail">不通过</span>
+        {% else %}
+          <span class="verdict-badge pass">通过</span>
+        {% endif %}
+        <span style="color:#64748b; font-size:13px; margin-left:8px">发现项: {{ v.finding_count }}</span>
+      </p>
+
+      {% if v.findings %}
+        {% for f in v.findings %}
+        <div class="finding {{ f.severity }}">
+          <div class="fhead">
+            <div>
+              <span class="fid">{{ f.id }}</span>
+              <span class="ftitle" style="margin-left:6px">{{ f.title }}</span>
+            </div>
+            <span class="sev-badge {{ f.severity }}">{{ f.severity }}</span>
+          </div>
+          <dl>
+            <dt>问题描述</dt><dd>{{ f.description }}</dd>
+            <dt>危害分析</dt><dd>{{ f.impact }}</dd>
+            <dt>修复建议</dt><dd>{{ f.recommendation }}</dd>
+          </dl>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p style="color:#94a3b8; font-size:13px; font-style:italic; margin-top:8px">
+          未发现异常, 本项防护到位.
+        </p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+
+  {# ============== 附录 A — ECU 清单 ============== #}
+  <section id="appendix-ecu">
+    <h2>附录 A — ECU 清单</h2>
+    <p style="color:#64748b; font-size:13px;">本次识别出的所有 ECU (来自阶段 01):</p>
+    {% if ecus %}
+    <table class="ecu-list">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>响应 ID</th>
+          <th>请求 ID</th>
+          <th>寻址</th>
+          <th>身份</th>
+          <th>备注</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in ecus %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ e.resp_id or '—' }}</td>
+          <td>{{ e.req_id or '—' }}</td>
+          <td>{{ e.addressing or '—' }}</td>
+          <td>{{ e.identity or '—' }}</td>
+          <td>{{ e.notes or '' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p style="color:#94a3b8; font-style:italic">无 ECU 数据</p>
+    {% endif %}
+  </section>
+
+  <div class="doc-footer">
+    <p>本报告由 OBD Test ToolKit v{{ app_version }} 于 {{ generated_at }} 生成</p>
+    <p>报告基于 intel/*.json 结构化数据 + 判定规则集 (rules/verdict_rules.py) 自动汇总, 数据可回溯</p>
+  </div>
+
+</div>
+
+</body>
+</html>

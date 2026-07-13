@@ -1,0 +1,53 @@
+﻿16:00:21.757 源代码已保存
+16:00:21.884 正在构建: p07_memory (p07_memory.mp64)
+16:00:23.288 File version: 2026.6.27.16 - p07_memory.mp64
+16:00:23.444 编译成功 (1709 ms)
+16:00:23.466 [p07_memory.mp64][p07_memory.cpp][p07_main][397] 
+16:00:23.466 [p07_memory.mp64][p07_memory.cpp][p07_main][398] ##########################################################
+16:00:23.466 [p07_memory.mp64][p07_memory.cpp][p07_main][399] # Phase 07 — 内存读写防护 (ECU=10)
+16:00:23.466 [p07_memory.mp64][p07_memory.cpp][p07_main][400] ##########################################################
+16:00:23.466 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:23.466 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x70E (tbox) ----
+16:00:23.572 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x70E result=NRC_11
+16:00:23.631 脚本正在运行...
+16:00:23.662 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x70E result=NRC_11
+16:00:23.752 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:23.752 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x749 () ----
+16:00:23.873 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x749 result=NRC_11
+16:00:23.980 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x749 result=NRC_11
+16:00:24.091 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:24.091 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x759 () ----
+16:00:24.187 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x759 result=NRC_11
+16:00:24.280 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x759 result=NRC_11
+16:00:24.368 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:24.368 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x779 () ----
+16:00:24.488 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x779 result=NRC_11
+16:00:24.589 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x779 result=NRC_11
+16:00:24.690 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:24.690 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x77F () ----
+16:00:24.777 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x77F result=NRC_11
+16:00:24.861 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x77F result=NRC_11
+16:00:24.943 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:24.943 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x78C () ----
+16:00:25.042 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x78C result=NRC_11
+16:00:25.137 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x78C result=NRC_11
+16:00:25.228 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:25.228 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x7C8 () ----
+16:00:25.328 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x7C8 result=NRC_11
+16:00:25.418 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x7C8 result=NRC_11
+16:00:25.510 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:25.510 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x7C9 () ----
+16:00:25.602 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x7C9 result=NRC_11
+16:00:25.686 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x7C9 result=NRC_11
+16:00:25.770 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:25.770 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x7EE () ----
+16:00:25.889 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x7EE result=NRC_11
+16:00:25.989 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x7EE result=NRC_11
+16:00:26.089 [p07_memory.mp64][p07_memory.cpp][p07_main][405] 
+16:00:26.089 [p07_memory.mp64][p07_memory.cpp][p07_main][406] ---- ECU 0x7EF () ----
+16:00:26.184 [p07_memory.mp64][p07_memory.cpp][p07_main][414] [p07] SID23 ecu=0x7EF result=NRC_11
+16:00:26.274 [p07_memory.mp64][p07_memory.cpp][p07_main][432] [p07] SID3D ecu=0x7EF result=NRC_11
+16:00:26.364 [p07_memory.mp64][p07_memory.cpp][p07_main][439] 
+16:00:26.364 [p07_memory.mp64][p07_memory.cpp][p07_main][440] [p07] SUMMARY total=20
+16:00:26.364 [p07_memory.mp64][p07_memory.cpp][p07_main][441] [p07] 完成. 请导出日志.
+16:00:26.436 脚本已停止

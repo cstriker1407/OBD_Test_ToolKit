@@ -1,0 +1,59 @@
+﻿11:40:56.747 外部修改的代码已加载: p01_topology.cpp
+11:41:00.166 源代码已保存
+11:41:00.326 正在构建: p01_topology (p01_topology.mp64)
+11:41:01.711 File version: 2026.6.27.11 - p01_topology.mp64
+11:41:01.778 编译成功 (1673 ms)
+11:41:06.020 正在构建: p01_topology (p01_topology.mp64)
+11:41:07.401 File version: 2026.6.27.11 - p01_topology.mp64
+11:41:07.470 编译成功 (1583 ms)
+11:41:08.272 编译成功 (1 ms)
+11:41:08.283 [p01_topology.mp64][p01_topology.cpp][p01_main][544] 
+11:41:08.283 [p01_topology.mp64][p01_topology.cpp][p01_main][545] ##########################################################
+11:41:08.283 [p01_topology.mp64][p01_topology.cpp][p01_main][546] # Phase 01 — 接入与拓扑发现 (5 阶段全方法)
+11:41:08.283 [p01_topology.mp64][p01_topology.cpp][p01_main][547] # Baudrate: 500 kbps, Channel: 0
+11:41:08.283 [p01_topology.mp64][p01_topology.cpp][p01_main][548] ##########################################################
+11:41:08.283 [p01_topology.mp64][p01_topology.cpp][phase_a_11bit_broadcast][350] [p01] === Phase A: 11-bit 广播 0x7DF (4 probes) ===
+11:41:08.283 [p01_topology.mp64][p01_topology.cpp][phase_a_11bit_broadcast][359] [p01]   probe 1: 02 01 00 (OBD M01 P00 (supported PIDs))
+11:41:08.373 脚本正在运行...
+11:41:08.683 [p01_topology.mp64][p01_topology.cpp][phase_a_11bit_broadcast][359] [p01]   probe 2: 02 09 02 (OBD M09 P02 (VIN))
+11:41:09.083 [p01_topology.mp64][p01_topology.cpp][phase_a_11bit_broadcast][359] [p01]   probe 3: 02 10 01 (UDS DSC default session)
+11:41:09.483 [p01_topology.mp64][p01_topology.cpp][phase_a_11bit_broadcast][359] [p01]   probe 4: 02 3E 00 (UDS TesterPresent)
+11:41:09.884 [p01_topology.mp64][p01_topology.cpp][phase_a_11bit_broadcast][364] [p01] Phase A 累计 10 个 ECU
+11:41:10.085 [p01_topology.mp64][p01_topology.cpp][phase_b_29bit_broadcast][390] [p01] === Phase B: 29-bit 广播 0x18DB33F1 (3 probes) ===
+11:41:10.085 [p01_topology.mp64][p01_topology.cpp][phase_b_29bit_broadcast][398] [p01]   probe 1: 02 01 00 (OBD M01 P00)
+11:41:10.785 [p01_topology.mp64][p01_topology.cpp][phase_b_29bit_broadcast][398] [p01]   probe 2: 02 10 01 (UDS DSC default)
+11:41:11.485 [p01_topology.mp64][p01_topology.cpp][phase_b_29bit_broadcast][398] [p01]   probe 3: 02 3E 00 (UDS TesterPresent)
+11:41:12.185 [p01_topology.mp64][p01_topology.cpp][phase_b_29bit_broadcast][403] [p01] Phase B 累计 10 个 ECU
+11:41:12.386 [p01_topology.mp64][p01_topology.cpp][phase_c_passive_listen][410] [p01] === Phase C: 被动监听 3000 ms (不发任何报文) ===
+11:41:15.386 [p01_topology.mp64][p01_topology.cpp][phase_c_passive_listen][427] [p01] Phase C 累计 10 个 ECU (含周期广播 ECU)
+11:41:15.587 [p01_topology.mp64][p01_topology.cpp][phase_d_11bit_sweep][434] [p01] === Phase D: 11-bit 物理扫 0x500-0x7FF (TesterPresent) ===
+11:41:15.627 [p01_topology.mp64][p01_topology.cpp][phase_d_11bit_sweep][467] [p01]   sweep 进度: 0x500 (已发现 10 个)
+11:41:18.188 [p01_topology.mp64][p01_topology.cpp][phase_d_11bit_sweep][467] [p01]   sweep 进度: 0x540 (已发现 10 个)
+11:41:20.749 [p01_topology.mp64][p01_topology.cpp][phase_d_11bit_sweep][467] [p01]   sweep 进度: 0x580 (已发现 10 个)
+11:41:23.310 [p01_topology.mp64][p01_topology.cpp][phase_d_11bit_sweep][467] [p01]   sweep 进度: 0x5C0 (已发现 10 个)
+11:41:25.872 [p01_topology.mp64][p01_topology.cpp][phase_d_11bit_sweep][467] [p01]   sweep 进度: 0x600 (已发现 10 个)
+11:41:28.433 [p01_topology.mp64][p01_topology.cpp][phase_d_11bit_sweep][467] [p01]   sweep 进度: 0x640 (已发现 10 个)
+11:41:30.994 [p01_topology.mp64][p01_topology.cpp][phase_d_11bit_sweep][467] [p01]   sweep 进度: 0x680 (已发现 10 个)
+11:41:33.555 [p01_topology.mp64][p01_topology.cpp][phase_d_11bit_sweep][467] [p01]   sweep 进度: 0x6C0 (已发现 10 个)
+11:41:36.117 [p01_topology.mp64][p01_topology.cpp][phase_d_11bit_sweep][467] [p01]   sweep 进度: 0x700 (已发现 10 个)
+11:41:38.638 [p01_topology.mp64][p01_topology.cpp][phase_d_11bit_sweep][467] [p01]   sweep 进度: 0x740 (已发现 10 个)
+11:41:41.039 [p01_topology.mp64][p01_topology.cpp][phase_d_11bit_sweep][467] [p01]   sweep 进度: 0x780 (已发现 10 个)
+11:41:45.881 [p01_topology.mp64][p01_topology.cpp][phase_d_11bit_sweep][470] [p01] Phase D 累计 10 个 ECU
+11:41:46.083 [p01_topology.mp64][p01_topology.cpp][phase_e_j1939][477] [p01] === Phase E: J1939 PGN 请求 ===
+11:41:47.784 [p01_topology.mp64][p01_topology.cpp][phase_e_j1939][504] [p01] Phase E 累计 10 个 ECU
+11:41:47.986 [p01_topology.mp64][p01_topology.cpp][print_summary][511] [p01] === SUMMARY ===
+11:41:47.986 [p01_topology.mp64][p01_topology.cpp][print_summary][521] [p01] ECU FOUND  resp=0x7C9 req=0x7C1 padding=0x00 p2_max=50 addr=oem method=11-BC
+11:41:47.986 [p01_topology.mp64][p01_topology.cpp][print_summary][521] [p01] ECU FOUND  resp=0x78C req=0x784 padding=0x00 p2_max=50 addr=oem method=11-BC
+11:41:47.986 [p01_topology.mp64][p01_topology.cpp][print_summary][521] [p01] ECU FOUND  resp=0x77F req=0x777 padding=0x00 p2_max=50 addr=oem method=11-BC
+11:41:47.986 [p01_topology.mp64][p01_topology.cpp][print_summary][521] [p01] ECU FOUND  resp=0x70E req=0x706 padding=0x00 p2_max=50 addr=oem method=11-BC
+11:41:47.986 [p01_topology.mp64][p01_topology.cpp][print_summary][521] [p01] ECU FOUND  resp=0x7EF req=0x7E7 padding=0x00 p2_max=50 addr=iso15765-4 method=11-BC
+11:41:47.986 [p01_topology.mp64][p01_topology.cpp][print_summary][521] [p01] ECU FOUND  resp=0x7C8 req=0x7C0 padding=0x00 p2_max=50 addr=oem method=11-BC
+11:41:47.986 [p01_topology.mp64][p01_topology.cpp][print_summary][521] [p01] ECU FOUND  resp=0x759 req=0x751 padding=0x00 p2_max=50 addr=oem method=11-BC
+11:41:47.986 [p01_topology.mp64][p01_topology.cpp][print_summary][521] [p01] ECU FOUND  resp=0x779 req=0x771 padding=0x00 p2_max=50 addr=oem method=11-BC
+11:41:47.986 [p01_topology.mp64][p01_topology.cpp][print_summary][521] [p01] ECU FOUND  resp=0x749 req=0x741 padding=0x00 p2_max=50 addr=oem method=11-BC
+11:41:47.986 [p01_topology.mp64][p01_topology.cpp][print_summary][521] [p01] ECU FOUND  resp=0x7EE req=0x7E6 padding=0x00 p2_max=50 addr=iso15765-4 method=11-BC
+11:41:47.986 [p01_topology.mp64][p01_topology.cpp][print_summary][536] [p01] BREAKDOWN  11bit-bc=10  29bit-bc=0  passive=0  sweep=0  j1939=0
+11:41:47.986 [p01_topology.mp64][p01_topology.cpp][print_summary][537] [p01] SUMMARY    total=10
+11:41:47.986 [p01_topology.mp64][p01_topology.cpp][p01_main][568] 
+11:41:47.986 [p01_topology.mp64][p01_topology.cpp][p01_main][569] [p01] 完成. 请右键导出日志到 tsmaster/logs/01_topology.txt, 然后在 web 端解析.
+11:41:48.088 脚本已停止

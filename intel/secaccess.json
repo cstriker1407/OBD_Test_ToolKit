@@ -1,0 +1,644 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-06-27T15:21:48",
+  "source": "phase_04_log_parse",
+  "ecus": {
+    "0x70E": {
+      "levels": {
+        "0x01": {
+          "result": "TIMEOUT",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x03": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x05": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x07": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x09": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x0B": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x11": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x21": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x41": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x61": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        }
+      },
+      "lockout_detected": false
+    },
+    "0x749": {
+      "levels": {
+        "0x01": {
+          "result": "POS",
+          "seed_len": 4,
+          "seeds": [
+            "2C3E6438",
+            "05F22D26",
+            "2278CD64",
+            "23BAA090",
+            "1918BCA8",
+            "12D9A849",
+            "2C6219B2",
+            "15905394",
+            "149EFE30",
+            "002876A6",
+            "0679832F",
+            "125909F1",
+            "233A0570",
+            "19D1AA88",
+            "124C1276",
+            "35E36930"
+          ],
+          "seed_strength": "random"
+        },
+        "0x03": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x05": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x07": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x09": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x0B": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x11": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x21": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x41": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x61": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        }
+      },
+      "lockout_detected": false
+    },
+    "0x759": {
+      "levels": {
+        "0x01": {
+          "result": "TIMEOUT",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x03": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x05": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x07": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x09": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x0B": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x11": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x21": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x41": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x61": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        }
+      },
+      "lockout_detected": false
+    },
+    "0x779": {
+      "levels": {
+        "0x01": {
+          "result": "TIMEOUT",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x03": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x05": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x07": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x09": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x0B": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x11": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x21": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x41": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x61": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        }
+      },
+      "lockout_detected": false
+    },
+    "0x77F": {
+      "levels": {
+        "0x01": {
+          "result": "NRC_36",
+          "seed_len": 0,
+          "seeds": [
+            "0000A720",
+            "0000A720",
+            "0000A720"
+          ],
+          "seed_strength": "constant"
+        }
+      },
+      "lockout_detected": true
+    },
+    "0x78C": {
+      "levels": {
+        "0x01": {
+          "result": "TIMEOUT",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x03": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x05": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x07": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x09": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x0B": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x11": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x21": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x41": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x61": {
+          "result": "NRC_37",
+          "seed_len": 0,
+          "seeds": [
+            "A704A704",
+            "27812781"
+          ],
+          "seed_strength": "random"
+        }
+      },
+      "lockout_detected": true
+    },
+    "0x7C8": {
+      "levels": {
+        "0x01": {
+          "result": "TIMEOUT",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x03": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x05": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x07": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x09": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x0B": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x11": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x21": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x41": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x61": {
+          "result": "NRC_7E",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        }
+      },
+      "lockout_detected": false
+    },
+    "0x7C9": {
+      "levels": {
+        "0x01": {
+          "result": "POS",
+          "seed_len": 4,
+          "seeds": [
+            "5EDA58A7",
+            "5FDA5C94",
+            "60DA6082",
+            "61DA6470",
+            "62DA685E",
+            "63DA6C4E",
+            "64DA703A",
+            "65DA7427",
+            "04EC8363",
+            "05EC8752",
+            "06EC8B41",
+            "07EC8F30",
+            "08EC931D",
+            "09EC9711",
+            "0BEC9B00",
+            "0CEC9EED"
+          ],
+          "seed_strength": "random"
+        },
+        "0x03": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x05": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x07": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x09": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x0B": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x11": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x21": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x41": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x61": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        }
+      },
+      "lockout_detected": false
+    },
+    "0x7EE": {
+      "levels": {
+        "0x01": {
+          "result": "TIMEOUT",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x03": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x05": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x07": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x09": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x0B": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x11": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x21": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x41": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x61": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        }
+      },
+      "lockout_detected": false
+    },
+    "0x7EF": {
+      "levels": {
+        "0x01": {
+          "result": "TIMEOUT",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x03": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x05": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x07": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x09": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x0B": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x11": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x21": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x41": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        },
+        "0x61": {
+          "result": "NRC_12",
+          "seed_len": 0,
+          "seeds": [],
+          "seed_strength": "unknown"
+        }
+      },
+      "lockout_detected": false
+    }
+  }
+}

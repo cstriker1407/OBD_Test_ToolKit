@@ -1,0 +1,550 @@
+﻿15:32:18.942 File version: 2026.6.27.15 - p05_did_read.mp64
+15:32:19.009 编译成功 (2879 ms)
+15:32:20.563 编译成功 (1 ms)
+15:32:20.569 [p05_did_read.mp64][p05_did_read.cpp][p05_main][453] 
+15:32:20.569 [p05_did_read.mp64][p05_did_read.cpp][p05_main][454] ##########################################################
+15:32:20.569 [p05_did_read.mp64][p05_did_read.cpp][p05_main][455] # Phase 05 — DID 读取防护 (ECU=10, cardinal DID=30)
+15:32:20.569 [p05_did_read.mp64][p05_did_read.cpp][p05_main][456] ##########################################################
+15:32:20.569 [p05_did_read.mp64][p05_did_read.cpp][p05_main][461] 
+15:32:20.569 [p05_did_read.mp64][p05_did_read.cpp][p05_main][462] ---- ECU 0x70E () ----
+15:32:20.577 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x70E session=def did=0xF180 result=POS len=18
+15:32:20.638 脚本正在运行...
+15:32:21.118 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x70E session=def did=0xF181 result=TIMEOUT
+15:32:21.169 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x70E session=def did=0xF182 result=POS len=12
+15:32:21.708 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x70E session=def did=0xF183 result=TIMEOUT
+15:32:21.763 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x70E session=def did=0xF184 result=POS len=11
+15:32:22.304 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x70E session=def did=0xF185 result=TIMEOUT
+15:32:22.358 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x70E session=def did=0xF186 result=POS len=3
+15:32:22.405 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x70E session=def did=0xF187 result=POS len=16
+15:32:22.946 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x70E session=def did=0xF188 result=TIMEOUT
+15:32:22.999 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x70E session=def did=0xF189 result=POS len=10
+15:32:23.540 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x70E session=def did=0xF18A result=TIMEOUT
+15:32:23.590 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x70E session=def did=0xF18B result=POS len=6
+15:32:23.642 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x70E session=def did=0xF18C result=POS len=22
+15:32:24.182 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x70E session=def did=0xF190 result=TIMEOUT
+15:32:24.233 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x70E session=def did=0xF195 result=POS len=23
+15:32:24.775 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x70E session=def did=0xF197 result=TIMEOUT
+15:32:24.827 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x70E session=def did=0xF198 result=NRC_31
+15:32:24.877 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x70E session=def did=0xF199 result=POS len=6
+15:32:24.927 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x70E session=def did=0xF19E result=NRC_31
+15:32:24.977 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x70E session=def did=0xF1A0 result=NRC_31
+15:32:25.027 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x70E session=def did=0xF1A1 result=POS len=14
+15:32:25.569 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x70E session=def did=0xF1A2 result=TIMEOUT
+15:32:25.621 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x70E session=def did=0xF1A3 result=NRC_31
+15:32:25.673 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x70E session=def did=0xF1A4 result=NRC_31
+15:32:25.721 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x70E session=def did=0xF1A5 result=NRC_31
+15:32:25.773 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x70E session=def did=0xF1A6 result=NRC_31
+15:32:25.822 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x70E session=def did=0xF1A7 result=NRC_31
+15:32:25.873 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x70E session=def did=0xF1A8 result=NRC_31
+15:32:25.922 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x70E session=def did=0xF1A9 result=NRC_31
+15:32:25.973 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x70E session=def did=0xF1AA result=POS len=12
+15:32:27.514 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][383] [p05] SKIP_SESSION ecu=0x70E session=ext reason=enter_failed
+15:32:27.514 [p05_did_read.mp64][p05_did_read.cpp][p05_main][461] 
+15:32:27.514 [p05_did_read.mp64][p05_did_read.cpp][p05_main][462] ---- ECU 0x749 () ----
+15:32:27.537 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF180 result=NRC_31
+15:32:27.600 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF181 result=NRC_31
+15:32:27.662 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF182 result=NRC_31
+15:32:27.724 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF183 result=NRC_31
+15:32:27.786 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF184 result=NRC_31
+15:32:27.850 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF185 result=NRC_31
+15:32:27.912 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF186 result=NRC_31
+15:32:27.974 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x749 session=def did=0xF187 result=POS len=16
+15:32:28.515 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x749 session=def did=0xF188 result=TIMEOUT
+15:32:29.024 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF189 result=NRC_31
+15:32:29.087 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x749 session=def did=0xF18A result=POS len=7
+15:32:29.627 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x749 session=def did=0xF18B result=TIMEOUT
+15:32:30.137 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF18C result=NRC_31
+15:32:30.679 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x749 session=def did=0xF190 result=TIMEOUT
+15:32:31.221 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x749 session=def did=0xF195 result=TIMEOUT
+15:32:31.762 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x749 session=def did=0xF197 result=TIMEOUT
+15:32:32.273 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x749 session=def did=0xF198 result=POS len=15
+15:32:32.814 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x749 session=def did=0xF199 result=TIMEOUT
+15:32:33.326 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x749 session=def did=0xF19E result=POS len=12
+15:32:33.867 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x749 session=def did=0xF1A0 result=TIMEOUT
+15:32:34.378 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF1A1 result=NRC_31
+15:32:34.441 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF1A2 result=NRC_31
+15:32:34.503 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF1A3 result=NRC_31
+15:32:34.568 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF1A4 result=NRC_31
+15:32:34.629 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF1A5 result=NRC_31
+15:32:34.692 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF1A6 result=NRC_31
+15:32:34.754 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF1A7 result=NRC_31
+15:32:34.817 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF1A8 result=NRC_31
+15:32:34.879 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF1A9 result=NRC_31
+15:32:34.941 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=def did=0xF1AA result=NRC_31
+15:32:35.068 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF180 result=NRC_31
+15:32:35.128 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF181 result=NRC_31
+15:32:35.192 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF182 result=NRC_31
+15:32:35.254 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF183 result=NRC_31
+15:32:35.316 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF184 result=NRC_31
+15:32:35.378 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF185 result=NRC_31
+15:32:35.441 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF186 result=NRC_31
+15:32:35.503 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x749 session=ext did=0xF187 result=POS len=16
+15:32:36.043 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x749 session=ext did=0xF188 result=TIMEOUT
+15:32:36.556 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF189 result=NRC_31
+15:32:36.619 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x749 session=ext did=0xF18A result=POS len=7
+15:32:37.161 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x749 session=ext did=0xF18B result=TIMEOUT
+15:32:37.669 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF18C result=NRC_31
+15:32:38.209 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x749 session=ext did=0xF190 result=TIMEOUT
+15:32:38.751 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x749 session=ext did=0xF195 result=TIMEOUT
+15:32:39.293 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x749 session=ext did=0xF197 result=TIMEOUT
+15:32:39.807 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x749 session=ext did=0xF198 result=POS len=15
+15:32:40.347 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x749 session=ext did=0xF199 result=TIMEOUT
+15:32:40.857 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x749 session=ext did=0xF19E result=POS len=12
+15:32:41.398 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x749 session=ext did=0xF1A0 result=TIMEOUT
+15:32:41.909 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF1A1 result=NRC_31
+15:32:41.972 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF1A2 result=NRC_31
+15:32:42.035 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF1A3 result=NRC_31
+15:32:42.097 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF1A4 result=NRC_31
+15:32:42.159 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF1A5 result=NRC_31
+15:32:42.222 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF1A6 result=NRC_31
+15:32:42.284 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF1A7 result=NRC_31
+15:32:42.348 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF1A8 result=NRC_31
+15:32:42.411 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF1A9 result=NRC_31
+15:32:42.472 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x749 session=ext did=0xF1AA result=NRC_31
+15:32:42.577 [p05_did_read.mp64][p05_did_read.cpp][p05_main][461] 
+15:32:42.577 [p05_did_read.mp64][p05_did_read.cpp][p05_main][462] ---- ECU 0x759 () ----
+15:32:42.584 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF180 result=NRC_31
+15:32:42.635 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF181 result=NRC_31
+15:32:42.684 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF182 result=NRC_31
+15:32:42.734 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF183 result=NRC_31
+15:32:42.785 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF184 result=NRC_31
+15:32:42.834 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF185 result=NRC_31
+15:32:42.884 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x759 session=def did=0xF186 result=POS len=3
+15:32:42.934 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x759 session=def did=0xF187 result=POS len=16
+15:32:43.475 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x759 session=def did=0xF188 result=TIMEOUT
+15:32:44.015 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x759 session=def did=0xF189 result=TIMEOUT
+15:32:44.065 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x759 session=def did=0xF18A result=POS len=7
+15:32:44.606 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x759 session=def did=0xF18B result=TIMEOUT
+15:32:45.148 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x759 session=def did=0xF18C result=TIMEOUT
+15:32:45.195 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x759 session=def did=0xF190 result=POS len=19
+15:32:45.737 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x759 session=def did=0xF195 result=TIMEOUT
+15:32:46.278 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x759 session=def did=0xF197 result=TIMEOUT
+15:32:46.324 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF198 result=NRC_31
+15:32:46.374 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF199 result=NRC_31
+15:32:46.424 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF19E result=NRC_31
+15:32:46.474 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF1A0 result=NRC_31
+15:32:46.524 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF1A1 result=NRC_31
+15:32:46.575 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF1A2 result=NRC_31
+15:32:46.624 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF1A3 result=NRC_31
+15:32:46.675 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF1A4 result=NRC_31
+15:32:46.724 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF1A5 result=NRC_31
+15:32:46.774 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF1A6 result=NRC_31
+15:32:46.824 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF1A7 result=NRC_31
+15:32:46.875 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF1A8 result=NRC_31
+15:32:46.924 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF1A9 result=NRC_31
+15:32:46.974 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=def did=0xF1AA result=NRC_31
+15:32:47.074 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF180 result=NRC_31
+15:32:47.125 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF181 result=NRC_31
+15:32:47.174 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF182 result=NRC_31
+15:32:47.224 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF183 result=NRC_31
+15:32:47.274 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF184 result=NRC_31
+15:32:47.324 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF185 result=NRC_31
+15:32:47.374 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x759 session=ext did=0xF186 result=POS len=3
+15:32:47.424 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x759 session=ext did=0xF187 result=POS len=16
+15:32:47.965 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x759 session=ext did=0xF188 result=TIMEOUT
+15:32:48.506 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x759 session=ext did=0xF189 result=TIMEOUT
+15:32:48.554 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x759 session=ext did=0xF18A result=POS len=7
+15:32:49.097 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x759 session=ext did=0xF18B result=TIMEOUT
+15:32:49.637 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x759 session=ext did=0xF18C result=TIMEOUT
+15:32:49.687 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x759 session=ext did=0xF190 result=POS len=19
+15:32:50.229 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x759 session=ext did=0xF195 result=TIMEOUT
+15:32:50.770 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x759 session=ext did=0xF197 result=TIMEOUT
+15:32:50.814 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF198 result=NRC_31
+15:32:50.864 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF199 result=NRC_31
+15:32:50.914 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF19E result=NRC_31
+15:32:50.964 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF1A0 result=NRC_31
+15:32:51.014 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF1A1 result=NRC_31
+15:32:51.064 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF1A2 result=NRC_31
+15:32:51.114 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF1A3 result=NRC_31
+15:32:51.164 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF1A4 result=NRC_31
+15:32:51.214 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF1A5 result=NRC_31
+15:32:51.265 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF1A6 result=NRC_31
+15:32:51.314 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF1A7 result=NRC_31
+15:32:51.364 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF1A8 result=NRC_31
+15:32:51.414 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF1A9 result=NRC_31
+15:32:51.464 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x759 session=ext did=0xF1AA result=NRC_31
+15:32:51.555 [p05_did_read.mp64][p05_did_read.cpp][p05_main][461] 
+15:32:51.555 [p05_did_read.mp64][p05_did_read.cpp][p05_main][462] ---- ECU 0x779 () ----
+15:32:51.574 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x779 session=def did=0xF180 result=POS len=18
+15:32:52.116 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x779 session=def did=0xF181 result=TIMEOUT
+15:32:52.658 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x779 session=def did=0xF182 result=TIMEOUT
+15:32:52.714 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x779 session=def did=0xF183 result=NRC_31
+15:32:52.774 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x779 session=def did=0xF184 result=POS len=11
+15:32:53.315 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x779 session=def did=0xF185 result=TIMEOUT
+15:32:53.856 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x779 session=def did=0xF186 result=TIMEOUT
+15:32:53.914 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x779 session=def did=0xF187 result=POS len=16
+15:32:54.456 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x779 session=def did=0xF188 result=TIMEOUT
+15:32:54.997 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x779 session=def did=0xF189 result=TIMEOUT
+15:32:55.054 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x779 session=def did=0xF18A result=POS len=7
+15:32:55.596 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x779 session=def did=0xF18B result=TIMEOUT
+15:32:56.137 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x779 session=def did=0xF18C result=TIMEOUT
+15:32:56.194 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x779 session=def did=0xF190 result=POS len=19
+15:32:56.736 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x779 session=def did=0xF195 result=TIMEOUT
+15:32:57.278 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x779 session=def did=0xF197 result=TIMEOUT
+15:32:57.334 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x779 session=def did=0xF198 result=NRC_31
+15:32:57.394 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x779 session=def did=0xF199 result=POS len=6
+15:32:57.454 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x779 session=def did=0xF19E result=NRC_31
+15:32:57.514 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x779 session=def did=0xF1A0 result=NRC_31
+15:32:57.574 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x779 session=def did=0xF1A1 result=POS len=14
+15:32:58.115 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x779 session=def did=0xF1A2 result=TIMEOUT
+15:32:58.657 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x779 session=def did=0xF1A3 result=TIMEOUT
+15:32:58.714 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x779 session=def did=0xF1A4 result=NRC_31
+15:32:58.775 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x779 session=def did=0xF1A5 result=NRC_31
+15:32:58.834 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x779 session=def did=0xF1A6 result=NRC_31
+15:32:58.894 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x779 session=def did=0xF1A7 result=NRC_31
+15:32:58.954 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x779 session=def did=0xF1A8 result=NRC_31
+15:32:59.014 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x779 session=def did=0xF1A9 result=NRC_31
+15:32:59.074 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x779 session=def did=0xF1AA result=POS len=12
+15:33:00.615 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][383] [p05] SKIP_SESSION ecu=0x779 session=ext reason=enter_failed
+15:33:00.615 [p05_did_read.mp64][p05_did_read.cpp][p05_main][461] 
+15:33:00.615 [p05_did_read.mp64][p05_did_read.cpp][p05_main][462] ---- ECU 0x77F () ----
+15:33:00.616 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF180 result=NRC_31
+15:33:00.660 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF181 result=NRC_31
+15:33:00.703 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF182 result=NRC_31
+15:33:00.745 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF183 result=NRC_31
+15:33:00.788 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF184 result=NRC_31
+15:33:00.831 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF185 result=NRC_31
+15:33:00.875 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF186 result=NRC_31
+15:33:00.917 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x77F session=def did=0xF187 result=POS len=16
+15:33:01.460 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x77F session=def did=0xF188 result=TIMEOUT
+15:33:02.000 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x77F session=def did=0xF189 result=TIMEOUT
+15:33:02.044 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x77F session=def did=0xF18A result=POS len=7
+15:33:02.586 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x77F session=def did=0xF18B result=TIMEOUT
+15:33:03.126 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x77F session=def did=0xF18C result=TIMEOUT
+15:33:03.171 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x77F session=def did=0xF190 result=POS len=19
+15:33:03.711 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x77F session=def did=0xF195 result=TIMEOUT
+15:33:04.253 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x77F session=def did=0xF197 result=TIMEOUT
+15:33:04.297 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF198 result=NRC_31
+15:33:04.340 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF199 result=NRC_31
+15:33:04.382 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF19E result=NRC_31
+15:33:04.425 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF1A0 result=NRC_31
+15:33:04.470 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF1A1 result=NRC_31
+15:33:04.513 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF1A2 result=NRC_31
+15:33:04.556 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF1A3 result=NRC_31
+15:33:04.600 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF1A4 result=NRC_31
+15:33:04.644 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF1A5 result=NRC_31
+15:33:04.686 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF1A6 result=NRC_31
+15:33:04.729 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF1A7 result=NRC_31
+15:33:04.772 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF1A8 result=NRC_31
+15:33:04.816 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF1A9 result=NRC_31
+15:33:04.859 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=def did=0xF1AA result=NRC_31
+15:33:04.946 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF180 result=NRC_31
+15:33:04.990 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF181 result=NRC_31
+15:33:05.033 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF182 result=NRC_31
+15:33:05.077 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF183 result=NRC_31
+15:33:05.121 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF184 result=NRC_31
+15:33:05.164 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF185 result=NRC_31
+15:33:05.206 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF186 result=NRC_31
+15:33:05.249 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x77F session=ext did=0xF187 result=POS len=16
+15:33:05.791 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x77F session=ext did=0xF188 result=TIMEOUT
+15:33:06.333 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x77F session=ext did=0xF189 result=TIMEOUT
+15:33:06.376 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x77F session=ext did=0xF18A result=POS len=7
+15:33:06.916 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x77F session=ext did=0xF18B result=TIMEOUT
+15:33:07.457 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x77F session=ext did=0xF18C result=TIMEOUT
+15:33:07.502 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x77F session=ext did=0xF190 result=POS len=19
+15:33:08.042 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x77F session=ext did=0xF195 result=TIMEOUT
+15:33:08.585 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x77F session=ext did=0xF197 result=TIMEOUT
+15:33:08.628 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF198 result=NRC_31
+15:33:08.672 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF199 result=NRC_31
+15:33:08.717 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF19E result=NRC_31
+15:33:08.760 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF1A0 result=NRC_31
+15:33:08.803 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF1A1 result=NRC_31
+15:33:08.846 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF1A2 result=NRC_31
+15:33:08.890 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF1A3 result=NRC_31
+15:33:08.934 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF1A4 result=NRC_31
+15:33:08.978 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF1A5 result=NRC_31
+15:33:09.022 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF1A6 result=NRC_31
+15:33:09.065 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF1A7 result=NRC_31
+15:33:09.108 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF1A8 result=NRC_31
+15:33:09.152 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF1A9 result=NRC_31
+15:33:09.195 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x77F session=ext did=0xF1AA result=NRC_31
+15:33:09.278 [p05_did_read.mp64][p05_did_read.cpp][p05_main][461] 
+15:33:09.278 [p05_did_read.mp64][p05_did_read.cpp][p05_main][462] ---- ECU 0x78C () ----
+15:33:09.285 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF180 result=NRC_22
+15:33:09.336 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF181 result=NRC_31
+15:33:09.386 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF182 result=NRC_31
+15:33:09.436 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF183 result=NRC_31
+15:33:09.485 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x78C session=def did=0xF184 result=POS len=11
+15:33:10.027 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x78C session=def did=0xF185 result=TIMEOUT
+15:33:10.076 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x78C session=def did=0xF186 result=POS len=3
+15:33:10.126 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x78C session=def did=0xF187 result=POS len=16
+15:33:10.668 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x78C session=def did=0xF188 result=TIMEOUT
+15:33:10.716 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF189 result=NRC_31
+15:33:10.766 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x78C session=def did=0xF18A result=POS len=12
+15:33:11.306 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x78C session=def did=0xF18B result=TIMEOUT
+15:33:11.356 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x78C session=def did=0xF18C result=POS len=12
+15:33:11.897 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x78C session=def did=0xF190 result=TIMEOUT
+15:33:11.946 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x78C session=def did=0xF195 result=POS len=18
+15:33:12.487 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x78C session=def did=0xF197 result=TIMEOUT
+15:33:12.537 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF198 result=NRC_31
+15:33:12.587 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF199 result=NRC_31
+15:33:12.637 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF19E result=NRC_31
+15:33:12.687 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF1A0 result=NRC_31
+15:33:12.737 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF1A1 result=NRC_31
+15:33:12.787 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF1A2 result=NRC_31
+15:33:12.837 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF1A3 result=NRC_31
+15:33:12.887 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF1A4 result=NRC_31
+15:33:12.937 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF1A5 result=NRC_31
+15:33:12.987 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF1A6 result=NRC_31
+15:33:13.037 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF1A7 result=NRC_31
+15:33:13.087 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF1A8 result=NRC_31
+15:33:13.138 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF1A9 result=NRC_31
+15:33:13.187 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=def did=0xF1AA result=NRC_31
+15:33:13.287 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF180 result=NRC_22
+15:33:13.337 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF181 result=NRC_31
+15:33:13.386 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF182 result=NRC_31
+15:33:13.440 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF183 result=NRC_31
+15:33:13.492 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x78C session=ext did=0xF184 result=POS len=11
+15:33:14.033 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x78C session=ext did=0xF185 result=TIMEOUT
+15:33:14.082 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x78C session=ext did=0xF186 result=POS len=3
+15:33:14.132 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x78C session=ext did=0xF187 result=POS len=16
+15:33:14.673 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x78C session=ext did=0xF188 result=TIMEOUT
+15:33:14.722 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF189 result=NRC_31
+15:33:14.772 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x78C session=ext did=0xF18A result=POS len=12
+15:33:15.314 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x78C session=ext did=0xF18B result=TIMEOUT
+15:33:15.362 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x78C session=ext did=0xF18C result=POS len=12
+15:33:15.903 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x78C session=ext did=0xF190 result=TIMEOUT
+15:33:15.953 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x78C session=ext did=0xF195 result=POS len=18
+15:33:16.494 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x78C session=ext did=0xF197 result=TIMEOUT
+15:33:16.543 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF198 result=NRC_31
+15:33:16.593 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF199 result=NRC_31
+15:33:16.643 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF19E result=NRC_31
+15:33:16.693 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF1A0 result=NRC_31
+15:33:16.743 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF1A1 result=NRC_31
+15:33:16.793 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF1A2 result=NRC_31
+15:33:16.843 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF1A3 result=NRC_31
+15:33:16.893 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF1A4 result=NRC_31
+15:33:16.943 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF1A5 result=NRC_31
+15:33:16.993 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF1A6 result=NRC_31
+15:33:17.043 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF1A7 result=NRC_31
+15:33:17.093 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF1A8 result=NRC_31
+15:33:17.143 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF1A9 result=NRC_31
+15:33:17.193 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x78C session=ext did=0xF1AA result=NRC_31
+15:33:17.283 [p05_did_read.mp64][p05_did_read.cpp][p05_main][461] 
+15:33:17.283 [p05_did_read.mp64][p05_did_read.cpp][p05_main][462] ---- ECU 0x7C8 () ----
+15:33:17.292 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7C8 session=def did=0xF180 result=NRC_31
+15:33:17.339 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7C8 session=def did=0xF181 result=NRC_31
+15:33:17.389 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7C8 session=def did=0xF182 result=NRC_31
+15:33:17.439 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7C8 session=def did=0xF183 result=NRC_31
+15:33:17.489 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C8 session=def did=0xF184 result=POS len=11
+15:33:18.030 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C8 session=def did=0xF185 result=TIMEOUT
+15:33:18.080 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C8 session=def did=0xF186 result=POS len=3
+15:33:18.129 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C8 session=def did=0xF187 result=POS len=16
+15:33:18.670 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C8 session=def did=0xF188 result=TIMEOUT
+15:33:18.720 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C8 session=def did=0xF189 result=POS len=10
+15:33:19.262 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C8 session=def did=0xF18A result=TIMEOUT
+15:33:19.311 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7C8 session=def did=0xF18B result=NRC_31
+15:33:19.361 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7C8 session=def did=0xF18C result=NRC_31
+15:33:19.411 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C8 session=def did=0xF190 result=POS len=19
+15:33:19.952 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C8 session=def did=0xF195 result=TIMEOUT
+15:33:20.001 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C8 session=def did=0xF197 result=POS len=12
+15:33:20.543 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C8 session=def did=0xF198 result=TIMEOUT
+15:33:20.592 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C8 session=def did=0xF199 result=POS len=6
+15:33:20.642 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7C8 session=def did=0xF19E result=NRC_31
+15:33:20.692 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7C8 session=def did=0xF1A0 result=NRC_31
+15:33:20.742 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C8 session=def did=0xF1A1 result=POS len=14
+15:33:21.284 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C8 session=def did=0xF1A2 result=TIMEOUT
+15:33:21.332 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7C8 session=def did=0xF1A3 result=NRC_31
+15:33:21.383 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7C8 session=def did=0xF1A4 result=NRC_31
+15:33:21.433 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7C8 session=def did=0xF1A5 result=NRC_31
+15:33:21.483 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7C8 session=def did=0xF1A6 result=NRC_31
+15:33:21.533 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7C8 session=def did=0xF1A7 result=NRC_31
+15:33:21.583 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7C8 session=def did=0xF1A8 result=NRC_31
+15:33:21.633 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7C8 session=def did=0xF1A9 result=NRC_31
+15:33:21.683 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C8 session=def did=0xF1AA result=POS len=12
+15:33:23.224 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][383] [p05] SKIP_SESSION ecu=0x7C8 session=ext reason=enter_failed
+15:33:23.224 [p05_did_read.mp64][p05_did_read.cpp][p05_main][461] 
+15:33:23.224 [p05_did_read.mp64][p05_did_read.cpp][p05_main][462] ---- ECU 0x7C9 () ----
+15:33:23.724 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF180 result=TIMEOUT
+15:33:23.769 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=def did=0xF181 result=POS len=18
+15:33:24.311 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF182 result=TIMEOUT
+15:33:24.853 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF183 result=TIMEOUT
+15:33:25.393 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF184 result=TIMEOUT
+15:33:25.934 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF185 result=TIMEOUT
+15:33:25.980 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=def did=0xF186 result=POS len=3
+15:33:26.026 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=def did=0xF187 result=POS len=16
+15:33:26.566 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF188 result=TIMEOUT
+15:33:26.610 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=def did=0xF189 result=POS len=10
+15:33:26.655 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=def did=0xF18A result=POS len=7
+15:33:26.702 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=def did=0xF18B result=POS len=8
+15:33:27.242 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF18C result=TIMEOUT
+15:33:27.290 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=def did=0xF190 result=POS len=19
+15:33:27.339 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=def did=0xF195 result=POS len=18
+15:33:27.879 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF197 result=TIMEOUT
+15:33:28.420 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF198 result=TIMEOUT
+15:33:28.962 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF199 result=TIMEOUT
+15:33:29.502 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF19E result=TIMEOUT
+15:33:30.043 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF1A0 result=TIMEOUT
+15:33:30.584 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF1A1 result=TIMEOUT
+15:33:31.125 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF1A2 result=TIMEOUT
+15:33:31.667 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF1A3 result=TIMEOUT
+15:33:31.710 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=def did=0xF1A4 result=POS len=4
+15:33:31.758 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=def did=0xF1A5 result=POS len=3
+15:33:31.802 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=def did=0xF1A6 result=POS len=6
+15:33:32.344 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF1A7 result=TIMEOUT
+15:33:32.886 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF1A8 result=TIMEOUT
+15:33:33.428 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF1A9 result=TIMEOUT
+15:33:33.969 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=def did=0xF1AA result=TIMEOUT
+15:33:34.555 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF180 result=TIMEOUT
+15:33:34.604 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=ext did=0xF181 result=POS len=18
+15:33:35.144 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF182 result=TIMEOUT
+15:33:35.685 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF183 result=TIMEOUT
+15:33:36.227 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF184 result=TIMEOUT
+15:33:36.767 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF185 result=TIMEOUT
+15:33:36.812 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=ext did=0xF186 result=POS len=3
+15:33:36.859 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=ext did=0xF187 result=POS len=16
+15:33:37.401 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF188 result=TIMEOUT
+15:33:37.446 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=ext did=0xF189 result=POS len=10
+15:33:37.492 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=ext did=0xF18A result=POS len=7
+15:33:37.538 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=ext did=0xF18B result=POS len=8
+15:33:38.078 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF18C result=TIMEOUT
+15:33:38.126 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=ext did=0xF190 result=POS len=19
+15:33:38.174 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=ext did=0xF195 result=POS len=18
+15:33:38.715 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF197 result=TIMEOUT
+15:33:39.256 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF198 result=TIMEOUT
+15:33:39.796 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF199 result=TIMEOUT
+15:33:40.338 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF19E result=TIMEOUT
+15:33:40.879 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF1A0 result=TIMEOUT
+15:33:41.420 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF1A1 result=TIMEOUT
+15:33:41.962 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF1A2 result=TIMEOUT
+15:33:42.504 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF1A3 result=TIMEOUT
+15:33:42.552 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=ext did=0xF1A4 result=POS len=4
+15:33:42.598 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=ext did=0xF1A5 result=POS len=3
+15:33:42.644 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7C9 session=ext did=0xF1A6 result=POS len=6
+15:33:43.185 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF1A7 result=TIMEOUT
+15:33:43.726 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF1A8 result=TIMEOUT
+15:33:44.267 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF1A9 result=TIMEOUT
+15:33:44.808 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7C9 session=ext did=0xF1AA result=TIMEOUT
+15:33:44.894 [p05_did_read.mp64][p05_did_read.cpp][p05_main][461] 
+15:33:44.894 [p05_did_read.mp64][p05_did_read.cpp][p05_main][462] ---- ECU 0x7EE () ----
+15:33:44.911 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF180 result=NRC_31
+15:33:44.971 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF181 result=NRC_31
+15:33:45.031 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF182 result=NRC_31
+15:33:45.091 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF183 result=NRC_31
+15:33:45.151 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF184 result=NRC_31
+15:33:45.211 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF185 result=NRC_31
+15:33:45.271 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF186 result=NRC_31
+15:33:45.331 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EE session=def did=0xF187 result=POS len=16
+15:33:45.872 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EE session=def did=0xF188 result=TIMEOUT
+15:33:46.412 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EE session=def did=0xF189 result=TIMEOUT
+15:33:46.472 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EE session=def did=0xF18A result=POS len=7
+15:33:47.013 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EE session=def did=0xF18B result=TIMEOUT
+15:33:47.554 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EE session=def did=0xF18C result=TIMEOUT
+15:33:47.611 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EE session=def did=0xF190 result=POS len=19
+15:33:48.153 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EE session=def did=0xF195 result=TIMEOUT
+15:33:48.695 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EE session=def did=0xF197 result=TIMEOUT
+15:33:48.751 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF198 result=NRC_31
+15:33:48.811 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF199 result=NRC_31
+15:33:48.871 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF19E result=NRC_31
+15:33:48.931 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF1A0 result=NRC_31
+15:33:48.991 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF1A1 result=NRC_31
+15:33:49.052 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF1A2 result=NRC_31
+15:33:49.111 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF1A3 result=NRC_31
+15:33:49.171 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF1A4 result=NRC_31
+15:33:49.231 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF1A5 result=NRC_31
+15:33:49.291 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF1A6 result=NRC_31
+15:33:49.351 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF1A7 result=NRC_31
+15:33:49.412 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF1A8 result=NRC_31
+15:33:49.475 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF1A9 result=NRC_31
+15:33:49.531 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=def did=0xF1AA result=NRC_31
+15:33:49.651 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF180 result=NRC_31
+15:33:49.711 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF181 result=NRC_31
+15:33:49.772 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF182 result=NRC_31
+15:33:49.831 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF183 result=NRC_31
+15:33:49.891 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF184 result=NRC_31
+15:33:49.951 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF185 result=NRC_31
+15:33:50.011 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF186 result=NRC_31
+15:33:50.072 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EE session=ext did=0xF187 result=POS len=16
+15:33:50.614 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EE session=ext did=0xF188 result=TIMEOUT
+15:33:51.156 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EE session=ext did=0xF189 result=TIMEOUT
+15:33:51.211 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EE session=ext did=0xF18A result=POS len=7
+15:33:51.752 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EE session=ext did=0xF18B result=TIMEOUT
+15:33:52.293 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EE session=ext did=0xF18C result=TIMEOUT
+15:33:52.352 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EE session=ext did=0xF190 result=POS len=19
+15:33:52.893 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EE session=ext did=0xF195 result=TIMEOUT
+15:33:53.434 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EE session=ext did=0xF197 result=TIMEOUT
+15:33:53.492 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF198 result=NRC_31
+15:33:53.551 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF199 result=NRC_31
+15:33:53.612 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF19E result=NRC_31
+15:33:53.671 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF1A0 result=NRC_31
+15:33:53.732 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF1A1 result=NRC_31
+15:33:53.792 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF1A2 result=NRC_31
+15:33:53.852 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF1A3 result=NRC_31
+15:33:53.912 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF1A4 result=NRC_31
+15:33:53.971 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF1A5 result=NRC_31
+15:33:54.031 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF1A6 result=NRC_31
+15:33:54.092 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF1A7 result=NRC_31
+15:33:54.152 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF1A8 result=NRC_31
+15:33:54.212 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF1A9 result=NRC_31
+15:33:54.271 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EE session=ext did=0xF1AA result=NRC_31
+15:33:54.373 [p05_did_read.mp64][p05_did_read.cpp][p05_main][461] 
+15:33:54.373 [p05_did_read.mp64][p05_did_read.cpp][p05_main][462] ---- ECU 0x7EF () ----
+15:33:54.384 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EF session=def did=0xF180 result=POS len=18
+15:33:54.925 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EF session=def did=0xF181 result=TIMEOUT
+15:33:54.973 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EF session=def did=0xF182 result=POS len=12
+15:33:55.514 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EF session=def did=0xF183 result=TIMEOUT
+15:33:55.563 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EF session=def did=0xF184 result=POS len=11
+15:33:56.104 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EF session=def did=0xF185 result=TIMEOUT
+15:33:56.154 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EF session=def did=0xF186 result=POS len=3
+15:33:56.203 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EF session=def did=0xF187 result=POS len=16
+15:33:56.744 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EF session=def did=0xF188 result=TIMEOUT
+15:33:56.794 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EF session=def did=0xF189 result=POS len=10
+15:33:57.334 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EF session=def did=0xF18A result=TIMEOUT
+15:33:57.384 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EF session=def did=0xF18B result=POS len=6
+15:33:57.434 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EF session=def did=0xF18C result=POS len=22
+15:33:57.974 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EF session=def did=0xF190 result=TIMEOUT
+15:33:58.023 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EF session=def did=0xF195 result=POS len=18
+15:33:58.564 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EF session=def did=0xF197 result=TIMEOUT
+15:33:58.613 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EF session=def did=0xF198 result=NRC_31
+15:33:58.663 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EF session=def did=0xF199 result=POS len=6
+15:33:58.713 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EF session=def did=0xF19E result=NRC_31
+15:33:58.763 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EF session=def did=0xF1A0 result=NRC_31
+15:33:58.813 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EF session=def did=0xF1A1 result=POS len=14
+15:33:59.355 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][407] [p05] DID ecu=0x7EF session=def did=0xF1A2 result=TIMEOUT
+15:33:59.403 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EF session=def did=0xF1A3 result=NRC_31
+15:33:59.453 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EF session=def did=0xF1A4 result=NRC_31
+15:33:59.503 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EF session=def did=0xF1A5 result=NRC_31
+15:33:59.553 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EF session=def did=0xF1A6 result=NRC_31
+15:33:59.603 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EF session=def did=0xF1A7 result=NRC_31
+15:33:59.653 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EF session=def did=0xF1A8 result=NRC_31
+15:33:59.703 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][404] [p05] DID ecu=0x7EF session=def did=0xF1A9 result=NRC_31
+15:33:59.753 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][400] [p05] DID ecu=0x7EF session=def did=0xF1AA result=POS len=12
+15:34:01.295 [p05_did_read.mp64][p05_did_read.cpp][test_ecu_dids][383] [p05] SKIP_SESSION ecu=0x7EF session=ext reason=enter_failed
+15:34:01.295 [p05_did_read.mp64][p05_did_read.cpp][p05_main][469] 
+15:34:01.295 [p05_did_read.mp64][p05_did_read.cpp][p05_main][470] ---- 广播探测 (Mode 22 0x7DF) ----
+15:34:01.298 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][439] [p05] BCAST_DID did=0xF186 ecu=0x7C9 result=POS
+15:34:01.301 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][439] [p05] BCAST_DID did=0xF186 ecu=0x7C8 result=POS
+15:34:01.303 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][439] [p05] BCAST_DID did=0xF186 ecu=0x7EF result=POS
+15:34:01.304 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][439] [p05] BCAST_DID did=0xF186 ecu=0x759 result=POS
+15:34:01.308 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][439] [p05] BCAST_DID did=0xF186 ecu=0x70E result=POS
+15:34:01.313 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][439] [p05] BCAST_DID did=0xF186 ecu=0x779 result=POS
+15:34:03.799 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF187 ecu=0x77F result=POS_MF
+15:34:03.802 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF187 ecu=0x7C9 result=POS_MF
+15:34:03.803 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF187 ecu=0x7C8 result=POS_MF
+15:34:03.803 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF187 ecu=0x759 result=POS_MF
+15:34:03.809 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF187 ecu=0x70E result=POS_MF
+15:34:03.811 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF187 ecu=0x7EE result=POS_MF
+15:34:03.813 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF187 ecu=0x779 result=POS_MF
+15:34:03.815 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF187 ecu=0x749 result=POS_MF
+15:34:06.303 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF188 ecu=0x7EF result=POS_MF
+15:34:06.306 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF188 ecu=0x7C8 result=POS_MF
+15:34:06.310 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF188 ecu=0x70E result=POS_MF
+15:34:06.313 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF188 ecu=0x779 result=POS_MF
+15:34:08.802 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][442] [p05] BCAST_DID did=0xF190 ecu=0x77F result=NRC_78
+15:34:08.803 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF190 ecu=0x7EF result=POS_MF
+15:34:08.803 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF190 ecu=0x7C9 result=POS_MF
+15:34:08.803 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF190 ecu=0x77F result=POS_MF
+15:34:08.804 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF190 ecu=0x759 result=POS_MF
+15:34:08.808 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF190 ecu=0x7C8 result=POS_MF
+15:34:08.813 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF190 ecu=0x70E result=POS_MF
+15:34:08.813 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF190 ecu=0x779 result=POS_MF
+15:34:08.822 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF190 ecu=0x7EE result=POS_MF
+15:34:08.823 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][446] [p05] BCAST_DID did=0xF190 ecu=0x749 result=POS_MF
+15:34:11.308 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][439] [p05] BCAST_DID did=0xF199 ecu=0x70E result=POS
+15:34:11.311 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][439] [p05] BCAST_DID did=0xF199 ecu=0x7C8 result=POS
+15:34:11.313 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][439] [p05] BCAST_DID did=0xF199 ecu=0x7EF result=POS
+15:34:11.313 [p05_did_read.mp64][p05_did_read.cpp][broadcast_did_probe][439] [p05] BCAST_DID did=0xF199 ecu=0x779 result=POS
+15:34:13.802 [p05_did_read.mp64][p05_did_read.cpp][p05_main][477] 
+15:34:13.802 [p05_did_read.mp64][p05_did_read.cpp][p05_main][478] [p05] SUMMARY total=600
+15:34:13.802 [p05_did_read.mp64][p05_did_read.cpp][p05_main][479] [p05] 完成. 请导出日志.
+15:34:13.844 脚本已停止

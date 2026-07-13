@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-06-27T17:26:09",
+  "source": "phase_11_log_parse",
+  "ecus": {
+    "0x70E": {
+      "bcast_dids": {
+        "0xF186": "POS",
+        "0xF187": "POS_MF",
+        "0xF188": "POS_MF",
+        "0xF18A": "POS_MF",
+        "0xF18C": "POS_MF",
+        "0xF190": "POS_MF",
+        "0xF199": "POS"
+      },
+      "direct_dids": {
+        "0xF186": "POS",
+        "0xF187": "POS_MF",
+        "0xF188": "TIMEOUT",
+        "0xF18A": "POS_MF",
+        "0xF18C": "TIMEOUT",
+        "0xF190": "POS_MF",
+        "0xF199": "TIMEOUT"
+      },
+      "comm_ctrl": {
+        "0x00": "NRC_13"
+      },
+      "bcast_pos_count": 7,
+      "direct_pos_count": 4,
+      "likely_gateway_filtering": false
+    },
+    "0x759": {
+      "bcast_dids": {
+        "0xF186": "POS",
+        "0xF187": "POS_MF",
+        "0xF18A": "POS_MF",
+        "0xF190": "POS_MF"
+      },
+      "direct_dids": {
+        "0xF186": "POS",
+        "0xF187": "POS_MF",
+        "0xF188": "TIMEOUT",
+        "0xF18A": "TIMEOUT",
+        "0xF18C": "NRC_31",
+        "0xF190": "POS_MF",
+        "0xF199": "TIMEOUT"
+      },
+      "comm_ctrl": {},
+      "bcast_pos_count": 4,
+      "direct_pos_count": 3,
+      "likely_gateway_filtering": false
+    },
+    "0x7C9": {
+      "bcast_dids": {
+        "0xF186": "POS",
+        "0xF187": "POS_MF",
+        "0xF18A": "POS_MF",
+        "0xF190": "POS_MF"
+      },
+      "direct_dids": {
+        "0xF186": "POS",
+        "0xF187": "POS_MF",
+        "0xF188": "TIMEOUT",
+        "0xF18A": "POS_MF",
+        "0xF18C": "TIMEOUT",
+        "0xF190": "POS_MF",
+        "0xF199": "TIMEOUT"
+      },
+      "comm_ctrl": {
+        "0x00": "POS"
+      },
+      "bcast_pos_count": 4,
+      "direct_pos_count": 4,
+      "likely_gateway_filtering": false
+    },
+    "0x7C8": {
+      "bcast_dids": {
+        "0xF186": "POS",
+        "0xF187": "POS_MF",
+        "0xF188": "POS_MF",
+        "0xF18A": "POS_MF",
+        "0xF190": "POS_MF",
+        "0xF199": "POS"
+      },
+      "direct_dids": {
+        "0xF186": "POS",
+        "0xF187": "POS_MF",
+        "0xF188": "TIMEOUT",
+        "0xF18A": "POS_MF",
+        "0xF18C": "TIMEOUT",
+        "0xF190": "POS_MF",
+        "0xF199": "TIMEOUT"
+      },
+      "comm_ctrl": {
+        "0x00": "NRC_13"
+      },
+      "bcast_pos_count": 6,
+      "direct_pos_count": 4,
+      "likely_gateway_filtering": false
+    },
+    "0x7EF": {
+      "bcast_dids": {
+        "0xF186": "POS",
+        "0xF18A": "POS_MF",
+        "0xF18C": "POS_MF",
+        "0xF190": "POS_MF"
+      },
+      "direct_dids": {
+        "0xF186": "POS",
+        "0xF187": "POS_MF",
+        "0xF188": "TIMEOUT",
+        "0xF18A": "POS_MF",
+        "0xF18C": "TIMEOUT",
+        "0xF190": "POS_MF",
+        "0xF199": "TIMEOUT"
+      },
+      "comm_ctrl": {
+        "0x00": "NRC_13"
+      },
+      "bcast_pos_count": 4,
+      "direct_pos_count": 4,
+      "likely_gateway_filtering": false
+    },
+    "0x779": {
+      "bcast_dids": {
+        "0xF186": "POS",
+        "0xF187": "POS_MF",
+        "0xF188": "POS_MF",
+        "0xF18A": "POS_MF",
+        "0xF18C": "POS_MF",
+        "0xF190": "POS_MF",
+        "0xF199": "POS"
+      },
+      "direct_dids": {
+        "0xF186": "POS",
+        "0xF187": "POS_MF",
+        "0xF188": "TIMEOUT",
+        "0xF18A": "TIMEOUT",
+        "0xF18C": "POS_MF",
+        "0xF190": "TIMEOUT",
+        "0xF199": "TIMEOUT"
+      },
+      "comm_ctrl": {
+        "0x00": "NRC_13"
+      },
+      "bcast_pos_count": 7,
+      "direct_pos_count": 3,
+      "likely_gateway_filtering": false
+    },
+    "0x77F": {
+      "bcast_dids": {
+        "0xF187": "POS_MF",
+        "0xF18A": "POS_MF",
+        "0xF190": "POS_MF"
+      },
+      "direct_dids": {
+        "0xF186": "NRC_31",
+        "0xF187": "POS_MF",
+        "0xF188": "TIMEOUT",
+        "0xF18A": "TIMEOUT",
+        "0xF18C": "NRC_31",
+        "0xF190": "NRC_78",
+        "0xF199": "POS_MF"
+      },
+      "comm_ctrl": {},
+      "bcast_pos_count": 3,
+      "direct_pos_count": 2,
+      "likely_gateway_filtering": false
+    },
+    "0x7EE": {
+      "bcast_dids": {
+        "0xF187": "POS_MF",
+        "0xF18A": "POS_MF",
+        "0xF18C": "POS_MF",
+        "0xF190": "POS_MF"
+      },
+      "direct_dids": {
+        "0xF186": "NRC_31",
+        "0xF187": "POS_MF",
+        "0xF188": "TIMEOUT",
+        "0xF18A": "TIMEOUT",
+        "0xF18C": "POS_MF",
+        "0xF190": "TIMEOUT",
+        "0xF199": "TIMEOUT"
+      },
+      "comm_ctrl": {
+        "0x00": "NRC_22"
+      },
+      "bcast_pos_count": 4,
+      "direct_pos_count": 2,
+      "likely_gateway_filtering": false
+    },
+    "0x749": {
+      "bcast_dids": {
+        "0xF187": "POS_MF",
+        "0xF18A": "POS_MF",
+        "0xF18C": "POS_MF",
+        "0xF190": "POS_MF"
+      },
+      "direct_dids": {
+        "0xF186": "NRC_31",
+        "0xF187": "POS_MF",
+        "0xF188": "TIMEOUT",
+        "0xF18A": "NRC_31",
+        "0xF18C": "TIMEOUT",
+        "0xF190": "POS_MF",
+        "0xF199": "TIMEOUT"
+      },
+      "comm_ctrl": {
+        "0x00": "NRC_13"
+      },
+      "bcast_pos_count": 4,
+      "direct_pos_count": 2,
+      "likely_gateway_filtering": false
+    },
+    "0x78C": {
+      "bcast_dids": {},
+      "direct_dids": {
+        "0xF186": "POS",
+        "0xF187": "POS_MF",
+        "0xF188": "TIMEOUT",
+        "0xF18A": "POS_MF",
+        "0xF18C": "TIMEOUT",
+        "0xF190": "POS_MF",
+        "0xF199": "TIMEOUT"
+      },
+      "comm_ctrl": {
+        "0x00": "NRC_13"
+      },
+      "bcast_pos_count": 0,
+      "direct_pos_count": 4,
+      "likely_gateway_filtering": true
+    }
+  },
+  "summary": {
+    "likely_gateway_ecus": [
+      "0x78C"
+    ]
+  }
+}

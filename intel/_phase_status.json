@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-07-09T22:29:12",
+  "phases": {
+    "01": {
+      "name": "接入与拓扑发现",
+      "status": "completed",
+      "log_file": "01_topology.txt",
+      "executed_at": "2026-07-09T22:29:12",
+      "operator_notes": ""
+    },
+    "02": {
+      "name": "协议合规性扫描",
+      "status": "completed",
+      "log_file": "02_protocol.txt",
+      "executed_at": "2026-06-27T11:58:17",
+      "operator_notes": ""
+    },
+    "03": {
+      "name": "会话状态机分析",
+      "status": "completed",
+      "log_file": "03_session.txt",
+      "executed_at": "2026-06-27T14:50:35",
+      "operator_notes": ""
+    },
+    "05": {
+      "name": "DID 读取防护",
+      "status": "completed",
+      "log_file": "05_did_read.txt",
+      "executed_at": "2026-06-27T15:37:01",
+      "operator_notes": ""
+    },
+    "06": {
+      "name": "DID 写入防护",
+      "status": "completed",
+      "log_file": "06_did_write.txt",
+      "executed_at": "2026-06-27T15:52:30",
+      "operator_notes": ""
+    },
+    "07": {
+      "name": "内存读写防护",
+      "status": "completed",
+      "log_file": "07_memory.txt",
+      "executed_at": "2026-06-27T16:00:39",
+      "operator_notes": ""
+    },
+    "08": {
+      "name": "DTC 故障诊断",
+      "status": "completed",
+      "log_file": "08_dtc.txt",
+      "executed_at": "2026-06-27T16:13:46",
+      "operator_notes": ""
+    },
+    "09": {
+      "name": "例程控制",
+      "status": "completed",
+      "log_file": "09_routine.txt",
+      "executed_at": "2026-06-27T17:20:25",
+      "operator_notes": ""
+    },
+    "10": {
+      "name": "固件刷写攻击面",
+      "status": "completed",
+      "log_file": "10_flash.txt",
+      "executed_at": "2026-06-27T17:23:37",
+      "operator_notes": ""
+    },
+    "11": {
+      "name": "网关与跨子网",
+      "status": "completed",
+      "log_file": "11_gateway.txt",
+      "executed_at": "2026-06-27T17:26:09",
+      "operator_notes": ""
+    },
+    "12": {
+      "name": "Fuzz (可选)",
+      "status": "completed",
+      "log_file": "12_fuzz.txt",
+      "executed_at": "2026-06-27T17:30:45",
+      "operator_notes": ""
+    },
+    "04": {
+      "name": "SecAccess 安全访问",
+      "status": "completed",
+      "log_file": "04_secaccess.txt",
+      "executed_at": "2026-06-27T15:21:48",
+      "operator_notes": ""
+    }
+  }
+}

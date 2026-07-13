@@ -1,0 +1,10 @@
+{# 单个 section 的复用片段: /help 页整合 + offcanvas 抽屉都用它 #}
+<div class="help-section" id="section-{{ section.id }}">
+  <div class="d-flex align-items-baseline gap-2 mb-2">
+    <h5 class="mb-0">{{ section.title }}</h5>
+    <small class="text-muted">{{ section.brief }}</small>
+  </div>
+  <div class="help-body">
+    {{ section.html | safe }}
+  </div>
+</div>

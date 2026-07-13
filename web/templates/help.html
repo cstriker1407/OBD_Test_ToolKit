@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}帮助中心{% endblock %}
+{% block content %}
+
+<div class="row g-3">
+
+  {# 左侧目录 #}
+  <div class="col-lg-3">
+    <div class="card shadow-sm sticky-top" style="top:.5rem">
+      <div class="card-header bg-white">
+        <h6 class="mb-0"><i class="bi bi-list-ul text-primary"></i> 目录</h6>
+      </div>
+      <div class="card-body p-2 small" style="max-height:calc(100vh - 6rem); overflow:auto">
+        <div class="text-muted small mb-1">概念术语</div>
+        <ul class="list-unstyled mb-3">
+          {% for s in concepts %}
+          <li><a href="#section-{{ s.id }}" class="text-decoration-none">{{ s.title }}</a></li>
+          {% endfor %}
+        </ul>
+
+        <div class="text-muted small mb-1">阶段详解</div>
+        <ul class="list-unstyled mb-0">
+          {% for s in phases_help %}
+          <li><a href="#section-{{ s.id }}" class="text-decoration-none">{{ s.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  {# 右侧内容 #}
+  <div class="col-lg-9">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h4 class="mb-2"><i class="bi bi-book text-primary"></i> 帮助中心</h4>
+        <p class="text-muted small mb-0">
+          按主题浏览术语和 phase 详解. 左侧目录支持锚点跳转; 也可以在信息清单 / 首页各 phase 卡片
+          点右上角 <i class="bi bi-question-circle"></i> 图标, 侧边抽屉快速看当前 phase.
+        </p>
+      </div>
+    </div>
+
+    {# 概念术语 #}
+    <div class="card shadow-sm mb-3">
+      <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="bi bi-braces text-primary"></i> 概念术语</h5>
+      </div>
+      <div class="card-body">
+        {% for s in concepts %}
+        {% set section = s %}
+        {% include '_help_snippet.html' %}
+        {% if not loop.last %}<hr class="my-3">{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    {# 各 phase 详解 #}
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="bi bi-diagram-3 text-primary"></i> 阶段详解 (12 phase)</h5>
+      </div>
+      <div class="card-body">
+        {% for s in phases_help %}
+        {% set section = s %}
+        {% include '_help_snippet.html' %}
+        {% if not loop.last %}<hr class="my-3">{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<style>
+  .help-body table.table { margin-bottom: .75rem; }
+  .help-body ul, .help-body ol { padding-left: 1.25rem; margin-bottom: .5rem; }
+  .help-body h6 { color: #6c757d; text-transform: uppercase; font-size: .75rem;
+                  letter-spacing: .5px; margin-top: 1rem; margin-bottom: .5rem; }
+  .help-body code { color: #d63384; font-size: .875em; }
+  html { scroll-padding-top: 1rem; }
+</style>
+{% endblock %}

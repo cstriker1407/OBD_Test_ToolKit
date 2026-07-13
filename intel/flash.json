@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-06-27T17:23:37",
+  "source": "phase_10_log_parse",
+  "ecus": {
+    "0x70E": {
+      "prog_enter": "NRC_7E",
+      "flash_sids": {},
+      "link_ctrl": {}
+    },
+    "0x749": {
+      "prog_enter": "NRC_12",
+      "flash_sids": {},
+      "link_ctrl": {}
+    },
+    "0x759": {
+      "prog_enter": "NRC_7E",
+      "flash_sids": {},
+      "link_ctrl": {}
+    },
+    "0x779": {
+      "prog_enter": "POS",
+      "flash_sids": {
+        "0x34": "NRC_13",
+        "0x35": "NRC_11",
+        "0x36": "NRC_24",
+        "0x37": "NRC_24"
+      },
+      "link_ctrl": {
+        "0x00": "NRC_11"
+      }
+    },
+    "0x77F": {
+      "prog_enter": "NRC_7E",
+      "flash_sids": {},
+      "link_ctrl": {}
+    },
+    "0x78C": {
+      "prog_enter": "NRC_7E",
+      "flash_sids": {},
+      "link_ctrl": {}
+    },
+    "0x7C8": {
+      "prog_enter": "NRC_7E",
+      "flash_sids": {},
+      "link_ctrl": {}
+    },
+    "0x7C9": {
+      "prog_enter": "NRC_22",
+      "flash_sids": {},
+      "link_ctrl": {}
+    },
+    "0x7EE": {
+      "prog_enter": "POS",
+      "flash_sids": {
+        "0x34": "NRC_33",
+        "0x35": "NRC_11",
+        "0x36": "NRC_33",
+        "0x37": "NRC_33"
+      },
+      "link_ctrl": {
+        "0x00": "NRC_11"
+      }
+    },
+    "0x7EF": {
+      "prog_enter": "NRC_7E",
+      "flash_sids": {},
+      "link_ctrl": {}
+    }
+  },
+  "summary": {
+    "programming_session_no_auth": [
+      "0x779",
+      "0x7EE"
+    ],
+    "flash_chain_reachable": [
+      "0x779",
+      "0x7EE"
+    ],
+    "total_ecus": 10
+  }
+}

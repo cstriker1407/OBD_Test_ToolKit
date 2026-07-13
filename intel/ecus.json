@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-07-09T22:35:44",
+  "source": "phase_01_log_parse",
+  "ecus": [
+    {
+      "resp_id": "0X70E",
+      "req_id": "0X706",
+      "padding": "0X00",
+      "p2_max_ms": 50,
+      "addressing": "oem",
+      "identity": "ECUA",
+      "notes": "discovered via 11-BC"
+    },
+    {
+      "resp_id": "0X749",
+      "req_id": "0X741",
+      "padding": "0X00",
+      "p2_max_ms": 50,
+      "addressing": "oem",
+      "identity": "ECUB",
+      "notes": "discovered via 11-BC"
+    },
+    {
+      "resp_id": "0x759",
+      "req_id": "0x751",
+      "padding": "0x00",
+      "p2_max_ms": 50,
+      "addressing": "oem",
+      "identity": "",
+      "notes": "discovered via 11-BC"
+    },
+    {
+      "resp_id": "0x779",
+      "req_id": "0x771",
+      "padding": "0x00",
+      "p2_max_ms": 50,
+      "addressing": "oem",
+      "identity": "",
+      "notes": "discovered via 11-BC"
+    },
+    {
+      "resp_id": "0x77F",
+      "req_id": "0x777",
+      "padding": "0x00",
+      "p2_max_ms": 50,
+      "addressing": "oem",
+      "identity": "",
+      "notes": "discovered via 11-BC"
+    },
+    {
+      "resp_id": "0x78C",
+      "req_id": "0x784",
+      "padding": "0x00",
+      "p2_max_ms": 50,
+      "addressing": "oem",
+      "identity": "",
+      "notes": "discovered via 11-BC"
+    },
+    {
+      "resp_id": "0x7C8",
+      "req_id": "0x7C0",
+      "padding": "0x00",
+      "p2_max_ms": 50,
+      "addressing": "oem",
+      "identity": "",
+      "notes": "discovered via 11-BC"
+    },
+    {
+      "resp_id": "0x7C9",
+      "req_id": "0x7C1",
+      "padding": "0x00",
+      "p2_max_ms": 50,
+      "addressing": "oem",
+      "identity": "",
+      "notes": "discovered via 11-BC"
+    },
+    {
+      "resp_id": "0x7EE",
+      "req_id": "0x7E6",
+      "padding": "0x00",
+      "p2_max_ms": 50,
+      "addressing": "iso15765-4",
+      "identity": "",
+      "notes": "discovered via 11-BC"
+    },
+    {
+      "resp_id": "0x7EF",
+      "req_id": "0x7E7",
+      "padding": "0x00",
+      "p2_max_ms": 50,
+      "addressing": "iso15765-4",
+      "identity": "",
+      "notes": "discovered via 11-BC"
+    }
+  ]
+}

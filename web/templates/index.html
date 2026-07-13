@@ -1,0 +1,197 @@
+﻿{% extends "base.html" %}
+{% block title %}测试总览 - OBD Test ToolKit{% endblock %}
+{% block content %}
+
+{% set obd = project_meta.obd_interface or {} %}
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+
+    <!-- 标题行 -->
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <div>
+        <h5 class="card-title mb-1">
+          <i class="bi bi-clipboard2-check-fill text-primary"></i>
+          {{ project_meta.project_name or '（未命名项目）' }}
+        </h5>
+        <div class="d-flex align-items-center gap-2 mt-1 small text-muted">
+          {% if project_meta.project_id %}
+          <span><i class="bi bi-hash text-primary"></i> <span class="font-monospace">{{ project_meta.project_id }}</span></span>
+          {% endif %}
+          {% if project_meta.project_id and project_meta.version %}
+          <span class="text-secondary" style="opacity:.5">|</span>
+          {% endif %}
+          {% if project_meta.version %}
+          <span><i class="bi bi-tag text-primary"></i> {{ project_meta.version }}</span>
+          {% endif %}
+          {% if not project_meta.project_id and not project_meta.version %}
+          <span class="fst-italic">（项目信息未设置）</span>
+          {% endif %}
+        </div>
+      </div>
+      <a href="{{ url_for('config_project') }}" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-pencil"></i> 编辑
+      </a>
+    </div>
+
+    <!-- 子 tab: 项目基本信息 / TSMaster 配置 -->
+    <ul class="nav nav-pills mb-3 small" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link active py-1 px-3" data-bs-toggle="pill" href="#proj-basic">
+          <i class="bi bi-info-circle"></i> 项目信息
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link py-1 px-3" data-bs-toggle="pill" href="#proj-tsmaster">
+          <i class="bi bi-plug"></i> TSMaster 配置
+        </a>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- 基本信息 -->
+      <div class="tab-pane fade show active" id="proj-basic">
+        <div class="row g-3">
+          <div class="col-md-3 col-sm-6">
+            <small class="text-muted d-block"><i class="bi bi-calendar3"></i> 测试日期</small>
+            <span class="fw-semibold">{{ project_meta.test_date or '—' }}</span>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <small class="text-muted d-block"><i class="bi bi-person"></i> 测试人员</small>
+            <span class="fw-semibold">{{ project_meta.tester or '—' }}</span>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <small class="text-muted d-block"><i class="bi bi-car-front"></i> 车型</small>
+            <span class="fw-semibold">{{ project_meta.vehicle_type_redacted or '—' }}</span>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <small class="text-muted d-block"><i class="bi bi-file-earmark-text"></i> 测试报告</small>
+            <a href="{{ url_for('report_view') }}" class="fw-semibold text-decoration-none">
+              查看 / 生成 <i class="bi bi-arrow-right-short"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TSMaster 配置 -->
+      <div class="tab-pane fade" id="proj-tsmaster">
+        <div class="row g-3">
+          <div class="col-md-3 col-sm-6">
+            <small class="text-muted d-block"><i class="bi bi-speedometer"></i> 波特率</small>
+            <span class="fw-semibold">{{ obd.baudrate_kbps or 500 }} kbps</span>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <small class="text-muted d-block"><i class="bi bi-plug"></i> TSMaster 通道</small>
+            <span class="fw-semibold">CAN {{ obd.channel or 1 }}</span>
+            <small class="text-muted d-block" style="font-size:.7rem">FIdxChn = {{ (obd.channel or 1) - 1 }}</small>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <small class="text-muted d-block"><i class="bi bi-file-earmark-code"></i> 脚本目录</small>
+            <span class="fw-semibold small font-monospace">tsmaster/MiniProgram/CSrc/</span>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <small class="text-muted d-block"><i class="bi bi-folder"></i> 日志目录</small>
+            <span class="fw-semibold small font-monospace">tsmaster/logs/</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% if project_meta.notes %}
+    <hr class="my-3">
+    <div>
+      <small class="text-muted d-block mb-1"><i class="bi bi-journal-text"></i> 备注</small>
+      <p class="mb-0 small" style="white-space: pre-wrap;">{{ project_meta.notes }}</p>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+<!-- 识别信息汇总 — 各 phase 输出的关键指标, 点击直达详情 -->
+<h5 class="mb-3"><i class="bi bi-database"></i> 已识别信息</h5>
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-6 g-2 mb-4">
+  {% for label, count, anchor, icon, color in intel_summary %}
+  <div class="col">
+    <a href="{{ url_for('config_ecus') }}#{{ anchor }}"
+       class="card shadow-sm text-decoration-none text-dark h-100 stat-card border-0">
+      <div class="card-body py-2 px-3 d-flex align-items-center">
+        <div class="me-2 fs-4 text-{{ color }}"><i class="bi {{ icon }}"></i></div>
+        <div class="flex-grow-1 min-w-0">
+          <div class="small text-muted text-truncate">{{ label }}</div>
+          <div class="fs-5 fw-semibold">
+            {% if count is none %}
+              <span class="text-muted small">尚未运行</span>
+            {% else %}
+              {{ count }}
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
+<h5 class="mb-3"><i class="bi bi-grid"></i> 测试阶段 ({{ phases|length }} 个阶段)</h5>
+
+<div class="row g-3">
+  {% for phase in phases %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <a class="card shadow-sm phase-card status-{{ phase.status }} {% if not phase.can_run %}locked{% endif %} text-decoration-none text-dark h-100"
+       href="{{ url_for('phase_view', phase_id=phase.id) }}">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <span class="badge bg-secondary phase-id-badge">阶段 {{ phase.id }}</span>
+          <span class="d-flex align-items-center gap-2">
+            <span role="button" data-help-id="phase-{{ phase.id }}"
+                  class="text-muted" title="查看阶段说明" style="cursor:help"
+                  onclick="event.preventDefault()">
+              <i class="bi bi-question-circle"></i>
+            </span>
+            <span class="fs-5">
+              {% if phase.status == "completed" %}<i class="bi bi-check-circle-fill text-success"></i>
+              {% elif phase.status == "in_progress" %}<i class="bi bi-arrow-clockwise text-warning"></i>
+              {% elif not phase.can_run %}<i class="bi bi-lock-fill text-muted"></i>
+              {% endif %}
+            </span>
+          </span>
+        </div>
+        <h6 class="card-title mb-2">{{ phase.name }}</h6>
+        <p class="card-text text-muted small mb-3">{{ phase.description }}</p>
+
+        <div class="border-top pt-2 phase-io">
+          {# 必需输入 (reads) — 圆形角标; 推荐输入 (reads_opt) — 方角虚线 #}
+          <div class="d-flex align-items-start gap-2 mb-1">
+            <span class="phase-io-label"><i class="bi bi-arrow-right"></i> 输入</span>
+            <div class="d-flex flex-wrap gap-1 flex-grow-1">
+              {% for n, ok in phase.reads_satisfied.items() %}
+              <span class="badge dep-badge {% if ok %}bg-success-subtle text-success-emphasis{% else %}bg-danger-subtle text-danger-emphasis{% endif %}" title="必需: {{ label_of(n) }}">
+                {% if ok %}<i class="bi bi-check-circle-fill"></i>{% else %}<i class="bi bi-x-circle-fill"></i>{% endif %}
+                {{ label_of(n) }}<sup class="ms-1" style="font-size:.55rem;font-weight:700">必</sup>
+              </span>
+              {% endfor %}
+              {% for n, ok in phase.reads_opt_satisfied.items() %}
+              <span class="badge dep-badge dep-badge-opt {% if ok %}bg-info-subtle text-info-emphasis{% else %}bg-light text-muted{% endif %}" title="推荐: {{ label_of(n) }} (缺也能跑)">
+                {% if ok %}<i class="bi bi-check-circle"></i>{% else %}<i class="bi bi-dash-circle"></i>{% endif %}
+                {{ label_of(n) }}<sup class="ms-1" style="font-size:.55rem;font-weight:700">荐</sup>
+              </span>
+              {% endfor %}
+              {% if not phase.reads_satisfied and not phase.reads_opt_satisfied %}<span class="badge bg-secondary dep-badge">无</span>{% endif %}
+            </div>
+          </div>
+          <div class="d-flex align-items-start gap-2">
+            <span class="phase-io-label"><i class="bi bi-arrow-left"></i> 输出</span>
+            <div class="d-flex flex-wrap gap-1 flex-grow-1">
+              {% for w in phase.writes %}
+              <span class="badge dep-badge bg-info-subtle text-info-emphasis">{{ label_of(w) }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

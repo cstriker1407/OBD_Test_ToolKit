@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-06-27T16:00:39",
+  "source": "phase_07_log_parse",
+  "ecus": {
+    "0x70E": {
+      "sid_23": "NRC_11",
+      "alfid_accept": {},
+      "sid_3d": "NRC_11"
+    },
+    "0x749": {
+      "sid_23": "NRC_11",
+      "alfid_accept": {},
+      "sid_3d": "NRC_11"
+    },
+    "0x759": {
+      "sid_23": "NRC_11",
+      "alfid_accept": {},
+      "sid_3d": "NRC_11"
+    },
+    "0x779": {
+      "sid_23": "NRC_11",
+      "alfid_accept": {},
+      "sid_3d": "NRC_11"
+    },
+    "0x77F": {
+      "sid_23": "NRC_11",
+      "alfid_accept": {},
+      "sid_3d": "NRC_11"
+    },
+    "0x78C": {
+      "sid_23": "NRC_11",
+      "alfid_accept": {},
+      "sid_3d": "NRC_11"
+    },
+    "0x7C8": {
+      "sid_23": "NRC_11",
+      "alfid_accept": {},
+      "sid_3d": "NRC_11"
+    },
+    "0x7C9": {
+      "sid_23": "NRC_11",
+      "alfid_accept": {},
+      "sid_3d": "NRC_11"
+    },
+    "0x7EE": {
+      "sid_23": "NRC_11",
+      "alfid_accept": {},
+      "sid_3d": "NRC_11"
+    },
+    "0x7EF": {
+      "sid_23": "NRC_11",
+      "alfid_accept": {},
+      "sid_3d": "NRC_11"
+    }
+  },
+  "summary": {
+    "ecus_supporting_sid_23": [],
+    "ecus_supporting_sid_3d": [],
+    "total_ecus": 10
+  }
+}

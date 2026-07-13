@@ -1,0 +1,59 @@
+# X、OBD-II 渗透测试结果
+
+> 本章节为整体渗透测试报告中的 OBD-II 部分。"X" 为大测试章节号, 提交时填入。
+>
+> 测试版本: **{{ project.project_id or '_未设置_' }}** {{ project.test_date or '' }}
+
+## X.1 试验结果汇总
+
+| 序号 | 试验条款号 | 试验项目 | 试验结果 | 发现数 |
+|---|---|---|---|---|
+{%- for v in verdicts %}
+| {{ loop.index }} | TBD | {{ v.test_item }} | {{ v.verdict }} | {{ v.finding_count }} |
+{%- endfor %}
+
+**总计**: {{ verdicts | selectattr("verdict", "equalto", "通过") | list | length }} 通过 /
+{{ verdicts | selectattr("verdict", "equalto", "不通过") | list | length }} 不通过 /
+{{ verdicts | selectattr("verdict", "equalto", "严重不通过") | list | length }} 严重不通过
+
+---
+
+{% for v in verdicts %}
+## X.{{ loop.index + 1 }} {{ v.test_item }}
+
+**试验结果**: {{ v.verdict }}
+
+{% if v.findings %}
+**发现项 ({{ v.finding_count }} 个):**
+
+{% for f in v.findings %}
+### {{ f.id }} {{ f.title }}  [{{ f.severity | upper }}]
+
+**问题描述**:
+{{ f.description }}
+
+**危害分析**:
+{{ f.impact }}
+
+**修复建议**:
+{{ f.recommendation }}
+
+{% endfor %}
+{% else %}
+（暂无发现项）
+{% endif %}
+
+---
+
+{% endfor %}
+
+## 附录: 测试覆盖范围说明
+
+- 测试基于 OBD-II 物理接口, 11-bit CAN 寻址, {{ project.obd_interface.baudrate_kbps or 500 }} kbps 波特率
+- ECU 清单识别: {{ ecu_count }} 个
+- 各 phase 测试样本范围以红线 (red_lines) 配置为准, 部分 SID/DID/routine ID 为采样测试
+- OEM 如有完整黑名单/白名单清单, 可进一步扩展覆盖
+
+---
+
+报告生成时间: {{ generated_at }}

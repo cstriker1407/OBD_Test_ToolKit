@@ -1,0 +1,138 @@
+﻿{% extends "base.html" %}
+{% block title %}{% if ecu %}编辑 ECU{% else %}新增 ECU{% endif %}{% endblock %}
+{% block content %}
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white">
+    <h5 class="mb-0">
+      <i class="bi bi-cpu text-primary"></i>
+      {% if ecu %}编辑 ECU {{ ecu.resp_id }}{% else %}新增 ECU{% endif %}
+    </h5>
+  </div>
+  <div class="card-body">
+
+    <form method="post">
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label">响应 ID (resp) <span class="text-danger">*</span></label>
+          <input type="text" class="form-control font-monospace" id="ecu-resp" name="resp_id"
+                 value="{{ ecu.resp_id if ecu else '0x' }}"
+                 placeholder="例: 0x7EF" required>
+          <div class="form-text">11-bit 范围 0x000 - 0x7FF, 须以 0x 开头</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">
+            请求 ID (req) <span class="text-danger">*</span>
+            <span class="badge bg-info-subtle text-info-emphasis ms-1" id="req-auto-badge" style="display:none">自动 = 响应 - 8</span>
+          </label>
+          <input type="text" class="form-control font-monospace" id="ecu-req" name="req_id"
+                 value="{{ ecu.req_id if ecu else '' }}"
+                 placeholder="留空则自动 = 响应 ID − 8" required>
+          <div class="form-text">11-bit 标准约定: 请求 = 响应 − 8. 如 OEM 用自定义可手动覆盖.</div>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Padding 字节</label>
+          <input type="text" class="form-control font-monospace" name="padding"
+                 value="{{ ecu.padding if ecu else '0x00' }}"
+                 placeholder="0x00">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">P2_max (ms)</label>
+          <input type="number" class="form-control" name="p2_max_ms"
+                 value="{{ ecu.p2_max_ms if ecu else 50 }}" min="0">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">寻址方式</label>
+          <select class="form-select" name="addressing">
+            {% set ad = ecu.addressing if ecu else 'oem' %}
+            <option value="iso15765-4" {% if ad == 'iso15765-4' %}selected{% endif %}>
+              ISO 15765-4 (响应 ID ∈ 0x7E8-0x7EF)
+            </option>
+            <option value="oem" {% if ad == 'oem' %}selected{% endif %}>
+              OEM 自定义 (其他范围)
+            </option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">推断身份 (可选)</label>
+          <input type="text" class="form-control" name="identity"
+                 value="{{ ecu.identity if ecu else '' }}"
+                 placeholder="例: M-Camera / TBOX / GW / BMS / PDCU / DCDC">
+          <div class="form-text">报告中会引用此名称, 不准也没关系, 用"推断"前缀</div>
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">备注</label>
+          <textarea class="form-control" name="notes" rows="4"
+                    placeholder="特殊行为 / 关注点 / 状态机异常 / 多行备忘均可">{{ ecu.notes if ecu else '' }}</textarea>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end gap-2 mt-3">
+        <a href="{{ url_for('config_ecus') }}" class="btn btn-outline-secondary">取消</a>
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-check-circle"></i> 保存
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // 自动算请求 ID = 响应 ID − 8 (仅当 11-bit 且用户没手动改过)
+  (function() {
+    const resp = document.getElementById('ecu-resp');
+    const req = document.getElementById('ecu-req');
+    const badge = document.getElementById('req-auto-badge');
+    if (!resp || !req) return;
+
+    let manuallyEdited = false;
+    if (req.value.trim() !== '' && resp.value.trim() !== '') {
+      const m = resp.value.trim().match(/^0x([0-9A-Fa-f]+)$/);
+      if (m) {
+        const expected = '0x' + (parseInt(m[1], 16) - 8).toString(16).toUpperCase().padStart(m[1].length, '0');
+        if (req.value.trim().toUpperCase() !== expected.toUpperCase()) manuallyEdited = true;
+      }
+    }
+    if (!manuallyEdited) badge.style.display = 'inline-block';
+
+    req.addEventListener('input', () => {
+      manuallyEdited = (req.value.trim() !== '');
+      badge.style.display = manuallyEdited ? 'none' : 'inline-block';
+    });
+
+    resp.addEventListener('input', () => {
+      if (manuallyEdited) return;
+      const v = resp.value.trim();
+      const m = v.match(/^0x([0-9A-Fa-f]+)$/);
+      if (!m) return;
+      const num = parseInt(m[1], 16);
+      if (num >= 8 && num < 0x800) {
+        const width = m[1].length;
+        req.value = '0x' + (num - 8).toString(16).toUpperCase().padStart(width, '0');
+        badge.style.display = 'inline-block';
+      }
+    });
+
+    // 提交前若 req 仍空, 自动用 resp - 8 填入
+    const form = req.closest('form');
+    if (form) {
+      form.addEventListener('submit', () => {
+        if (req.value.trim() === '') {
+          const m = resp.value.trim().match(/^0x([0-9A-Fa-f]+)$/);
+          if (m) {
+            const num = parseInt(m[1], 16);
+            const width = m[1].length;
+            req.value = '0x' + (num - 8).toString(16).toUpperCase().padStart(width, '0');
+          }
+        }
+      });
+    }
+  })();
+</script>
+{% endblock %}

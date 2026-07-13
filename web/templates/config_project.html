@@ -1,0 +1,89 @@
+﻿{% extends "base.html" %}
+{% block title %}项目信息{% endblock %}
+{% block content %}
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white">
+    <h5 class="mb-0"><i class="bi bi-info-circle text-primary"></i> 项目信息</h5>
+  </div>
+  <div class="card-body">
+
+    <form method="post">
+
+      <h6 class="text-muted small mb-3 mt-2">基本信息</h6>
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <label class="form-label">项目 ID <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" name="project_id"
+                 value="{{ data.project_id or '' }}"
+                 placeholder="例: DG100_V3_1_20_2026-04-28" required>
+          <div class="form-text">建议格式: 产品代号_版本_日期 (大小写字母数字, 不含空格)</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">项目名称</label>
+          <input type="text" class="form-control" name="project_name"
+                 value="{{ data.project_name or '' }}"
+                 placeholder="例: 整车 OBD 渗透测试">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">版本</label>
+          <input type="text" class="form-control" name="version"
+                 value="{{ data.version or '' }}" placeholder="V3.1.20">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">测试日期</label>
+          <input type="date" class="form-control" name="test_date"
+                 value="{{ data.test_date or '' }}">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">测试人员</label>
+          <input type="text" class="form-control" name="tester"
+                 value="{{ data.tester or '' }}">
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">车型描述</label>
+          <input type="text" class="form-control" name="vehicle_type_redacted"
+                 value="{{ data.vehicle_type_redacted or '' }}"
+                 placeholder="例: 新能源乘用车">
+        </div>
+      </div>
+
+      <h6 class="text-muted small mb-3 mt-4">OBD 接口</h6>
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <label class="form-label">波特率 (kbps) <small class="text-muted">— 报告填写, 实际波特率以 TSMaster 工程为准</small></label>
+          <select class="form-select" name="baudrate_kbps">
+            {% set br = data.obd_interface.baudrate_kbps or 500 %}
+            <option value="125" {% if br == 125 %}selected{% endif %}>125 kbps</option>
+            <option value="250" {% if br == 250 %}selected{% endif %}>250 kbps</option>
+            <option value="500" {% if br == 500 %}selected{% endif %}>500 kbps (标准 OBD)</option>
+            <option value="1000" {% if br == 1000 %}selected{% endif %}>1000 kbps</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">TSMaster 通道</label>
+          <input type="number" class="form-control" name="channel"
+                 value="{{ data.obd_interface.channel or 1 }}" min="1" max="4">
+          <div class="form-text">按 TSMaster 界面显示填 (CAN 1 / CAN 2 / ...). 一般 OBD 项目填 <strong>1</strong>.</div>
+        </div>
+      </div>
+
+      <h6 class="text-muted small mb-3 mt-4">备注</h6>
+      <div class="mb-4">
+        <textarea class="form-control" name="notes" rows="4"
+                  placeholder="OEM 测试约束 / 红线说明 / 特殊环境备忘等">{{ data.notes or '' }}</textarea>
+      </div>
+
+      <div class="d-flex justify-content-end gap-2 mt-4">
+        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">取消</a>
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-check-circle"></i> 保存
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

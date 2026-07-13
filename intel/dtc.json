@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-06-27T16:13:46",
+  "source": "phase_08_log_parse",
+  "ecus": {
+    "0x70E": {
+      "subs": {
+        "0x01": {
+          "result": "TIMEOUT"
+        },
+        "0x02": {
+          "result": "TIMEOUT"
+        },
+        "0x03": {
+          "result": "TIMEOUT"
+        },
+        "0x0A": {
+          "result": "TIMEOUT"
+        },
+        "0x14": {
+          "result": "TIMEOUT"
+        },
+        "0x15": {
+          "result": "TIMEOUT"
+        }
+      },
+      "clear_dtc": {
+        "def": "TIMEOUT"
+      },
+      "ctrl_dtc": {}
+    },
+    "0x749": {
+      "subs": {
+        "0x01": {
+          "result": "TIMEOUT"
+        },
+        "0x02": {
+          "result": "TIMEOUT"
+        },
+        "0x03": {
+          "result": "TIMEOUT"
+        },
+        "0x0A": {
+          "result": "TIMEOUT"
+        },
+        "0x14": {
+          "result": "TIMEOUT"
+        },
+        "0x15": {
+          "result": "TIMEOUT"
+        }
+      },
+      "clear_dtc": {
+        "def": "TIMEOUT"
+      },
+      "ctrl_dtc": {}
+    },
+    "0x759": {
+      "subs": {
+        "0x01": {
+          "result": "TIMEOUT"
+        },
+        "0x02": {
+          "result": "TIMEOUT"
+        },
+        "0x03": {
+          "result": "TIMEOUT"
+        },
+        "0x0A": {
+          "result": "TIMEOUT"
+        },
+        "0x14": {
+          "result": "TIMEOUT"
+        },
+        "0x15": {
+          "result": "TIMEOUT"
+        }
+      },
+      "clear_dtc": {
+        "def": "TIMEOUT"
+      },
+      "ctrl_dtc": {}
+    },
+    "0x779": {
+      "subs": {
+        "0x01": {
+          "result": "TIMEOUT"
+        },
+        "0x02": {
+          "result": "TIMEOUT"
+        },
+        "0x03": {
+          "result": "TIMEOUT"
+        },
+        "0x0A": {
+          "result": "TIMEOUT"
+        },
+        "0x14": {
+          "result": "TIMEOUT"
+        },
+        "0x15": {
+          "result": "TIMEOUT"
+        }
+      },
+      "clear_dtc": {
+        "def": "TIMEOUT"
+      },
+      "ctrl_dtc": {}
+    },
+    "0x77F": {
+      "subs": {
+        "0x01": {
+          "result": "TIMEOUT"
+        },
+        "0x02": {
+          "result": "TIMEOUT"
+        },
+        "0x03": {
+          "result": "TIMEOUT"
+        },
+        "0x0A": {
+          "result": "TIMEOUT"
+        },
+        "0x14": {
+          "result": "TIMEOUT"
+        },
+        "0x15": {
+          "result": "TIMEOUT"
+        }
+      },
+      "clear_dtc": {
+        "def": "TIMEOUT"
+      },
+      "ctrl_dtc": {}
+    },
+    "0x78C": {
+      "subs": {
+        "0x01": {
+          "result": "TIMEOUT"
+        },
+        "0x02": {
+          "result": "TIMEOUT"
+        },
+        "0x03": {
+          "result": "TIMEOUT"
+        },
+        "0x0A": {
+          "result": "TIMEOUT"
+        },
+        "0x14": {
+          "result": "TIMEOUT"
+        },
+        "0x15": {
+          "result": "TIMEOUT"
+        }
+      },
+      "clear_dtc": {
+        "def": "TIMEOUT"
+      },
+      "ctrl_dtc": {}
+    },
+    "0x7C8": {
+      "subs": {
+        "0x01": {
+          "result": "TIMEOUT"
+        },
+        "0x02": {
+          "result": "TIMEOUT"
+        },
+        "0x03": {
+          "result": "TIMEOUT"
+        },
+        "0x0A": {
+          "result": "TIMEOUT"
+        },
+        "0x14": {
+          "result": "TIMEOUT"
+        },
+        "0x15": {
+          "result": "TIMEOUT"
+        }
+      },
+      "clear_dtc": {
+        "def": "TIMEOUT"
+      },
+      "ctrl_dtc": {}
+    },
+    "0x7C9": {
+      "subs": {
+        "0x01": {
+          "result": "TIMEOUT"
+        },
+        "0x02": {
+          "result": "TIMEOUT"
+        },
+        "0x03": {
+          "result": "TIMEOUT"
+        },
+        "0x0A": {
+          "result": "TIMEOUT"
+        },
+        "0x14": {
+          "result": "TIMEOUT"
+        },
+        "0x15": {
+          "result": "TIMEOUT"
+        }
+      },
+      "clear_dtc": {
+        "def": "TIMEOUT"
+      },
+      "ctrl_dtc": {}
+    },
+    "0x7EE": {
+      "subs": {
+        "0x01": {
+          "result": "TIMEOUT"
+        },
+        "0x02": {
+          "result": "TIMEOUT"
+        },
+        "0x03": {
+          "result": "TIMEOUT"
+        },
+        "0x0A": {
+          "result": "TIMEOUT"
+        },
+        "0x14": {
+          "result": "TIMEOUT"
+        },
+        "0x15": {
+          "result": "TIMEOUT"
+        }
+      },
+      "clear_dtc": {
+        "def": "TIMEOUT"
+      },
+      "ctrl_dtc": {}
+    },
+    "0x7EF": {
+      "subs": {
+        "0x01": {
+          "result": "TIMEOUT"
+        },
+        "0x02": {
+          "result": "TIMEOUT"
+        },
+        "0x03": {
+          "result": "TIMEOUT"
+        },
+        "0x0A": {
+          "result": "TIMEOUT"
+        },
+        "0x14": {
+          "result": "TIMEOUT"
+        },
+        "0x15": {
+          "result": "TIMEOUT"
+        }
+      },
+      "clear_dtc": {
+        "def": "TIMEOUT"
+      },
+      "ctrl_dtc": {}
+    }
+  },
+  "summary": {
+    "permanent_dtc_supported": [],
+    "clear_dtc_open_default": [],
+    "total_ecus": 10
+  }
+}

@@ -1,0 +1,297 @@
+﻿{% extends "base.html" %}
+{% block title %}阶段 {{ phase.id }} - {{ phase.name }}{% endblock %}
+{% block content %}
+
+{# 头部状态类, 用于左侧色条 #}
+{% set head_status = phase.status if phase.can_run or phase.status == 'completed' else 'locked' %}
+<div class="card shadow-sm mb-3 phase-header status-{{ head_status }}">
+  <div class="card-body">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+      {# 左侧: 阶段号徽章 + 标题 + 帮助按钮 #}
+      <div class="d-flex align-items-center gap-3">
+        <div class="phase-num-block">
+          <div class="phase-num-label">阶段</div>
+          <div class="phase-num">{{ phase.id }}</div>
+        </div>
+        <div>
+          <h4 class="mb-1 fw-semibold" style="color:#0f172a">{{ phase.name }}</h4>
+          <button type="button" data-help-id="phase-{{ phase.id }}"
+                  class="btn btn-sm btn-link p-0 text-primary text-decoration-none"
+                  style="font-size:.85rem">
+            <i class="bi bi-question-circle"></i> 查看阶段说明
+          </button>
+        </div>
+      </div>
+
+      {# 右侧: 状态胶囊 #}
+      <span class="status-pill status-pill-{{ head_status }}">
+        {% if phase.status == "completed" %}
+          <i class="bi bi-check-circle-fill"></i> 已完成
+        {% elif phase.status == "in_progress" %}
+          <i class="bi bi-arrow-clockwise"></i> 进行中
+        {% elif not phase.can_run %}
+          <i class="bi bi-lock-fill"></i> 依赖未满足
+        {% else %}
+          <i class="bi bi-circle"></i> 待执行
+        {% endif %}
+      </span>
+    </div>
+
+    <p class="mb-3" style="color:#475569">{{ phase.description }}</p>
+
+    <div class="phase-meta d-flex flex-wrap align-items-center gap-3 small">
+      <span><i class="bi bi-file-earmark-code text-primary"></i> 脚本 <code>{{ phase.script }}</code></span>
+      {% if phase.executed_at %}
+        <span class="phase-meta-sep">·</span>
+        <span><i class="bi bi-clock-history text-primary"></i> 最后执行 {{ phase.executed_at }}</span>
+        <span class="phase-meta-sep">·</span>
+        <span><i class="bi bi-file-text text-primary"></i> 日志 <code>{{ phase.log_file }}</code></span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+
+  <!-- 左列: 输入要求 + 输出 -->
+  <div class="col-lg-5">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header bg-white">
+        <h6 class="mb-0"><i class="bi bi-arrow-right-circle"></i> 输入要求</h6>
+      </div>
+      <div class="card-body p-2">
+
+        {# 单条输入项的渲染宏 #}
+        {% macro input_row(n, ok, kind) %}
+          {# 链接目标: 配置型 (project_meta/red_lines/ecus) 跳编辑页; 其它跳信息清单. 红线带 tab anchor. #}
+          {% set href = None %}
+          {% if config_route_of(n) %}
+            {% set href = config_route_of(n) %}
+            {% if n == 'red_lines' and phase.red_lines_tab %}
+              {% set href = href ~ '#tab-' ~ phase.red_lines_tab %}
+            {% endif %}
+          {% elif info_url_of(n) %}
+            {% set href = info_url_of(n) %}
+          {% endif %}
+
+          {# 没数据 + 来自某 phase 的可点击产出 -> 灰色, 显示"运行 phase X" 提示 #}
+          {% set pp = producing_phase_of(n) if not ok else None %}
+
+          <div class="input-row {% if not ok %}input-row-missing{% endif %} {% if not ok and kind == 'opt' %}input-row-soft{% endif %}">
+            <div class="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
+              {# 状态点 #}
+              {% if ok %}
+                <span class="dot dot-ok" title="数据已就绪"></span>
+              {% elif kind == 'req' %}
+                <span class="dot dot-bad" title="必需输入, 必须先准备"></span>
+              {% else %}
+                <span class="dot dot-soft" title="推荐输入, 缺也能跑但效果差"></span>
+              {% endif %}
+              <span class="fw-semibold text-truncate">
+                {{ label_of(n) }}
+                {% if n == 'red_lines' and phase.red_lines_tab and RED_LINES_TAB_LABELS.get(phase.red_lines_tab) %}
+                  <small class="text-muted">— {{ RED_LINES_TAB_LABELS[phase.red_lines_tab] }}</small>
+                {% endif %}
+              </span>
+              {% if kind == 'req' %}
+                <span class="badge bg-primary-subtle text-primary-emphasis ms-1" style="font-size:.65rem">必需</span>
+              {% else %}
+                <span class="badge bg-info-subtle text-info-emphasis ms-1" style="font-size:.65rem">推荐</span>
+              {% endif %}
+            </div>
+            <div class="text-end" style="flex-shrink:0">
+              {% if ok and href %}
+                <a href="{{ href }}" class="btn btn-sm btn-outline-primary">
+                  {% if config_route_of(n) %}<i class="bi bi-pencil"></i> 编辑{% else %}<i class="bi bi-eye"></i> 查看{% endif %}
+                </a>
+              {% elif ok %}
+                <span class="text-muted small">已就绪</span>
+              {% elif kind == 'req' and config_route_of(n) %}
+                <a href="{{ href }}" class="btn btn-sm btn-warning">
+                  <i class="bi bi-pencil"></i> 去配置
+                </a>
+              {% elif pp %}
+                <span class="text-muted small">需先跑 <a href="{{ url_for('phase_view', phase_id=pp.id) }}">阶段 {{ pp.id }} {{ pp.name }}</a></span>
+              {% else %}
+                <span class="text-muted small">尚未就绪</span>
+              {% endif %}
+            </div>
+          </div>
+        {% endmacro %}
+
+        {# 必需 + 推荐 合并显示, 必需在前 #}
+        {% if phase.reads_satisfied or phase.reads_opt_satisfied %}
+          {% for n, ok in phase.reads_satisfied.items() %}
+            {{ input_row(n, ok, 'req') }}
+          {% endfor %}
+          {% for n, ok in phase.reads_opt_satisfied.items() %}
+            {{ input_row(n, ok, 'opt') }}
+          {% endfor %}
+        {% else %}
+          <p class="text-muted small mb-0 p-2">此阶段无输入依赖</p>
+        {% endif %}
+
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h6 class="mb-0"><i class="bi bi-arrow-left-circle"></i> 输出</h6>
+      </div>
+      <div class="card-body p-2">
+        <p class="small text-muted mb-2 px-1">此阶段会更新以下业务数据:</p>
+        {% for w in phase.writes %}
+        {% set target = info_url_of(w) or config_route_of(w) %}
+        {% set has_data = output_data.get(w) %}
+        <div class="output-row d-flex justify-content-between align-items-center gap-2 {% if not has_data %}output-row-empty{% endif %}">
+          <span class="text-truncate flex-grow-1 d-flex align-items-center gap-2">
+            {% if has_data %}
+              <span class="dot dot-ok flex-shrink-0" title="已有数据"></span>
+            {% else %}
+              <span class="dot dot-soft flex-shrink-0" title="尚未产生数据"></span>
+            {% endif %}
+            <i class="bi bi-database text-primary"></i>
+            <span class="fw-semibold">{{ label_of(w) }}</span>
+            {% if not has_data %}
+              <small class="text-muted">尚未产生</small>
+            {% endif %}
+          </span>
+          <span class="d-flex align-items-center gap-2 flex-shrink-0 output-actions">
+            {% if has_data and target %}
+              <a href="{{ target }}" class="btn btn-sm btn-outline-primary output-btn">
+                <i class="bi bi-eye"></i> 查看
+              </a>
+              <form method="post" action="{{ url_for('phase_clear_intel', phase_id=phase.id, intel_name=w) }}"
+                    class="m-0 p-0 d-inline-flex"
+                    onsubmit="return confirm('确认清除「{{ label_of(w) }}」?\n该 intel 文件会被删除, 后续 phase 如果依赖它会变回缺数据状态. 此操作不影响日志文件.');">
+                <button type="submit" class="btn btn-sm btn-outline-danger output-btn" title="清除此阶段从日志解析出来的数据">
+                  <i class="bi bi-trash"></i> 清除
+                </button>
+              </form>
+            {% endif %}
+          </span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- 右列: 操作 -->
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h6 class="mb-0"><i class="bi bi-gear"></i> 操作</h6>
+      </div>
+      <div class="card-body">
+
+        <!-- Step 1: 刷新脚本输入 -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">① 刷新脚本输入</label>
+          <form method="post" action="{{ url_for('phase_generate_h', phase_id=phase.id) }}">
+            {% if phase.can_run %}
+            <button class="btn btn-primary" type="submit">
+              <i class="bi bi-arrow-clockwise"></i> 刷新脚本输入
+            </button>
+            {% else %}
+            <button class="btn btn-secondary" disabled>
+              <i class="bi bi-lock"></i> 依赖未满足
+            </button>
+            {% endif %}
+          </form>
+        </div>
+
+        <hr>
+
+        <!-- Step 2: TSMaster 端操作提示 -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">② 切换到 TSMaster</label>
+          <ul class="list-unstyled small text-muted mb-0">
+            <li><i class="bi bi-2-circle"></i> 加载脚本 <code>{{ phase.script }}</code></li>
+            <li><i class="bi bi-2-circle"></i> 编译、运行</li>
+            <li><i class="bi bi-2-circle"></i> 右键导出日志到 <code>tsmaster/logs/</code> 目录</li>
+          </ul>
+        </div>
+
+        <hr>
+
+        <!-- Step 3: 解析日志 -->
+        <div class="mb-2">
+          <label class="form-label fw-semibold">③ 解析日志并更新数据</label>
+          <form method="post" action="{{ url_for('phase_parse_log', phase_id=phase.id) }}">
+            {% set default_log = phase.parser[1:] ~ '.txt' %}
+            <div class="input-group">
+              <input type="text" name="log_path" class="form-control font-monospace"
+                     value="{{ default_log }}">
+              <button class="btn btn-success" type="submit">
+                <i class="bi bi-cloud-arrow-up"></i> 解析
+              </button>
+            </div>
+            <small class="text-muted">
+              在 TSMaster 里另存为 <code>tsmaster/logs/{{ default_log }}</code> (已建占位文件, 直接覆盖即可), 然后点解析
+            </small>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    {# === 日志/BLF 文件下载 === #}
+    <div class="card shadow-sm mt-3">
+      <div class="card-header bg-white py-2">
+        <h6 class="mb-0"><i class="bi bi-folder text-primary"></i> 日志文件</h6>
+      </div>
+      <div class="card-body p-2">
+        {% macro fmt_size(n) -%}
+          {%- if n < 1024 -%}{{ n }} B
+          {%- elif n < 1024*1024 -%}{{ (n / 1024)|round(1) }} KB
+          {%- else -%}{{ (n / 1024 / 1024)|round(2) }} MB
+          {%- endif -%}
+        {%- endmacro %}
+
+        <div class="d-flex flex-column gap-1">
+          {# txt 日志 #}
+          {% set t = log_files.txt %}
+          <div class="output-row d-flex justify-content-between align-items-center gap-2 {% if not t.exists %}output-row-empty{% endif %}">
+            <span class="d-flex align-items-center gap-2 flex-grow-1 text-truncate">
+              {% if t.exists %}<span class="dot dot-ok flex-shrink-0"></span>
+              {% else %}<span class="dot dot-soft flex-shrink-0"></span>{% endif %}
+              <i class="bi bi-file-earmark-text text-primary"></i>
+              <span class="fw-semibold">{{ t.name }}</span>
+              {% if t.exists %}<small class="text-muted">{{ fmt_size(t.size) }} · 系统消息 / log() 文本</small>
+              {% else %}<small class="text-muted">尚未生成</small>{% endif %}
+            </span>
+            {% if t.exists %}
+            <a href="{{ url_for('log_download', filename=t.name) }}" class="btn btn-sm btn-outline-primary">
+              <i class="bi bi-download"></i> 下载
+            </a>
+            {% endif %}
+          </div>
+
+          {# BLF 录制 #}
+          {% set b = log_files.blf %}
+          <div class="output-row d-flex justify-content-between align-items-center gap-2 {% if not b.exists %}output-row-empty{% endif %}">
+            <span class="d-flex align-items-center gap-2 flex-grow-1 text-truncate">
+              {% if b.exists %}<span class="dot dot-ok flex-shrink-0"></span>
+              {% else %}<span class="dot dot-soft flex-shrink-0"></span>{% endif %}
+              <i class="bi bi-hdd text-primary"></i>
+              <span class="fw-semibold">{{ b.name }}</span>
+              {% if b.exists %}<small class="text-muted">{{ fmt_size(b.size) }} · CAN 帧回放原始数据</small>
+              {% else %}<small class="text-muted">尚未生成 — 需 TSMaster Logging 面板配置 BLF 格式</small>{% endif %}
+            </span>
+            {% if b.exists %}
+            <a href="{{ url_for('log_download', filename=b.name) }}" class="btn btn-sm btn-outline-primary">
+              <i class="bi bi-download"></i> 下载
+            </a>
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

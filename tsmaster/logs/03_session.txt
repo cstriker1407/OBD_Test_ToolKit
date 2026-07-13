@@ -1,0 +1,125 @@
+﻿14:42:49.330 当前语言是: 简体中文
+14:42:49.330 插件已加载: rtlUITSLicenseClient.bpl, V2026.6.10.2025 x64
+14:42:49.330 Time sync configuration save skipped: config not loaded and no groups in memory.
+14:42:49.330 TSMaster Rpc Server Activated.
+14:42:49.330 应用程序映射已加载: TSMaster
+14:42:53.818 按Ctrl+F9编译脚本，或F9直接运行脚本
+14:42:55.176 按Ctrl+F9编译脚本，或F9直接运行脚本
+14:42:56.385 TSMaster配置已载入自: D:\CAN_Tester\OBD_Test_ToolKit\tsmaster\
+14:43:05.859 新的同星硬件可用: 88410F865AAB6E60
+14:44:09.404 Hint: 当前应用程序已在连接过程中
+14:44:10.667 Hint: 当前应用程序已在连接过程中
+14:44:10.833 Time sync configuration loaded: 0 groups
+14:44:10.941 同星CAN FD硬件参数已配置
+14:44:10.942 CAN 1 波特率 (Kbps) = 500
+14:44:10.948 总线统计定时器已开启
+14:44:10.951 应用程序已连接
+14:44:29.487 按Ctrl+F9编译脚本，或F9直接运行脚本
+14:44:29.988 源代码已保存
+14:44:35.790 正在构建: p03_session (p03_session.mp64)
+14:44:53.567 File version: 2026.6.27.14 - p03_session.mp64
+14:44:53.634 编译成功 (17923 ms)
+14:45:15.106 编译成功 (2 ms)
+14:45:15.343 [p03_session.mp64][p03_session.cpp][p03_main][421] 
+14:45:15.343 [p03_session.mp64][p03_session.cpp][p03_main][422] ##########################################################
+14:45:15.343 [p03_session.mp64][p03_session.cpp][p03_main][423] # Phase 03 — 会话状态机分析 (ECU=10)
+14:45:15.343 [p03_session.mp64][p03_session.cpp][p03_main][424] ##########################################################
+14:45:15.343 [p03_session.mp64][p03_session.cpp][p03_main][429] 
+14:45:15.343 [p03_session.mp64][p03_session.cpp][p03_main][430] ---- ECU 0x70E () ----
+14:45:15.404 脚本正在运行...
+14:45:15.448 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x70E session=0x01 result=POS p2max=50 p2starmax=5000
+14:45:15.629 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x70E session=0x02 result=NRC_7E p2max=-1 p2starmax=-1
+14:45:15.810 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x70E session=0x03 result=POS p2max=50 p2starmax=5000
+14:45:15.993 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x70E session=0x04 result=NRC_12 p2max=-1 p2starmax=-1
+14:45:19.387 [p03_session.mp64][p03_session.cpp][p03_main][456] [p03] SESSION_PROBE ecu=0x70E session=0x60 result=POS p2max=50 p2starmax=5000
+14:45:42.534 [p03_session.mp64][p03_session.cpp][test_s3_timer][397] [p03] S3_TEST ecu=0x70E elapsed_ms=20000 still_in_extended=false
+14:45:42.654 [p03_session.mp64][p03_session.cpp][test_asymmetry][406] [p03] ASYM ecu=0x70E from=default to=0x60 result=POS
+14:45:42.985 [p03_session.mp64][p03_session.cpp][test_asymmetry][415] [p03] ASYM ecu=0x70E from=extended to=0x60 result=POS
+14:45:42.995 [p03_session.mp64][p03_session.cpp][p03_main][429] 
+14:45:42.995 [p03_session.mp64][p03_session.cpp][p03_main][430] ---- ECU 0x749 () ----
+14:45:43.120 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x749 session=0x01 result=POS p2max=50 p2starmax=5000
+14:45:43.317 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x749 session=0x02 result=NRC_12 p2max=-1 p2starmax=-1
+14:45:43.525 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x749 session=0x03 result=POS p2max=50 p2starmax=5000
+14:45:43.735 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x749 session=0x04 result=NRC_12 p2max=-1 p2starmax=-1
+14:46:13.325 [p03_session.mp64][p03_session.cpp][test_s3_timer][397] [p03] S3_TEST ecu=0x749 elapsed_ms=20000 still_in_extended=false
+14:46:13.465 [p03_session.mp64][p03_session.cpp][test_asymmetry][406] [p03] ASYM ecu=0x749 from=default to=0x60 result=NRC_12
+14:46:13.828 [p03_session.mp64][p03_session.cpp][test_asymmetry][415] [p03] ASYM ecu=0x749 from=extended to=0x60 result=NRC_12
+14:46:13.860 [p03_session.mp64][p03_session.cpp][p03_main][429] 
+14:46:13.860 [p03_session.mp64][p03_session.cpp][p03_main][430] ---- ECU 0x759 () ----
+14:46:13.967 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x759 session=0x01 result=POS p2max=50 p2starmax=2000
+14:46:14.147 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x759 session=0x02 result=NRC_7E p2max=-1 p2starmax=-1
+14:46:14.327 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x759 session=0x03 result=POS p2max=50 p2starmax=2000
+14:46:14.508 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x759 session=0x04 result=NRC_12 p2max=-1 p2starmax=-1
+14:46:41.007 [p03_session.mp64][p03_session.cpp][test_s3_timer][397] [p03] S3_TEST ecu=0x759 elapsed_ms=20000 still_in_extended=false
+14:46:41.127 [p03_session.mp64][p03_session.cpp][test_asymmetry][406] [p03] ASYM ecu=0x759 from=default to=0x60 result=NRC_12
+14:46:41.457 [p03_session.mp64][p03_session.cpp][test_asymmetry][415] [p03] ASYM ecu=0x759 from=extended to=0x60 result=NRC_12
+14:46:41.467 [p03_session.mp64][p03_session.cpp][p03_main][429] 
+14:46:41.467 [p03_session.mp64][p03_session.cpp][p03_main][430] ---- ECU 0x779 () ----
+14:46:41.586 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x779 session=0x01 result=POS p2max=50 p2starmax=5000
+14:46:41.820 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x779 session=0x02 result=POS p2max=50 p2starmax=5000
+14:46:43.530 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x779 session=0x03 result=TIMEOUT p2max=-1 p2starmax=-1
+14:46:43.727 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x779 session=0x04 result=NRC_12 p2max=-1 p2starmax=-1
+14:47:11.527 [p03_session.mp64][p03_session.cpp][test_s3_timer][397] [p03] S3_TEST ecu=0x779 elapsed_ms=20000 still_in_extended=false
+14:47:11.667 [p03_session.mp64][p03_session.cpp][test_asymmetry][406] [p03] ASYM ecu=0x779 from=default to=0x60 result=NRC_12
+14:47:12.027 [p03_session.mp64][p03_session.cpp][test_asymmetry][415] [p03] ASYM ecu=0x779 from=extended to=0x60 result=NRC_12
+14:47:12.047 [p03_session.mp64][p03_session.cpp][p03_main][429] 
+14:47:12.047 [p03_session.mp64][p03_session.cpp][p03_main][430] ---- ECU 0x77F () ----
+14:47:12.132 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x77F session=0x01 result=POS p2max=50 p2starmax=5000
+14:47:12.298 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x77F session=0x02 result=NRC_7E p2max=-1 p2starmax=-1
+14:47:12.466 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x77F session=0x03 result=POS p2max=50 p2starmax=5000
+14:47:12.632 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x77F session=0x04 result=NRC_12 p2max=-1 p2starmax=-1
+14:47:39.175 [p03_session.mp64][p03_session.cpp][test_s3_timer][397] [p03] S3_TEST ecu=0x77F elapsed_ms=20000 still_in_extended=false
+14:47:39.280 [p03_session.mp64][p03_session.cpp][test_asymmetry][406] [p03] ASYM ecu=0x77F from=default to=0x60 result=NRC_12
+14:47:39.589 [p03_session.mp64][p03_session.cpp][test_asymmetry][415] [p03] ASYM ecu=0x77F from=extended to=0x60 result=NRC_12
+14:47:39.591 [p03_session.mp64][p03_session.cpp][p03_main][429] 
+14:47:39.591 [p03_session.mp64][p03_session.cpp][p03_main][430] ---- ECU 0x78C () ----
+14:47:39.691 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x78C session=0x01 result=POS p2max=50 p2starmax=5000
+14:47:39.872 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x78C session=0x02 result=NRC_7E p2max=-1 p2starmax=-1
+14:47:40.052 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x78C session=0x03 result=POS p2max=50 p2starmax=5000
+14:47:40.232 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x78C session=0x04 result=NRC_12 p2max=-1 p2starmax=-1
+14:47:43.618 [p03_session.mp64][p03_session.cpp][p03_main][456] [p03] SESSION_PROBE ecu=0x78C session=0x60 result=POS p2max=50 p2starmax=5000
+14:47:45.118 [p03_session.mp64][p03_session.cpp][p03_main][456] [p03] SESSION_PROBE ecu=0x78C session=0x6F result=POS p2max=50 p2starmax=5000
+14:48:06.736 [p03_session.mp64][p03_session.cpp][test_s3_timer][397] [p03] S3_TEST ecu=0x78C elapsed_ms=20000 still_in_extended=false
+14:48:06.856 [p03_session.mp64][p03_session.cpp][test_asymmetry][406] [p03] ASYM ecu=0x78C from=default to=0x60 result=POS
+14:48:07.186 [p03_session.mp64][p03_session.cpp][test_asymmetry][415] [p03] ASYM ecu=0x78C from=extended to=0x60 result=NRC_7E
+14:48:07.196 [p03_session.mp64][p03_session.cpp][p03_main][429] 
+14:48:07.196 [p03_session.mp64][p03_session.cpp][p03_main][430] ---- ECU 0x7C8 () ----
+14:48:07.290 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7C8 session=0x01 result=POS p2max=50 p2starmax=5000
+14:48:07.470 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7C8 session=0x02 result=NRC_7E p2max=-1 p2starmax=-1
+14:48:07.650 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7C8 session=0x03 result=POS p2max=50 p2starmax=5000
+14:48:07.831 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7C8 session=0x04 result=NRC_12 p2max=-1 p2starmax=-1
+14:48:11.214 [p03_session.mp64][p03_session.cpp][p03_main][456] [p03] SESSION_PROBE ecu=0x7C8 session=0x60 result=POS p2max=50 p2starmax=5000
+14:48:34.337 [p03_session.mp64][p03_session.cpp][test_s3_timer][397] [p03] S3_TEST ecu=0x7C8 elapsed_ms=20000 still_in_extended=false
+14:48:34.456 [p03_session.mp64][p03_session.cpp][test_asymmetry][406] [p03] ASYM ecu=0x7C8 from=default to=0x60 result=POS
+14:48:34.787 [p03_session.mp64][p03_session.cpp][test_asymmetry][415] [p03] ASYM ecu=0x7C8 from=extended to=0x60 result=POS
+14:48:34.797 [p03_session.mp64][p03_session.cpp][p03_main][429] 
+14:48:34.797 [p03_session.mp64][p03_session.cpp][p03_main][430] ---- ECU 0x7C9 () ----
+14:48:34.885 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7C9 session=0x01 result=POS p2max=50 p2starmax=50000
+14:48:35.056 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7C9 session=0x02 result=NRC_22 p2max=-1 p2starmax=-1
+14:48:35.230 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7C9 session=0x03 result=POS p2max=50 p2starmax=50000
+14:48:35.402 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7C9 session=0x04 result=NRC_12 p2max=-1 p2starmax=-1
+14:49:01.251 [p03_session.mp64][p03_session.cpp][test_s3_timer][397] [p03] S3_TEST ecu=0x7C9 elapsed_ms=20000 still_in_extended=false
+14:49:01.360 [p03_session.mp64][p03_session.cpp][test_asymmetry][406] [p03] ASYM ecu=0x7C9 from=default to=0x60 result=NRC_12
+14:49:01.679 [p03_session.mp64][p03_session.cpp][test_asymmetry][415] [p03] ASYM ecu=0x7C9 from=extended to=0x60 result=NRC_12
+14:49:01.683 [p03_session.mp64][p03_session.cpp][p03_main][429] 
+14:49:01.683 [p03_session.mp64][p03_session.cpp][p03_main][430] ---- ECU 0x7EE () ----
+14:49:01.796 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7EE session=0x01 result=POS p2max=50 p2starmax=5000
+14:49:02.110 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7EE session=0x02 result=POS p2max=50 p2starmax=5000
+14:49:02.276 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7EE session=0x03 result=NRC_22 p2max=-1 p2starmax=-1
+14:49:03.954 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7EE session=0x04 result=NRC_12 p2max=-1 p2starmax=-1
+14:49:32.735 [p03_session.mp64][p03_session.cpp][test_s3_timer][397] [p03] S3_TEST ecu=0x7EE elapsed_ms=20000 still_in_extended=false
+14:49:32.875 [p03_session.mp64][p03_session.cpp][test_asymmetry][406] [p03] ASYM ecu=0x7EE from=default to=0x60 result=NRC_12
+14:49:33.234 [p03_session.mp64][p03_session.cpp][test_asymmetry][415] [p03] ASYM ecu=0x7EE from=extended to=0x60 result=NRC_12
+14:49:33.255 [p03_session.mp64][p03_session.cpp][p03_main][429] 
+14:49:33.255 [p03_session.mp64][p03_session.cpp][p03_main][430] ---- ECU 0x7EF () ----
+14:49:33.354 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7EF session=0x01 result=POS p2max=50 p2starmax=5000
+14:49:33.534 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7EF session=0x02 result=NRC_7E p2max=-1 p2starmax=-1
+14:49:33.714 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7EF session=0x03 result=POS p2max=50 p2starmax=5000
+14:49:33.894 [p03_session.mp64][p03_session.cpp][p03_main][442] [p03] SESSION_PROBE ecu=0x7EF session=0x04 result=NRC_12 p2max=-1 p2starmax=-1
+14:50:00.393 [p03_session.mp64][p03_session.cpp][test_s3_timer][397] [p03] S3_TEST ecu=0x7EF elapsed_ms=20000 still_in_extended=false
+14:50:00.513 [p03_session.mp64][p03_session.cpp][test_asymmetry][406] [p03] ASYM ecu=0x7EF from=default to=0x60 result=NRC_12
+14:50:00.842 [p03_session.mp64][p03_session.cpp][test_asymmetry][415] [p03] ASYM ecu=0x7EF from=extended to=0x60 result=NRC_12
+14:50:00.852 [p03_session.mp64][p03_session.cpp][p03_main][468] 
+14:50:00.853 [p03_session.mp64][p03_session.cpp][p03_main][469] [p03] SUMMARY total_probes=680
+14:50:00.853 [p03_session.mp64][p03_session.cpp][p03_main][470] [p03] 完成. 请导出日志.
+14:50:00.902 脚本已停止

@@ -1,0 +1,52 @@
+﻿17:22:31.301 正在构建: p10_flash (p10_flash.mp64)
+17:22:33.396 File version: 2026.6.27.17 - p10_flash.mp64
+17:22:33.457 编译成功 (2258 ms)
+17:22:33.472 [p10_flash.mp64][p10_flash.cpp][p10_main][388] 
+17:22:33.472 [p10_flash.mp64][p10_flash.cpp][p10_main][389] ##########################################################
+17:22:33.472 [p10_flash.mp64][p10_flash.cpp][p10_main][390] # Phase 10 — 固件刷写攻击面 (ECU=10)
+17:22:33.472 [p10_flash.mp64][p10_flash.cpp][p10_main][391] ##########################################################
+17:22:33.472 [p10_flash.mp64][p10_flash.cpp][p10_main][396] 
+17:22:33.472 [p10_flash.mp64][p10_flash.cpp][p10_main][397] ---- ECU 0x70E (tbox) ----
+17:22:33.522 脚本正在运行...
+17:22:33.568 [p10_flash.mp64][p10_flash.cpp][p10_main][404] [p10] PROG_ENTER ecu=0x70E result=NRC_7E
+17:22:33.740 [p10_flash.mp64][p10_flash.cpp][p10_main][396] 
+17:22:33.740 [p10_flash.mp64][p10_flash.cpp][p10_main][397] ---- ECU 0x749 () ----
+17:22:33.864 [p10_flash.mp64][p10_flash.cpp][p10_main][404] [p10] PROG_ENTER ecu=0x749 result=NRC_12
+17:22:34.049 [p10_flash.mp64][p10_flash.cpp][p10_main][396] 
+17:22:34.049 [p10_flash.mp64][p10_flash.cpp][p10_main][397] ---- ECU 0x759 () ----
+17:22:34.145 [p10_flash.mp64][p10_flash.cpp][p10_main][404] [p10] PROG_ENTER ecu=0x759 result=NRC_7E
+17:22:34.313 [p10_flash.mp64][p10_flash.cpp][p10_main][396] 
+17:22:34.313 [p10_flash.mp64][p10_flash.cpp][p10_main][397] ---- ECU 0x779 () ----
+17:22:34.463 [p10_flash.mp64][p10_flash.cpp][p10_main][404] [p10] PROG_ENTER ecu=0x779 result=POS
+17:22:34.548 [p10_flash.mp64][p10_flash.cpp][p10_main][411] [p10] FLASH_SID ecu=0x779 sid=0x34 result=NRC_13
+17:22:34.631 [p10_flash.mp64][p10_flash.cpp][p10_main][414] [p10] FLASH_SID ecu=0x779 sid=0x35 result=NRC_11
+17:22:34.713 [p10_flash.mp64][p10_flash.cpp][p10_main][417] [p10] FLASH_SID ecu=0x779 sid=0x36 result=NRC_24
+17:22:34.796 [p10_flash.mp64][p10_flash.cpp][p10_main][420] [p10] FLASH_SID ecu=0x779 sid=0x37 result=NRC_24
+17:22:34.880 [p10_flash.mp64][p10_flash.cpp][p10_main][426] [p10] LINK_CTRL ecu=0x779 sub=0x00 result=NRC_11
+17:22:35.091 [p10_flash.mp64][p10_flash.cpp][p10_main][396] 
+17:22:35.091 [p10_flash.mp64][p10_flash.cpp][p10_main][397] ---- ECU 0x77F () ----
+17:22:36.674 [p10_flash.mp64][p10_flash.cpp][p10_main][404] [p10] PROG_ENTER ecu=0x77F result=NRC_7E
+17:22:36.840 [p10_flash.mp64][p10_flash.cpp][p10_main][396] 
+17:22:36.840 [p10_flash.mp64][p10_flash.cpp][p10_main][397] ---- ECU 0x78C () ----
+17:22:36.941 [p10_flash.mp64][p10_flash.cpp][p10_main][404] [p10] PROG_ENTER ecu=0x78C result=NRC_7E
+17:22:37.112 [p10_flash.mp64][p10_flash.cpp][p10_main][396] 
+17:22:37.112 [p10_flash.mp64][p10_flash.cpp][p10_main][397] ---- ECU 0x7C8 () ----
+17:22:37.211 [p10_flash.mp64][p10_flash.cpp][p10_main][404] [p10] PROG_ENTER ecu=0x7C8 result=NRC_7E
+17:22:37.381 [p10_flash.mp64][p10_flash.cpp][p10_main][396] 
+17:22:37.381 [p10_flash.mp64][p10_flash.cpp][p10_main][397] ---- ECU 0x7C9 () ----
+17:22:37.471 [p10_flash.mp64][p10_flash.cpp][p10_main][404] [p10] PROG_ENTER ecu=0x7C9 result=NRC_22
+17:22:37.638 [p10_flash.mp64][p10_flash.cpp][p10_main][396] 
+17:22:37.638 [p10_flash.mp64][p10_flash.cpp][p10_main][397] ---- ECU 0x7EE () ----
+17:22:37.887 [p10_flash.mp64][p10_flash.cpp][p10_main][404] [p10] PROG_ENTER ecu=0x7EE result=POS
+17:22:37.971 [p10_flash.mp64][p10_flash.cpp][p10_main][411] [p10] FLASH_SID ecu=0x7EE sid=0x34 result=NRC_33
+17:22:38.054 [p10_flash.mp64][p10_flash.cpp][p10_main][414] [p10] FLASH_SID ecu=0x7EE sid=0x35 result=NRC_11
+17:22:38.137 [p10_flash.mp64][p10_flash.cpp][p10_main][417] [p10] FLASH_SID ecu=0x7EE sid=0x36 result=NRC_33
+17:22:38.221 [p10_flash.mp64][p10_flash.cpp][p10_main][420] [p10] FLASH_SID ecu=0x7EE sid=0x37 result=NRC_33
+17:22:38.304 [p10_flash.mp64][p10_flash.cpp][p10_main][426] [p10] LINK_CTRL ecu=0x7EE sub=0x00 result=NRC_11
+17:22:38.469 [p10_flash.mp64][p10_flash.cpp][p10_main][396] 
+17:22:38.469 [p10_flash.mp64][p10_flash.cpp][p10_main][397] ---- ECU 0x7EF () ----
+17:22:38.564 [p10_flash.mp64][p10_flash.cpp][p10_main][404] [p10] PROG_ENTER ecu=0x7EF result=NRC_7E
+17:22:38.736 [p10_flash.mp64][p10_flash.cpp][p10_main][435] 
+17:22:38.736 [p10_flash.mp64][p10_flash.cpp][p10_main][436] [p10] SUMMARY total=20
+17:22:38.736 [p10_flash.mp64][p10_flash.cpp][p10_main][437] [p10] 完成. 请导出日志.
+17:22:38.769 脚本已停止

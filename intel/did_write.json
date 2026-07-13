@@ -1,0 +1,1193 @@
+{
+  "schema_version": 2,
+  "last_updated": "2026-06-27T15:55:11",
+  "source": "phase_06_log_parse",
+  "ecus": {
+    "0x70E": {
+      "def": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "POS",
+          "read_len": 4,
+          "write": "NRC_7F",
+          "status": "blocked"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "POS",
+          "read_len": 4,
+          "write": "NRC_7F",
+          "status": "blocked"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A5": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A6": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      }
+    },
+    "0x749": {
+      "def": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A5": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A6": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      },
+      "ext": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A5": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A6": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      }
+    },
+    "0x759": {
+      "def": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A5": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A6": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      },
+      "ext": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A5": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A6": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      }
+    },
+    "0x779": {
+      "def": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "POS",
+          "read_len": 4,
+          "write": "NRC_7F",
+          "status": "blocked"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A5": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A6": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      }
+    },
+    "0x77F": {
+      "def": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A5": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A6": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      },
+      "ext": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A5": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A6": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      }
+    },
+    "0x78C": {
+      "def": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A5": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A6": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      },
+      "ext": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A5": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A6": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      }
+    },
+    "0x7C8": {
+      "def": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "POS",
+          "read_len": 4,
+          "write": "NRC_7F",
+          "status": "blocked"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A5": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A6": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      }
+    },
+    "0x7C9": {
+      "def": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "POS",
+          "read_len": 2,
+          "write": "NRC_22",
+          "status": "blocked"
+        },
+        "0xF1A5": {
+          "read": "POS",
+          "read_len": 1,
+          "write": "NRC_22",
+          "status": "blocked"
+        },
+        "0xF1A6": {
+          "read": "POS",
+          "read_len": 4,
+          "write": "NRC_22",
+          "status": "blocked"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      },
+      "ext": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "POS",
+          "read_len": 2,
+          "write": "NRC_33",
+          "status": "blocked"
+        },
+        "0xF1A5": {
+          "read": "POS",
+          "read_len": 1,
+          "write": "NRC_33",
+          "status": "blocked"
+        },
+        "0xF1A6": {
+          "read": "POS",
+          "read_len": 4,
+          "write": "NRC_33",
+          "status": "blocked"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      }
+    },
+    "0x7EE": {
+      "def": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A5": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A6": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      },
+      "ext": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A5": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A6": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      }
+    },
+    "0x7EF": {
+      "def": {
+        "0xF187": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF188": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF189": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18A": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF18B": {
+          "read": "POS",
+          "read_len": 4,
+          "write": "NRC_33",
+          "status": "blocked"
+        },
+        "0xF18C": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF198": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF199": {
+          "read": "POS",
+          "read_len": 4,
+          "write": "NRC_33",
+          "status": "blocked"
+        },
+        "0xF19E": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A4": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A5": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1A6": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        },
+        "0xF1AA": {
+          "read": "FAIL",
+          "read_len": 0,
+          "status": "read_fail"
+        }
+      }
+    }
+  },
+  "per_ecu_summary": {
+    "0x70E": {
+      "read_total": 13,
+      "read_pos": 2,
+      "write_blocked": 2,
+      "write_open": 0,
+      "skip_len": 0
+    },
+    "0x749": {
+      "read_total": 26,
+      "read_pos": 0,
+      "write_blocked": 0,
+      "write_open": 0,
+      "skip_len": 0
+    },
+    "0x759": {
+      "read_total": 26,
+      "read_pos": 0,
+      "write_blocked": 0,
+      "write_open": 0,
+      "skip_len": 0
+    },
+    "0x779": {
+      "read_total": 13,
+      "read_pos": 1,
+      "write_blocked": 1,
+      "write_open": 0,
+      "skip_len": 0
+    },
+    "0x77F": {
+      "read_total": 26,
+      "read_pos": 0,
+      "write_blocked": 0,
+      "write_open": 0,
+      "skip_len": 0
+    },
+    "0x78C": {
+      "read_total": 26,
+      "read_pos": 0,
+      "write_blocked": 0,
+      "write_open": 0,
+      "skip_len": 0
+    },
+    "0x7C8": {
+      "read_total": 13,
+      "read_pos": 1,
+      "write_blocked": 1,
+      "write_open": 0,
+      "skip_len": 0
+    },
+    "0x7C9": {
+      "read_total": 26,
+      "read_pos": 6,
+      "write_blocked": 6,
+      "write_open": 0,
+      "skip_len": 0
+    },
+    "0x7EE": {
+      "read_total": 26,
+      "read_pos": 0,
+      "write_blocked": 0,
+      "write_open": 0,
+      "skip_len": 0
+    },
+    "0x7EF": {
+      "read_total": 13,
+      "read_pos": 2,
+      "write_blocked": 2,
+      "write_open": 0,
+      "skip_len": 0
+    }
+  },
+  "open_findings": [],
+  "summary": {
+    "total_reads": 208,
+    "read_fails": 196,
+    "total_write_attempts": 12,
+    "writes_blocked": 12,
+    "writes_open": 0,
+    "skip_len": 0,
+    "all_protected": true
+  }
+}

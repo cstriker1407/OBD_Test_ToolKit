@@ -1,0 +1,9 @@
+﻿[TSMaster]
+TSMasterVersion=2026.6.10.2025
+TSMasterArchitect=x64
+
+[Project]
+GUID=47DE6F85-3D98-480B-99CC-2A658F563EEA
+LoadCount=4
+TSAppVersion=100
+

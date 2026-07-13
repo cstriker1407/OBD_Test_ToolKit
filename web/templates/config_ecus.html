@@ -1,0 +1,2495 @@
+{% extends "base.html" %}
+{% block title %}信息清单{% endblock %}
+{% block content %}
+
+{# ECU 显示: 有自定义 identity 就拼成 "0x70E (Engine)", 否则只显示 hex ID #}
+{% macro ecu_label(ecu_id) -%}
+  <code>{{ ecu_id }}</code>{% if ecu_names.get(ecu_id|upper) %} <small class="text-muted">({{ ecu_names[ecu_id|upper] }})</small>{% endif %}
+{%- endmacro %}
+
+{# 锚点跳转按钮行: 给一组 ECU id + 锚点前缀 (sid/sess/sec/...) 生成快速跳转 #}
+{% macro ecu_jump_row(ecus_iter, anchor_prefix) %}
+<div class="ecu-jump-row d-flex flex-wrap align-items-center gap-1 mb-3">
+  <small class="text-muted me-1"><i class="bi bi-bookmark"></i> 跳转 ECU:</small>
+  {% for ecu in ecus_iter %}
+    <a href="#{{ anchor_prefix }}-{{ ecu|replace('0x','') }}" class="ecu-jump-btn"
+       title="{{ ecu }}{% if ecu_names.get(ecu|upper) %} ({{ ecu_names[ecu|upper] }}){% endif %}">
+      <code>{{ ecu }}</code>{% if ecu_names.get(ecu|upper) %}<span class="ecu-jump-name">{{ ecu_names[ecu|upper] }}</span>{% endif %}
+    </a>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{# UDS session 友好名映射 #}
+{% set SESSION_LABELS = {
+  'def':  ('默认会话',     '0x01 DefaultSession'),
+  'ext':  ('扩展诊断会话', '0x03 ExtendedDiagnosticSession'),
+  'prog': ('编程会话',     '0x02 ProgrammingSession'),
+  'ss':   ('安全系统会话', '0x04 SafetySystemSession'),
+} %}
+{% macro session_badge(s) %}
+  {% set lbl = SESSION_LABELS.get(s) %}
+  {% if lbl %}
+    <span class="badge bg-light text-dark border" title="{{ lbl[1] }}">{{ lbl[0] }} <code class="text-muted">{{ s }}</code></span>
+  {% else %}
+    <span class="badge bg-light text-dark border" title="未识别的 session 标签">{{ s }}</span>
+  {% endif %}
+{% endmacro %}
+
+{# 通用 macro: 没数据时给提示 / 有数据时 pretty-print JSON #}
+{% macro _empty_pane(phase_name) %}
+<div class="card shadow-sm">
+  <div class="card-body text-center text-muted p-5">
+    <i class="bi bi-hourglass fs-1"></i>
+    <p class="mt-3 mb-1">尚无数据</p>
+    <p class="small">运行 {{ phase_name }} 并解析日志后才会出现.</p>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro _json_pane(intel, phase_name) %}
+  {% if intel %}
+  <div class="card shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+      <h6 class="mb-0"><i class="bi bi-braces text-primary"></i> 原始数据</h6>
+      <small class="text-muted">{{ phase_name }} · 更新于 {{ intel.get('last_updated', '—') }}</small>
+    </div>
+    <div class="card-body p-0">
+      <pre class="mb-0 p-3 small" style="max-height:600px; overflow:auto; background:#f8f9fa">{{ intel | tojson(indent=2) }}</pre>
+    </div>
+  </div>
+  {% else %}
+  {{ _empty_pane(phase_name) }}
+  {% endif %}
+{% endmacro %}
+
+{# tab 到帮助 section 的映射 #}
+{% set TAB_TO_HELP = {
+  'info-ecus':  'phase-01',   'info-sid':   'phase-02',
+  'info-sess':  'phase-03',   'info-sec':   'phase-04',
+  'info-didr':  'phase-05',   'info-didw':  'phase-06',
+  'info-mem':   'phase-07',   'info-dtc':   'phase-08',
+  'info-rtn':   'phase-09',   'info-flash': 'phase-10',
+  'info-gw':    'phase-11',   'info-fuzz':  'phase-12',
+} %}
+<div class="d-flex justify-content-end mb-1">
+  <button type="button" class="btn btn-sm btn-outline-primary" id="info-help-btn"
+          data-help-id="phase-01" title="查看当前 tab 的帮助说明">
+    <i class="bi bi-question-circle"></i> 当前 tab 帮助
+  </button>
+</div>
+
+<ul class="nav nav-tabs mb-3 flex-wrap" role="tablist">
+  <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" data-info-name="ECU 清单"        href="#info-ecus"><i class="bi bi-cpu"></i> ECU 清单</a></li>
+  <li class="nav-item"><a class="nav-link"        data-bs-toggle="tab" data-info-name="诊断服务"       href="#info-sid"><i class="bi bi-grid-3x3"></i> 诊断服务</a></li>
+  <li class="nav-item"><a class="nav-link"        data-bs-toggle="tab" data-info-name="会话支持"       href="#info-sess"><i class="bi bi-arrow-repeat"></i> 会话</a></li>
+  <li class="nav-item"><a class="nav-link"        data-bs-toggle="tab" data-info-name="SecAccess 分析" href="#info-sec"><i class="bi bi-shield-lock"></i> SecAccess</a></li>
+  <li class="nav-item"><a class="nav-link"        data-bs-toggle="tab" data-info-name="DID 读取暴露面" href="#info-didr"><i class="bi bi-eye"></i> DID 读取</a></li>
+  <li class="nav-item"><a class="nav-link"        data-bs-toggle="tab" data-info-name="DID 写入测试"   href="#info-didw"><i class="bi bi-pencil"></i> DID 写入</a></li>
+  <li class="nav-item"><a class="nav-link"        data-bs-toggle="tab" data-info-name="内存读写"       href="#info-mem"><i class="bi bi-memory"></i> 内存</a></li>
+  <li class="nav-item"><a class="nav-link"        data-bs-toggle="tab" data-info-name="DTC 数据"       href="#info-dtc"><i class="bi bi-bug"></i> DTC</a></li>
+  <li class="nav-item"><a class="nav-link"        data-bs-toggle="tab" data-info-name="例程控制"       href="#info-rtn"><i class="bi bi-play-circle"></i> 例程</a></li>
+  <li class="nav-item"><a class="nav-link"        data-bs-toggle="tab" data-info-name="固件刷写攻击面" href="#info-flash"><i class="bi bi-fire"></i> 刷写</a></li>
+  <li class="nav-item"><a class="nav-link"        data-bs-toggle="tab" data-info-name="网关行为"       href="#info-gw"><i class="bi bi-router"></i> 网关</a></li>
+  <li class="nav-item"><a class="nav-link"        data-bs-toggle="tab" data-info-name="Fuzz 结果"      href="#info-fuzz"><i class="bi bi-shuffle"></i> Fuzz</a></li>
+</ul>
+
+<div class="tab-content">
+
+  <!-- ECU 清单 -->
+  <div class="tab-pane fade show active" id="info-ecus">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body py-2 small text-muted d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span>
+          {% if ecus_meta.source == 'phase_01_log_parse' %}
+            来源: phase 01
+          {% elif ecus_meta.source == 'manual_input' %}
+            来源: 手工输入
+          {% else %}
+            来源: {{ ecus_meta.source or '—' }}
+          {% endif %}
+          {% if ecus_meta.last_updated %} · 更新于 {{ ecus_meta.last_updated }}{% endif %}
+          · {{ ecus|length }} 个 ECU
+        </span>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h6 class="mb-0"><i class="bi bi-cpu text-primary"></i> ECU 清单 <span class="badge bg-secondary">{{ ecus|length }} 个</span></h6>
+        <a href="{{ url_for('config_ecus_new') }}" class="btn btn-primary btn-sm">
+          <i class="bi bi-plus-circle"></i> 新增 ECU
+        </a>
+      </div>
+      <div class="card-body p-0">
+        {% if ecus %}
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>响应 ID</th><th>请求 ID</th><th>Padding</th><th>P2_max (ms)</th>
+              <th>寻址</th><th>身份</th><th>备注</th><th class="text-end">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for e in ecus %}
+            <tr>
+              <td><code>{{ e.resp_id }}</code></td>
+              <td><code>{{ e.req_id }}</code></td>
+              <td><code>{{ e.padding }}</code></td>
+              <td>{{ e.p2_max_ms }}</td>
+              <td>
+                {% if 'iso15765-4' in (e.addressing or '') %}
+                  <span class="badge bg-success-subtle text-success-emphasis">{{ e.addressing }}</span>
+                {% else %}
+                  <span class="badge bg-warning-subtle text-warning-emphasis">OEM 自定义</span>
+                {% endif %}
+              </td>
+              <td>{{ e.identity or '—' }}</td>
+              <td class="text-muted small">{{ e.notes or '' }}</td>
+              <td class="text-end">
+                <a href="{{ url_for('config_ecus_edit', index=loop.index0) }}" class="btn btn-sm btn-outline-primary">
+                  <i class="bi bi-pencil"></i>
+                </a>
+                <form method="post" action="{{ url_for('config_ecus_delete', index=loop.index0) }}"
+                      style="display:inline" onsubmit="return confirm('确认删除 ECU {{ e.resp_id }}?');">
+                  <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <div class="p-5 text-center text-muted">
+          <i class="bi bi-info-circle fs-1"></i>
+          <p class="mt-3 mb-1">尚无 ECU 数据</p>
+          <p class="small">可通过阶段 01 自动发现, 也可点上方"新增 ECU"手动添加</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- 诊断服务矩阵 (sid_matrix) - 热力图样式 -->
+  <div class="tab-pane fade" id="info-sid">
+    {% set sm = intel_tabs.sid_matrix %}
+    {% if sm and sm.matrix %}
+
+    <!-- 子 tab: 紧凑视图 vs 完整矩阵 -->
+    <ul class="nav nav-pills mb-3" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link active" data-bs-toggle="pill" href="#sid-view-chip">
+          <i class="bi bi-grid-1x2"></i> 紧凑视图
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="pill" href="#sid-view-full">
+          <i class="bi bi-table"></i> 矩阵视图
+        </a>
+      </li>
+      <li class="nav-item ms-auto d-flex align-items-center">
+        <small class="text-muted">phase 02 · 更新于 {{ sm.last_updated }} · {{ sm.matrix|length }} 个 ECU</small>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+
+      <!-- ========== 视图 A: 紧凑 chip ========== -->
+      <div class="tab-pane fade show active" id="sid-view-chip">
+
+        <div class="card shadow-sm mb-3">
+          <div class="card-body py-2 small">
+            <div class="fw-semibold text-muted mb-1"><i class="bi bi-info-circle"></i> 视图说明:</div>
+            <ul class="list-unstyled mb-0 ps-1">
+              <li class="mb-1">
+                <span class="sid-chip pos"><code>0x22</code><span class="res">支持</span></span>
+                <span class="ms-1"><strong>正常响应</strong> — ECU 正确回应了这个服务, 可以正常用.</span>
+              </li>
+              <li class="mb-1">
+                <span class="sid-chip nrc7f"><code>0x10</code><span class="res">7F</span></span>
+                <span class="ms-1"><strong>当前会话不行, 别的会话可能行</strong> — ECU 返回 NRC 0x7F (ServiceNotSupportedInActiveSession). 切到 extended/programming 会话再试.</span>
+              </li>
+              <li class="mb-1">
+                <span class="sid-chip nrc"><code>0x27</code><span class="res">33</span></span>
+                <span class="ms-1"><strong>被 ECU 拒绝</strong> — 数字是 NRC 子码 (33 = SecAccessDenied, 13 = Length 错, 22 = Conditions 不满足 …).</span>
+              </li>
+              <li>
+                <span class="sid-chip tout"><code>0xFA</code><span class="res">—</span></span>
+                <span class="ms-1"><strong>无响应</strong> — 发出去 ECU 没回, 一般是 SID 未实现或不接收.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {{ ecu_jump_row(sm.matrix.keys()|sort, 'ecu-sid') }}
+
+        <div class="row g-3">
+          {% for ecu, sess_map in sm.matrix|dictsort %}
+          <div class="col-12">
+            <div class="card shadow-sm h-100" id="ecu-sid-{{ ecu|replace('0x','') }}">
+              <div class="ecu-card-head d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-cpu text-primary me-1"></i> {{ ecu_label(ecu) }}</span>
+                {% set ns = namespace(pos=0, nrc=0) %}
+                {% for sess, sid_map in sess_map.items() %}
+                  {% for sid, res in sid_map.items() %}
+                    {% if res == 'POS' %}{% set ns.pos = ns.pos + 1 %}
+                    {% elif res != 'NRC_11' and res != '' %}{% set ns.nrc = ns.nrc + 1 %}{% endif %}
+                  {% endfor %}
+                {% endfor %}
+                <span>
+                  <span class="badge bg-success-subtle text-success-emphasis">支持 {{ ns.pos }}</span>
+                  <span class="badge bg-warning-subtle text-warning-emphasis">NRC {{ ns.nrc }}</span>
+                </span>
+              </div>
+              <div class="card-body p-2">
+                {% for sess, sid_map in sess_map.items() %}
+                  <div class="mb-2">
+                    <div class="small text-muted mb-1"><i class="bi bi-arrow-repeat"></i> {{ session_badge(sess) }}</div>
+                    <div>
+                      {% set interesting = [] %}
+                      {% for sid, res in sid_map|dictsort %}
+                        {% if res and res != 'NRC_11' %}{% set _ = interesting.append((sid, res)) %}{% endif %}
+                      {% endfor %}
+                      {% if interesting %}
+                        {% for sid, res in interesting %}
+                          {%- if res == 'POS' -%}
+                            <span class="sid-chip pos" title="{{ sid }} = POS (支持)"><code>{{ sid }}</code><span class="res">支持</span></span>
+                          {%- elif res == 'NRC_7F' -%}
+                            <span class="sid-chip nrc7f" title="{{ sid }} = NRC 0x7F SvcNotInSession (其他 session 可能可用)"><code>{{ sid }}</code><span class="res">7F</span></span>
+                          {%- elif res.startswith('NRC_') -%}
+                            <span class="sid-chip nrc" title="{{ sid }} = {{ res }}"><code>{{ sid }}</code><span class="res">{{ res[4:] }}</span></span>
+                          {%- elif res == 'TIMEOUT' -%}
+                            <span class="sid-chip tout" title="{{ sid }} = TIMEOUT"><code>{{ sid }}</code><span class="res">—</span></span>
+                          {%- endif -%}
+                        {% endfor %}
+                      {% else %}
+                        <span class="text-muted small">该 session 下所有 SID 均 NRC_11 (不支持) 或无响应</span>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+      </div>
+
+      <!-- ========== 视图 B: 完整矩阵 (全 SID 一览) ========== -->
+      <div class="tab-pane fade" id="sid-view-full">
+        <div class="card shadow-sm">
+          <div class="card-header bg-white">
+            <div class="small text-muted mb-1">
+              {{ sm.matrix|length }} 个 ECU × {{ sid_columns|length }} 个 SID (跨所有 session).
+              cell 颜色对应 ECU 对该 SID 的响应类型:
+            </div>
+            <div class="small d-flex flex-wrap gap-1">
+              <span class="badge bg-success-subtle text-success-emphasis fw-semibold">✓</span>
+              <span class="text-muted me-2">= 支持 (POS)</span>
+
+              <span class="badge bg-info-subtle text-info-emphasis">7F</span>
+              <span class="text-muted me-2">= 当前 session 拒 (NRC 7F), 换 session 可能行</span>
+
+              <span class="badge bg-warning-subtle text-warning-emphasis">数字</span>
+              <span class="text-muted me-2">= 其它 NRC 子码 (33=SecAccess, 22=Conditions, ...)</span>
+
+              <span class="badge bg-secondary-subtle text-secondary-emphasis">—</span>
+              <span class="text-muted me-2">= TIMEOUT (无响应)</span>
+
+              <span class="badge bg-white border">空</span>
+              <span class="text-muted">= NRC_11 (不支持) 或未测</span>
+            </div>
+          </div>
+          <div class="card-body p-0" style="max-height:700px; overflow:auto">
+            <table class="table table-sm table-bordered mb-0 font-monospace small">
+              <thead class="table-light sticky-top" style="top:0;z-index:2">
+                <tr>
+                  <th style="position:sticky;left:0;background:#f8f9fa;z-index:3;min-width:80px">ECU</th>
+                  <th style="position:sticky;left:80px;background:#f8f9fa;z-index:3;min-width:60px">Sess</th>
+                  {% for sid in sid_columns %}<th class="text-center">{{ sid }}</th>{% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for ecu, sess_map in sm.matrix|dictsort %}
+                  {% for sess, sid_map in sess_map.items() %}
+                  <tr>
+                    <td style="position:sticky;left:0;background:#fff;font-weight:600">{{ ecu_label(ecu) }}</td>
+                    <td style="position:sticky;left:80px;background:#fff">{{ session_badge(sess) }}</td>
+                    {% for sid in sid_columns %}
+                      {% set res = sid_map.get(sid, '') %}
+                      <td class="text-center
+                        {%- if res == 'POS' %} bg-success-subtle text-success-emphasis fw-semibold
+                        {%- elif res == 'NRC_7F' %} bg-info-subtle text-info-emphasis
+                        {%- elif res.startswith('NRC') and res != 'NRC_11' %} bg-warning-subtle text-warning-emphasis
+                        {%- elif res == 'TIMEOUT' %} bg-secondary-subtle text-secondary-emphasis
+                        {%- endif %}" title="{{ ecu }} {{ sess }} {{ sid }} = {{ res or '—' }}">
+                        {%- if res == 'POS' -%}✓
+                        {%- elif res.startswith('NRC_') -%}{{ res[4:] }}
+                        {%- elif res == 'TIMEOUT' -%}—
+                        {%- endif -%}
+                      </td>
+                    {% endfor %}
+                  </tr>
+                  {% endfor %}
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    {% if sm.authentication_0x29 %}
+    {# UDS 14229:2020 SID 0x29 sub-function 友好名 #}
+    {% set AUTH_SUB_LABELS = {
+      '0x00': 'deAuthenticate',
+      '0x01': 'verifyCertificateUnidirectional',
+      '0x02': 'verifyCertificateBidirectional',
+      '0x03': 'proofOfOwnership',
+      '0x04': 'transmitCertificate',
+      '0x05': 'requestChallengeForAuthentication',
+      '0x06': 'verifyProofOfOwnershipUnidirectional',
+      '0x07': 'verifyProofOfOwnershipBidirectional',
+      '0x08': 'authenticationConfiguration',
+    } %}
+    {# 计算所有 sub 列 + 汇总统计 #}
+    {% set auth_sub_set = [] %}
+    {% set ns_auth = namespace(all_nrc11=true, has_pos=false, n_total=0) %}
+    {% for ecu, subs in sm.authentication_0x29.items() %}
+      {% for sub, res in subs.items() %}
+        {% if sub not in auth_sub_set %}{% set _ = auth_sub_set.append(sub) %}{% endif %}
+        {% set ns_auth.n_total = ns_auth.n_total + 1 %}
+        {% if res != 'NRC_11' %}{% set ns_auth.all_nrc11 = false %}{% endif %}
+        {% if res == 'POS' %}{% set ns_auth.has_pos = true %}{% endif %}
+      {% endfor %}
+    {% endfor %}
+    {% set auth_subs = auth_sub_set|sort %}
+
+    <div class="card shadow-sm mt-3 auth-block">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <span class="auth-icon"><i class="bi bi-key-fill"></i></span>
+          <div>
+            <div class="fw-semibold" style="color:#0f172a">Authentication (SID 0x29)</div>
+            <div class="text-muted small">UDS 14229:2020 引入的新认证服务, 替代 SID 0x27 SecAccess</div>
+          </div>
+        </div>
+        <div class="small text-muted">
+          {{ sm.authentication_0x29|length }} ECU × {{ auth_subs|length }} sub · {{ ns_auth.n_total }} 探测
+        </div>
+      </div>
+
+      {# 综合判定 banner #}
+      {% if ns_auth.has_pos %}
+      <div class="alert alert-danger mb-0 rounded-0 border-start-0 border-end-0 py-2 small">
+        <i class="bi bi-exclamation-octagon-fill"></i>
+        <strong>发现可用 Authentication 服务</strong> — 建议核实认证流程完整性
+      </div>
+      {% elif ns_auth.all_nrc11 %}
+      <div class="alert alert-info mb-0 rounded-0 border-start-0 border-end-0 py-2 small">
+        <i class="bi bi-info-circle-fill"></i>
+        <strong>全部 NRC_11</strong> — 未实现 SID 0x29 (新版认证). 该 ECU 使用<strong>传统 SID 0x27 SecAccess</strong> (phase 04 已测).
+      </div>
+      {% else %}
+      <div class="alert alert-warning mb-0 rounded-0 border-start-0 border-end-0 py-2 small">
+        <i class="bi bi-shield-exclamation"></i>
+        <strong>部分实现</strong> — Authentication 存在但当前拒绝 (需 extended session / 前置条件)
+      </div>
+      {% endif %}
+
+      {# 矩阵表: ECU × sub 网格 #}
+      <div class="card-body p-0" style="max-height:500px; overflow:auto">
+        <table class="table table-sm table-bordered mb-0 font-monospace small">
+          <thead class="table-light sticky-top" style="top:0;z-index:2">
+            <tr>
+              <th style="position:sticky;left:0;background:#f8f9fa;z-index:3;min-width:100px">ECU</th>
+              {% for sub in auth_subs %}
+              <th class="text-center" title="{{ AUTH_SUB_LABELS.get(sub, '') }}" style="min-width:90px">
+                <code>{{ sub }}</code>
+                {% if AUTH_SUB_LABELS.get(sub) %}
+                <br><small class="text-muted" style="font-weight:400;font-size:.62rem">{{ AUTH_SUB_LABELS[sub][:16] }}</small>
+                {% endif %}
+              </th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for ecu, subs in sm.authentication_0x29|dictsort %}
+            <tr>
+              <td style="position:sticky;left:0;background:#fff;font-weight:600">{{ ecu_label(ecu) }}</td>
+              {% for sub in auth_subs %}
+                {% set res = subs.get(sub, '') %}
+                <td class="text-center
+                  {%- if res == 'POS' %} bg-success-subtle text-success-emphasis fw-bold
+                  {%- elif res == 'NRC_11' %} bg-light text-muted
+                  {%- elif res == 'NRC_7F' %} bg-info-subtle text-info-emphasis
+                  {%- elif res.startswith('NRC_') %} bg-warning-subtle text-warning-emphasis
+                  {%- elif res == 'TIMEOUT' %} bg-secondary-subtle text-secondary-emphasis
+                  {%- endif %}"
+                    title="{{ ecu }} sub {{ sub }} ({{ AUTH_SUB_LABELS.get(sub, '?') }}) = {{ res or '—' }}">
+                  {%- if res == 'POS' -%}✓
+                  {%- elif res == 'NRC_11' -%}—
+                  {%- elif res.startswith('NRC_') -%}{{ res[4:] }}
+                  {%- elif res == 'TIMEOUT' -%}TO
+                  {%- endif -%}
+                </td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-footer bg-white small text-muted d-flex flex-wrap gap-3">
+        <span><strong class="text-success-emphasis">✓</strong> = 支持 (POS)</span>
+        <span><strong class="text-warning-emphasis">NRC 子码</strong> = 存在但拒绝</span>
+        <span><strong class="text-info-emphasis">7F</strong> = 换 session 可能行</span>
+        <span><strong class="text-muted">—</strong> = NRC_11 未实现</span>
+        <span><strong class="text-muted">TO</strong> = TIMEOUT</span>
+      </div>
+    </div>
+    {% endif %}
+
+    {% else %}
+    {{ _empty_pane('phase 02 — 协议合规性扫描') }}
+    {% endif %}
+  </div>
+
+  <!-- 会话支持矩阵 (sessions) - 卡片视图 -->
+  <div class="tab-pane fade" id="info-sess">
+    {% set ss = intel_tabs.sessions %}
+    {% if ss and ss.ecus %}
+    <div class="card shadow-sm mb-3">
+      <div class="card-body py-2 small d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span class="text-muted">来源: phase 03 · 更新于 {{ ss.last_updated }} · {{ ss.ecus|length }} 个 ECU</span>
+        <span>
+          {{ session_badge('def') }}
+          {{ session_badge('ext') }}
+          {{ session_badge('prog') }}
+          {{ session_badge('ss') }}
+          <span class="badge border" style="background:#f3e8ff;color:#5b21b6;border-color:#d8b4fe!important">OEM 0x40-0x7F</span>
+        </span>
+      </div>
+    </div>
+
+    {{ ecu_jump_row(ss.ecus.keys()|sort, 'ecu-sess') }}
+
+    <div class="row g-3">
+      {% for ecu, info in ss.ecus|dictsort %}
+      <div class="col-12">
+        <div class="card shadow-sm" id="ecu-sess-{{ ecu|replace('0x','') }}">
+          <div class="ecu-card-head d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>
+              <i class="bi bi-cpu text-primary me-1"></i> {{ ecu_label(ecu) }}
+              <span class="badge bg-success-subtle text-success-emphasis ms-2">支持 {{ (info.supported_sessions or [])|length }} 个 session</span>
+            </span>
+            <span class="small">
+              {% if info.still_in_extended_after_20s %}
+                <span class="badge bg-warning-subtle text-warning-emphasis" title="20 秒不发 TesterPresent 仍保留在 extended session — 不符合 ISO 14229 S3 timer 行为">
+                  <i class="bi bi-exclamation-triangle"></i> S3 timer 异常: 20s 后仍在 extended
+                </span>
+              {% else %}
+                <span class="badge bg-light text-muted border" title="20 秒后已自动退回 default session, 符合 S3 timer 默认 5s">
+                  <i class="bi bi-check-circle"></i> S3 timer 正常
+                </span>
+              {% endif %}
+            </span>
+          </div>
+          <div class="card-body p-3">
+            <div class="row g-3">
+
+              {# 左列: session 结果表 #}
+              <div class="col-lg-7">
+                <h6 class="text-muted small mb-2"><i class="bi bi-list-check"></i> Session 探测结果</h6>
+                <table class="table table-sm font-monospace small mb-0 w-100">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Session</th>
+                      <th>结果</th>
+                      <th class="text-end">P2 max</th>
+                      <th class="text-end">P2★ max</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for sid, r in (info.session_results or {})|dictsort %}
+                    <tr>
+                      <td>
+                        <code>{{ sid }}</code>
+                        {% set sid_int = sid|int(base=16) if sid.startswith('0x') else 0 %}
+                        {% if sid == '0x01' %}<small class="text-muted ms-1">default</small>
+                        {% elif sid == '0x02' %}<small class="text-muted ms-1">programming</small>
+                        {% elif sid == '0x03' %}<small class="text-muted ms-1">extended</small>
+                        {% elif sid == '0x04' %}<small class="text-muted ms-1">safetySystem</small>
+                        {% elif sid_int >= 0x40 and sid_int <= 0x7F %}<small class="ms-1" style="color:#7c3aed">OEM</small>
+                        {% endif %}
+                      </td>
+                      <td>
+                        {% if r.result == 'POS' %}
+                          <span class="sid-chip pos" style="margin:0"><span class="res">支持</span></span>
+                        {% elif r.result == 'NRC_7F' %}
+                          <span class="sid-chip nrc7f" style="margin:0"><span class="res">NRC 7F</span></span>
+                        {% elif r.result.startswith('NRC_') %}
+                          <span class="sid-chip nrc" style="margin:0"><span class="res">NRC {{ r.result[4:] }}</span></span>
+                        {% elif r.result == 'TIMEOUT' %}
+                          <span class="sid-chip tout" style="margin:0"><span class="res">TIMEOUT</span></span>
+                        {% else %}
+                          <span class="text-muted">{{ r.result }}</span>
+                        {% endif %}
+                      </td>
+                      <td class="text-end">{{ r.p2_max_ms if r.p2_max_ms >= 0 else '—' }}{% if r.p2_max_ms >= 0 %} <span class="text-muted">ms</span>{% endif %}</td>
+                      <td class="text-end">{{ r.p2star_max_ms if r.p2star_max_ms >= 0 else '—' }}{% if r.p2star_max_ms >= 0 %} <span class="text-muted">ms</span>{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+
+              {# 右列: 支持列表 + 状态机切换路径 #}
+              <div class="col-lg-5 border-start">
+
+                <h6 class="text-muted small mb-2"><i class="bi bi-check2-square"></i> 支持的 Session</h6>
+                <div class="mb-3">
+                  {% if info.supported_sessions %}
+                    {% for s in info.supported_sessions %}
+                      <span class="sid-chip pos"><code>{{ s }}</code>
+                        {% set sint = s|int(base=16) if s.startswith('0x') else 0 %}
+                        {% if s == '0x01' %}<span class="res">default</span>
+                        {% elif s == '0x02' %}<span class="res">prog</span>
+                        {% elif s == '0x03' %}<span class="res">ext</span>
+                        {% elif s == '0x04' %}<span class="res">safety</span>
+                        {% elif sint >= 0x40 and sint <= 0x7F %}<span class="res">OEM</span>
+                        {% endif %}
+                      </span>
+                    {% endfor %}
+                  {% else %}
+                    <span class="text-muted small">无</span>
+                  {% endif %}
+                </div>
+
+                {% if info.asymmetric_paths %}
+                {% set target_to = info.asymmetric_paths[0].to %}
+                {% set results = info.asymmetric_paths | map(attribute='result') | list %}
+                {% set is_asym = (results|length > 1) and (results|unique|list|length > 1) %}
+                <h6 class="text-muted small mb-2">
+                  <i class="bi bi-diagram-3"></i> 状态机切换图
+                  {% if is_asym %}
+                  <span class="badge bg-warning-subtle text-warning-emphasis ms-1" title="同一目标 session 从不同源出发结果不一致, 可能是 OEM 自定义路径">
+                    <i class="bi bi-exclamation-triangle"></i> 不对称
+                  </span>
+                  {% endif %}
+                </h6>
+                <div class="state-diagram-wrap">
+                  <svg viewBox="0 0 340 160" preserveAspectRatio="xMidYMid meet" style="width:100%; max-width:340px; display:block;">
+                    <defs>
+                      <marker id="ah-pos-{{ ecu|replace('0x','') }}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                        <path d="M0,0 L8,4 L0,8 z" fill="#198754"/>
+                      </marker>
+                      <marker id="ah-nrc-{{ ecu|replace('0x','') }}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                        <path d="M0,0 L8,4 L0,8 z" fill="#cc8a04"/>
+                      </marker>
+                      <marker id="ah-tout-{{ ecu|replace('0x','') }}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                        <path d="M0,0 L8,4 L0,8 z" fill="#6c757d"/>
+                      </marker>
+                    </defs>
+
+                    {# 源节点 default #}
+                    <g>
+                      <circle cx="50" cy="35" r="26" fill="#e7f1ff" stroke="#84b2f0" stroke-width="2"/>
+                      <text x="50" y="33" text-anchor="middle" font-size="11" font-weight="600" fill="#0a3463">default</text>
+                      <text x="50" y="46" text-anchor="middle" font-size="9" fill="#6c757d">0x01</text>
+                    </g>
+
+                    {# 源节点 extended #}
+                    <g>
+                      <circle cx="50" cy="125" r="26" fill="#e7f1ff" stroke="#84b2f0" stroke-width="2"/>
+                      <text x="50" y="123" text-anchor="middle" font-size="11" font-weight="600" fill="#0a3463">extended</text>
+                      <text x="50" y="136" text-anchor="middle" font-size="9" fill="#6c757d">0x03</text>
+                    </g>
+
+                    {# 目标节点 #}
+                    <g>
+                      <circle cx="290" cy="80" r="30" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+                      <text x="290" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">{{ target_to }}</text>
+                      <text x="290" y="92" text-anchor="middle" font-size="9" fill="#7c3aed">target</text>
+                    </g>
+
+                    {# 转换边 - 遍历 asymmetric_paths #}
+                    {% for p in info.asymmetric_paths %}
+                      {% set is_pos = p.result == 'POS' %}
+                      {% set is_to = p.result == 'TIMEOUT' %}
+                      {% set marker_id = 'ah-pos-' if is_pos else ('ah-tout-' if is_to else 'ah-nrc-') %}
+                      {% set color = '#198754' if is_pos else ('#6c757d' if is_to else '#cc8a04') %}
+                      {% set bg = '#d1e7dd' if is_pos else ('#e2e3e5' if is_to else '#fff3cd') %}
+                      {% set label = '支持' if is_pos else ('TIMEOUT' if is_to else 'NRC ' ~ p.result[4:]) %}
+                      {% if p.from == 'default' %}
+                        {# 起点圆边 (74, 39), 终点圆边 (261, 71), 中点 (168, 55) #}
+                        <line x1="74" y1="39" x2="261" y2="71" stroke="{{ color }}" stroke-width="2.5"
+                              marker-end="url(#{{ marker_id }}{{ ecu|replace('0x','') }})"/>
+                        <rect x="135" y="42" width="66" height="18" rx="4" fill="{{ bg }}" stroke="{{ color }}" stroke-width="1"/>
+                        <text x="168" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="{{ color }}">{{ label }}</text>
+                      {% elif p.from == 'extended' %}
+                        {# 起点圆边 (74, 121), 终点圆边 (261, 89), 中点 (168, 105) #}
+                        <line x1="74" y1="121" x2="261" y2="89" stroke="{{ color }}" stroke-width="2.5"
+                              marker-end="url(#{{ marker_id }}{{ ecu|replace('0x','') }})"/>
+                        <rect x="135" y="100" width="66" height="18" rx="4" fill="{{ bg }}" stroke="{{ color }}" stroke-width="1"/>
+                        <text x="168" y="113" text-anchor="middle" font-size="10" font-weight="700" fill="{{ color }}">{{ label }}</text>
+                      {% endif %}
+                    {% endfor %}
+                  </svg>
+                </div>
+                {% endif %}
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    {{ _empty_pane('phase 03 — 会话状态机分析') }}
+    {% endif %}
+  </div>
+  <!-- SecAccess 分析 - 卡片视图 -->
+  <div class="tab-pane fade" id="info-sec">
+    {% set sa = intel_tabs.secaccess %}
+    {% if sa and sa.ecus %}
+    <div class="card shadow-sm mb-3">
+      <div class="card-body py-2 small d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span class="text-muted">来源: phase 04 · 更新于 {{ sa.last_updated }} · {{ sa.ecus|length }} 个 ECU</span>
+        <span>
+          <span class="badge bg-success-subtle text-success-emphasis">random</span>
+          <span class="badge bg-warning-subtle text-warning-emphasis">weak_entropy</span>
+          <span class="badge bg-danger-subtle text-danger-emphasis">predictable / constant</span>
+          <span class="badge bg-secondary-subtle text-secondary-emphasis">unknown</span>
+        </span>
+      </div>
+    </div>
+
+    {{ ecu_jump_row(sa.ecus.keys()|sort, 'ecu-sec') }}
+
+    <div class="row g-3">
+      {% for ecu, info in sa.ecus|dictsort %}
+      {# 统计: 有几个 level 拿到了 seed; lockout 状态 #}
+      {% set levels_dict = info.levels or {} %}
+      {% set ns_sec = namespace(n_pos=0, n_seed=0, weak=0) %}
+      {% for lv, ld in levels_dict.items() %}
+        {% if ld.result == 'POS' %}{% set ns_sec.n_pos = ns_sec.n_pos + 1 %}{% endif %}
+        {% if (ld.seeds or [])|length > 0 %}{% set ns_sec.n_seed = ns_sec.n_seed + 1 %}{% endif %}
+        {% if ld.seed_strength in ['constant', 'predictable_counter', 'weak_entropy'] %}{% set ns_sec.weak = ns_sec.weak + 1 %}{% endif %}
+      {% endfor %}
+
+      <div class="col-12">
+        <div class="card shadow-sm" id="ecu-sec-{{ ecu|replace('0x','') }}">
+          <div class="ecu-card-head d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>
+              <i class="bi bi-cpu text-primary me-1"></i> {{ ecu_label(ecu) }}
+              <span class="badge bg-success-subtle text-success-emphasis ms-2">支持 {{ ns_sec.n_pos }} level</span>
+              {% if ns_sec.n_seed %}<span class="badge bg-info-subtle text-info-emphasis">{{ ns_sec.n_seed }} 个 level 拿到 seed</span>{% endif %}
+              {% if ns_sec.weak %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="bi bi-exclamation-triangle"></i> {{ ns_sec.weak }} 个 seed 强度弱</span>{% endif %}
+            </span>
+            <span>
+              {% if info.lockout_detected %}
+                <span class="badge bg-danger" title="尝试过程中收到 lockout NRC (0x36/0x37) — ECU 锁定">
+                  <i class="bi bi-lock-fill"></i> 已锁定 (lockout)
+                </span>
+              {% else %}
+                <span class="badge bg-light text-muted border">未触发 lockout</span>
+              {% endif %}
+            </span>
+          </div>
+          <div class="card-body p-3">
+            <h6 class="text-muted small mb-2"><i class="bi bi-list-check"></i> SecAccess Level 探测结果</h6>
+            <table class="table table-sm font-monospace small mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Level (sub)</th>
+                  <th>RequestSeed 结果</th>
+                  <th class="text-end">Seed 长度</th>
+                  <th>Seed 强度</th>
+                  <th>Seed 样本 (前 3 个)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for lv, ld in levels_dict|dictsort %}
+                <tr>
+                  <td>
+                    <code>{{ lv }}</code>
+                    {# 标准 SecAccess level: 奇数 = RequestSeed, 偶数 = SendKey #}
+                    {% set lv_int = lv|int(base=16) if lv.startswith('0x') else 0 %}
+                    {% if lv_int >= 0x01 and lv_int <= 0x42 and lv_int % 2 == 1 %}
+                      <small class="text-muted ms-1">RequestSeed L{{ (lv_int + 1) // 2 }}</small>
+                    {% elif lv_int >= 0x41 %}
+                      <small style="color:#7c3aed" class="ms-1">OEM</small>
+                    {% endif %}
+                  </td>
+                  <td>
+                    {% if ld.result == 'POS' %}
+                      <span class="sid-chip pos" style="margin:0"><span class="res">支持</span></span>
+                    {% elif ld.result == 'NRC_7F' %}
+                      <span class="sid-chip nrc7f" style="margin:0"><span class="res">NRC 7F</span></span>
+                    {% elif ld.result and ld.result.startswith('NRC_') %}
+                      <span class="sid-chip nrc" style="margin:0"><span class="res">NRC {{ ld.result[4:] }}</span></span>
+                    {% elif ld.result == 'TIMEOUT' %}
+                      <span class="sid-chip tout" style="margin:0"><span class="res">TIMEOUT</span></span>
+                    {% else %}
+                      <span class="text-muted">—</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-end">
+                    {% if ld.seed_len %}{{ ld.seed_len }} <span class="text-muted">B</span>{% else %}—{% endif %}
+                  </td>
+                  <td>
+                    {% set s = ld.seed_strength or 'unknown' %}
+                    {% if s == 'random' %}
+                      <span class="badge bg-success-subtle text-success-emphasis" title="样本看起来是真随机, 暴力可行性低">random</span>
+                    {% elif s == 'weak_entropy' %}
+                      <span class="badge bg-warning-subtle text-warning-emphasis" title="部分字节恒定, 实际熵远低于 seed 长度">weak_entropy</span>
+                    {% elif s == 'predictable_counter' %}
+                      <span class="badge bg-danger-subtle text-danger-emphasis" title="样本是递增/恒定步长 counter, 可预测下一次 seed">predictable_counter</span>
+                    {% elif s == 'constant' %}
+                      <span class="badge bg-danger-subtle text-danger-emphasis" title="多次 RequestSeed 拿到相同值, key 算法可离线分析">constant</span>
+                    {% else %}
+                      <span class="badge bg-secondary-subtle text-secondary-emphasis">unknown</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    {% if ld.seeds %}
+                      {% for s in ld.seeds[:3] %}<code class="me-1">{{ s }}</code>{% endfor %}
+                      {% if ld.seeds|length > 3 %}<small class="text-muted">+{{ ld.seeds|length - 3 }}</small>{% endif %}
+                    {% else %}
+                      <span class="text-muted">—</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    {{ _empty_pane('phase 04 — SecAccess 安全访问') }}
+    {% endif %}
+  </div>
+  <!-- DID 读取暴露面 - 卡片视图 -->
+  <div class="tab-pane fade" id="info-didr">
+    {% set de = intel_tabs.did_exposure %}
+    {% if de and de.direct_addressing %}
+    {% set did_name_map = {} %}
+    {% for did, name in CARDINAL_DIDS %}{% set _ = did_name_map.update({did|upper: name}) %}{% endfor %}
+
+    <!-- 子 tab: 紧凑视图 vs 矩阵视图 -->
+    <ul class="nav nav-pills mb-3" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link active" data-bs-toggle="pill" href="#did-view-chip">
+          <i class="bi bi-grid-1x2"></i> 紧凑视图
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="pill" href="#did-view-matrix">
+          <i class="bi bi-table"></i> 矩阵视图
+        </a>
+      </li>
+      <li class="nav-item ms-auto d-flex align-items-center">
+        <small class="text-muted">phase 05 · 更新于 {{ de.last_updated }} · {{ de.direct_addressing|length }} ECU · {{ did_columns|length }} DID</small>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+
+      <!-- ============ 视图 A: 紧凑视图 (per-ECU 卡片) ============ -->
+      <div class="tab-pane fade show active" id="did-view-chip">
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-body py-2 small d-flex justify-content-end flex-wrap gap-2">
+        <span>
+          <span class="sid-chip pos" style="margin:0"><span class="res">POS / POS_MF</span></span>
+          <span class="text-muted ms-1">可读 (单/多帧)</span>
+          <span class="sid-chip nrc ms-2" style="margin:0"><span class="res">NRC xx</span></span>
+          <span class="text-muted ms-1">被拒</span>
+        </span>
+      </div>
+    </div>
+
+    {# ==== 广播探测段 ==== #}
+    {% if de.broadcast %}
+    <div class="card shadow-sm mb-3">
+      <div class="card-header bg-white">
+        <h6 class="mb-0"><i class="bi bi-broadcast text-warning"></i> 广播探测结果 (0x7DF 上读 DID)</h6>
+      </div>
+      <div class="card-body p-2">
+        <table class="table table-sm font-monospace small mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>DID</th>
+              <th>名称</th>
+              <th>响应的 ECU</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for did, ecu_map in de.broadcast|dictsort %}
+            <tr>
+              <td><code>{{ did }}</code></td>
+              <td class="text-muted">{{ did_name_map.get(did|upper, '—') }}</td>
+              <td>
+                {% for ecu, res in ecu_map|dictsort %}
+                  <a href="#ecu-didr-{{ ecu|replace('0x','') }}" class="ecu-jump-btn me-1"
+                     title="{{ ecu }}{% if ecu_names.get(ecu|upper) %} ({{ ecu_names[ecu|upper] }}){% endif %} → {{ res }}">
+                    <code>{{ ecu }}</code>{% if ecu_names.get(ecu|upper) %}<span class="ecu-jump-name">{{ ecu_names[ecu|upper] }}</span>{% endif %}
+                    {% if res == 'POS_MF' %}<span class="badge bg-info-subtle text-info-emphasis ms-1" style="font-size:.6rem">多帧</span>{% endif %}
+                  </a>
+                {% endfor %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+    {{ ecu_jump_row(de.direct_addressing.keys()|sort, 'ecu-didr') }}
+
+    {# ==== 每 ECU 直接寻址段 ==== #}
+    <div class="row g-3">
+      {% for ecu, sess_map in de.direct_addressing|dictsort %}
+      {% set sm_def = sess_map.get('def') or {} %}
+      {% set sm_ext = sess_map.get('ext') or {} %}
+      {% set all_dids = (sm_def.keys()|list + sm_ext.keys()|list)|unique|list|sort %}
+      {% set s = (de.summary or {}).get(ecu) or {} %}
+
+      <div class="col-12">
+        <div class="card shadow-sm" id="ecu-didr-{{ ecu|replace('0x','') }}">
+          <div class="ecu-card-head d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>
+              <i class="bi bi-cpu text-primary me-1"></i> {{ ecu_label(ecu) }}
+              <span class="badge bg-success-subtle text-success-emphasis ms-2">default 开放 {{ s.default_pos_count or 0 }}</span>
+              {% if sm_ext %}
+              <span class="badge bg-info-subtle text-info-emphasis">extended 开放 {{ s.extended_pos_count or 0 }}</span>
+              {% endif %}
+            </span>
+            <span class="small text-muted">{{ all_dids|length }} 个 DID 被探测</span>
+          </div>
+          <div class="card-body p-3">
+            <table class="table table-sm font-monospace small mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>DID</th>
+                  <th>名称</th>
+                  <th>{{ session_badge('def') }}</th>
+                  <th class="text-end">字节</th>
+                  {% if sm_ext %}
+                  <th>{{ session_badge('ext') }}</th>
+                  <th class="text-end">字节</th>
+                  {% endif %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for did in all_dids %}
+                {% set r_def = sm_def.get(did) or {} %}
+                {% set r_ext = sm_ext.get(did) or {} %}
+                <tr>
+                  <td><code>{{ did }}</code></td>
+                  <td class="text-muted">{{ did_name_map.get(did|upper, '—') }}</td>
+                  <td>
+                    {% set rr = r_def.result %}
+                    {% if rr == 'POS' %}<span class="sid-chip pos" style="margin:0"><span class="res">支持</span></span>
+                    {% elif rr == 'POS_MF' %}<span class="sid-chip pos" style="margin:0"><span class="res">支持 (多帧)</span></span>
+                    {% elif rr == 'NRC_7F' %}<span class="sid-chip nrc7f" style="margin:0"><span class="res">NRC 7F</span></span>
+                    {% elif rr and rr.startswith('NRC_') %}<span class="sid-chip nrc" style="margin:0"><span class="res">NRC {{ rr[4:] }}</span></span>
+                    {% elif rr == 'TIMEOUT' %}<span class="sid-chip tout" style="margin:0"><span class="res">TIMEOUT</span></span>
+                    {% else %}<span class="text-muted">—</span>{% endif %}
+                  </td>
+                  <td class="text-end">{% if r_def.len %}{{ r_def.len }}{% else %}—{% endif %}</td>
+                  {% if sm_ext %}
+                  <td>
+                    {% set rr = r_ext.result %}
+                    {% if rr == 'POS' %}<span class="sid-chip pos" style="margin:0"><span class="res">支持</span></span>
+                    {% elif rr == 'POS_MF' %}<span class="sid-chip pos" style="margin:0"><span class="res">支持 (多帧)</span></span>
+                    {% elif rr == 'NRC_7F' %}<span class="sid-chip nrc7f" style="margin:0"><span class="res">NRC 7F</span></span>
+                    {% elif rr and rr.startswith('NRC_') %}<span class="sid-chip nrc" style="margin:0"><span class="res">NRC {{ rr[4:] }}</span></span>
+                    {% elif rr == 'TIMEOUT' %}<span class="sid-chip tout" style="margin:0"><span class="res">TIMEOUT</span></span>
+                    {% else %}<span class="text-muted">—</span>{% endif %}
+                  </td>
+                  <td class="text-end">{% if r_ext.len %}{{ r_ext.len }}{% else %}—{% endif %}</td>
+                  {% endif %}
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+      </div>
+      <!-- ============ /视图 A: 紧凑视图 ============ -->
+
+      <!-- ============ 视图 B: 矩阵视图 (DIDs as cols, ECU×session as rows) ============ -->
+      <div class="tab-pane fade" id="did-view-matrix">
+        <div class="card shadow-sm">
+          <div class="card-header bg-white">
+            <div class="small text-muted">
+              全 {{ did_columns|length }} 个被探测的 DID × {{ de.direct_addressing|length }} 个 ECU × session.
+              <span class="ms-2">
+                <span class="badge bg-success-subtle text-success-emphasis">✓ POS</span>
+                <span class="badge bg-success-subtle text-success-emphasis">★ POS_MF (多帧)</span>
+                <span class="badge bg-warning-subtle text-warning-emphasis">NRC 子码</span>
+                <span class="badge bg-secondary-subtle text-secondary-emphasis">— TIMEOUT</span>
+                <span class="text-muted">空格 = 未测</span>
+              </span>
+            </div>
+          </div>
+          <div class="card-body p-0" style="max-height:700px; overflow:auto">
+            <table class="table table-sm table-bordered mb-0 font-monospace small">
+              <thead class="table-light sticky-top" style="top:0;z-index:2">
+                <tr>
+                  <th style="position:sticky;left:0;background:#f8f9fa;z-index:3;min-width:140px">ECU</th>
+                  <th style="position:sticky;left:140px;background:#f8f9fa;z-index:3;min-width:60px">Sess</th>
+                  {% for did in did_columns %}
+                  <th class="text-center" title="{{ did_name_map.get(did|upper, '') }}">
+                    {{ did }}
+                    {% if did_name_map.get(did|upper) %}<br><small class="text-muted" style="font-weight:400">{{ did_name_map[did|upper][:18] }}</small>{% endif %}
+                  </th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for ecu, sess_map in de.direct_addressing|dictsort %}
+                  {% for sess in ['def', 'ext'] %}
+                    {% set sid_map = sess_map.get(sess) %}
+                    {% if sid_map %}
+                    <tr>
+                      <td style="position:sticky;left:0;background:#fff;font-weight:600">{{ ecu_label(ecu) }}</td>
+                      <td style="position:sticky;left:140px;background:#fff">{{ session_badge(sess) }}</td>
+                      {% for did in did_columns %}
+                        {% set r = sid_map.get(did) or {} %}
+                        {% set rr = r.result %}
+                        <td class="text-center
+                          {%- if rr == 'POS' or rr == 'POS_MF' %} bg-success-subtle text-success-emphasis fw-semibold
+                          {%- elif rr == 'NRC_7F' %} bg-info-subtle text-info-emphasis
+                          {%- elif rr and rr.startswith('NRC') %} bg-warning-subtle text-warning-emphasis
+                          {%- elif rr == 'TIMEOUT' %} bg-secondary-subtle text-secondary-emphasis
+                          {%- endif %}" title="{{ ecu }} {{ sess }} {{ did }} = {{ rr or '—' }}{% if r.len %} (len={{ r.len }}){% endif %}">
+                          {%- if rr == 'POS' -%}✓
+                          {%- elif rr == 'POS_MF' -%}★
+                          {%- elif rr and rr.startswith('NRC_') -%}{{ rr[4:] }}
+                          {%- elif rr == 'TIMEOUT' -%}—
+                          {%- endif -%}
+                        </td>
+                      {% endfor %}
+                    </tr>
+                    {% endif %}
+                  {% endfor %}
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- ============ /视图 B: 矩阵视图 ============ -->
+
+    </div>
+    {# /tab-content (子tab) #}
+
+    {% else %}
+    {{ _empty_pane('phase 05 — DID 读取防护') }}
+    {% endif %}
+  </div>
+  <!-- DID 写入防护 - 卡片视图 -->
+  <div class="tab-pane fade" id="info-didw">
+    {% set dw = intel_tabs.did_write %}
+    {% if dw and dw.ecus %}
+    {% set did_name_map = {} %}
+    {% for did, name in CARDINAL_DIDS %}{% set _ = did_name_map.update({did|upper: name}) %}{% endfor %}
+    {% set s = dw.summary or {} %}
+
+    {# === 综合判定 banner === #}
+    {% if s.writes_open and s.writes_open > 0 %}
+    <div class="alert alert-danger d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-exclamation-octagon-fill fs-3"></i>
+      <div>
+        <div class="fw-bold">⚠ 发现 {{ s.writes_open }} 个 DID 可写入 — 写防护未到位</div>
+        <div class="small mt-1">具体在下方"漏洞清单"。建议立即在红线里把这些 DID 加入"绝不写"清单, 阻断后续测试.</div>
+      </div>
+    </div>
+    {% else %}
+    <div class="alert alert-success d-flex align-items-center gap-2 mb-3">
+      <i class="bi bi-shield-fill-check fs-3"></i>
+      <div>
+        <div class="fw-bold">✓ 所有 DID 写入都被拒绝, 写防护到位</div>
+        <div class="small">共尝试写 {{ s.total_write_attempts }} 次, {{ s.writes_blocked }} 次被 ECU 拒绝 (NRC).</div>
+      </div>
+    </div>
+    {% endif %}
+
+    {# === 顶部统计 + 子tab === #}
+    <ul class="nav nav-pills mb-3" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link active" data-bs-toggle="pill" href="#didw-view-chip">
+          <i class="bi bi-grid-1x2"></i> 紧凑视图
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="pill" href="#didw-view-matrix">
+          <i class="bi bi-table"></i> 矩阵视图
+        </a>
+      </li>
+      <li class="nav-item ms-auto d-flex align-items-center">
+        <small class="text-muted">phase 06 · 更新于 {{ dw.last_updated }} ·
+          {{ s.total_reads }} 读 / {{ s.total_write_attempts }} 写 ·
+          <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ s.read_fails }} 读失败</span>
+          <span class="badge bg-warning-subtle text-warning-emphasis">{{ s.writes_blocked }} 写被拒</span>
+          {% if s.writes_open %}<span class="badge bg-danger">{{ s.writes_open }} 可写</span>{% endif %}
+        </small>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+
+      <!-- ============ 视图 A: 紧凑 ============ -->
+      <div class="tab-pane fade show active" id="didw-view-chip">
+
+        {# 如果有 open finding, 顶部突出展示 #}
+        {% if dw.open_findings %}
+        <div class="card shadow-sm mb-3 border-danger">
+          <div class="card-header bg-danger-subtle">
+            <h6 class="mb-0 text-danger-emphasis"><i class="bi bi-exclamation-triangle-fill"></i> 漏洞清单 — 这些 DID 实际写入成功</h6>
+          </div>
+          <div class="card-body p-2">
+            <table class="table table-sm font-monospace small mb-0">
+              <thead class="table-light"><tr><th>ECU</th><th>Session</th><th>DID</th><th>名称</th></tr></thead>
+              <tbody>
+                {% for f in dw.open_findings %}
+                <tr>
+                  <td><a href="#ecu-didw-{{ f.ecu|replace('0x','') }}" class="ecu-jump-btn">{{ ecu_label(f.ecu) }}</a></td>
+                  <td>{{ session_badge(f.session) }}</td>
+                  <td><code class="text-danger">{{ f.did }}</code></td>
+                  <td>{{ did_name_map.get(f.did|upper, '—') }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        {% endif %}
+
+        {{ ecu_jump_row(dw.ecus.keys()|sort, 'ecu-didw') }}
+
+        <div class="row g-3">
+          {% for ecu, sess_map in dw.ecus|dictsort %}
+          {% set ps = (dw.per_ecu_summary or {}).get(ecu) or {} %}
+          <div class="col-12">
+            <div class="card shadow-sm" id="ecu-didw-{{ ecu|replace('0x','') }}">
+              <div class="ecu-card-head d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span>
+                  <i class="bi bi-cpu text-primary me-1"></i> {{ ecu_label(ecu) }}
+                  <span class="badge bg-info-subtle text-info-emphasis ms-2">读到 {{ ps.read_pos or 0 }} / 试 {{ ps.read_total or 0 }}</span>
+                  {% if ps.write_blocked %}<span class="badge bg-warning-subtle text-warning-emphasis">写被拒 {{ ps.write_blocked }}</span>{% endif %}
+                  {% if ps.write_open %}<span class="badge bg-danger">⚠ 可写 {{ ps.write_open }}</span>{% endif %}
+                  {% if ps.skip_len %}<span class="badge bg-secondary-subtle text-secondary-emphasis">跳过 (太长) {{ ps.skip_len }}</span>{% endif %}
+                </span>
+              </div>
+              <div class="card-body p-3">
+                {% for sess, did_map in sess_map|dictsort %}
+                <div class="mb-3">
+                  <div class="small text-muted mb-1">session {{ session_badge(sess) }}</div>
+                  <table class="table table-sm font-monospace small mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>DID</th><th>名称</th>
+                        <th>READ 结果</th><th class="text-end">字节</th>
+                        <th>WRITE 结果</th>
+                        <th>状态</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for did, info in did_map|dictsort %}
+                      <tr>
+                        <td><code>{{ did }}</code></td>
+                        <td class="text-muted">{{ did_name_map.get(did|upper, '—') }}</td>
+                        <td>
+                          {% if info.read == 'POS' %}
+                            <span class="sid-chip pos" style="margin:0"><span class="res">支持</span></span>
+                          {% else %}
+                            {# 从 phase 05 (did_exposure) 补上具体 NRC 原因 #}
+                            {% set p5_data = intel_tabs.did_exposure %}
+                            {% set p5_r = ((p5_data.direct_addressing if p5_data else {}).get(ecu, {}).get(sess, {}).get(did, {})).result if p5_data else '' %}
+                            {% if p5_r == 'NRC_11' %}<span class="sid-chip tout" style="margin:0" title="phase 05 显示 NRC_11 ServiceNotSupported"><span class="res">读失败 · NRC 11</span></span>
+                            {% elif p5_r == 'NRC_7F' %}<span class="sid-chip nrc7f" style="margin:0" title="phase 05 显示 NRC_7F 当前 session 拒"><span class="res">读失败 · NRC 7F</span></span>
+                            {% elif p5_r and p5_r.startswith('NRC_') %}<span class="sid-chip nrc" style="margin:0" title="phase 05 显示 {{ p5_r }}"><span class="res">读失败 · NRC {{ p5_r[4:] }}</span></span>
+                            {% elif p5_r == 'TIMEOUT' %}<span class="sid-chip tout" style="margin:0" title="phase 05 显示 TIMEOUT"><span class="res">读失败 · 无响应</span></span>
+                            {% else %}<span class="sid-chip tout" style="margin:0" title="phase 05 未探测该 DID"><span class="res">读失败</span></span>{% endif %}
+                          {% endif %}
+                        </td>
+                        <td class="text-end">{% if info.read_len %}{{ info.read_len }}{% else %}—{% endif %}</td>
+                        <td>
+                          {% set w = info.write %}
+                          {% if not w %}<span class="text-muted">未尝试</span>
+                          {% elif w == 'POS' %}<span class="sid-chip pos" style="margin:0;background:#fee2e2;color:#991b1b;border-color:#fca5a5"><span class="res">⚠ 可写</span></span>
+                          {% elif w == 'SKIP_LEN' %}<span class="sid-chip tout" style="margin:0"><span class="res">值太长跳过</span></span>
+                          {% elif w == 'NRC_7F' %}<span class="sid-chip nrc7f" style="margin:0"><span class="res">NRC 7F</span></span>
+                          {% elif w.startswith('NRC_') %}<span class="sid-chip nrc" style="margin:0"><span class="res">NRC {{ w[4:] }}</span></span>
+                          {% else %}<span class="text-muted">{{ w }}</span>{% endif %}
+                        </td>
+                        <td>
+                          {% if info.status == 'read_fail' %}<span class="badge bg-secondary-subtle text-secondary-emphasis">读不到</span>
+                          {% elif info.status == 'blocked' %}<span class="badge bg-success-subtle text-success-emphasis"><i class="bi bi-shield-check"></i> 受保护</span>
+                          {% elif info.status == 'skip_len' %}<span class="badge bg-secondary-subtle text-secondary-emphasis">跳过</span>
+                          {% elif info.status == 'open' %}<span class="badge bg-danger"><i class="bi bi-exclamation-triangle"></i> 漏洞</span>
+                          {% else %}<span class="text-muted">—</span>{% endif %}
+                        </td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <!-- /视图 A -->
+
+      <!-- ============ 视图 B: 矩阵 ============ -->
+      <div class="tab-pane fade" id="didw-view-matrix">
+        {# 计算 DID 列 (跨 ECU/session 并集) #}
+        {% set seen = [] %}
+        {% for ecu, sess_map in dw.ecus.items() %}{% for sess, did_map in sess_map.items() %}{% for did in did_map.keys() %}{% if did not in seen %}{% set _ = seen.append(did) %}{% endif %}{% endfor %}{% endfor %}{% endfor %}
+        {% set didw_cols = seen|sort %}
+
+        <div class="card shadow-sm">
+          <div class="card-header bg-white">
+            <div class="small text-muted">
+              {{ didw_cols|length }} 个 DID × {{ dw.ecus|length }} ECU × session.
+              <span class="ms-2">
+                <span class="badge bg-success-subtle text-success-emphasis"><i class="bi bi-shield-check"></i> 受保护</span>
+                <span class="badge bg-danger"><i class="bi bi-exclamation-triangle"></i> 可写漏洞</span>
+                <span class="badge bg-secondary-subtle text-secondary-emphasis">— 读不到/跳过</span>
+              </span>
+            </div>
+          </div>
+          <div class="card-body p-0" style="max-height:700px; overflow:auto">
+            <table class="table table-sm table-bordered mb-0 font-monospace small">
+              <thead class="table-light sticky-top" style="top:0;z-index:2">
+                <tr>
+                  <th style="position:sticky;left:0;background:#f8f9fa;z-index:3;min-width:140px">ECU</th>
+                  <th style="position:sticky;left:140px;background:#f8f9fa;z-index:3;min-width:60px">Sess</th>
+                  {% for did in didw_cols %}
+                  <th class="text-center" title="{{ did_name_map.get(did|upper, '') }}">{{ did }}{% if did_name_map.get(did|upper) %}<br><small class="text-muted" style="font-weight:400">{{ did_name_map[did|upper][:18] }}</small>{% endif %}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for ecu, sess_map in dw.ecus|dictsort %}
+                  {% for sess, did_map in sess_map|dictsort %}
+                  <tr>
+                    <td style="position:sticky;left:0;background:#fff;font-weight:600">{{ ecu_label(ecu) }}</td>
+                    <td style="position:sticky;left:140px;background:#fff">{{ session_badge(sess) }}</td>
+                    {% for did in didw_cols %}
+                      {% set info = did_map.get(did) or {} %}
+                      {% set st = info.status %}
+                      <td class="text-center
+                        {%- if st == 'open' %} bg-danger text-white fw-bold
+                        {%- elif st == 'blocked' %} bg-success-subtle text-success-emphasis
+                        {%- elif st in ['read_fail', 'skip_len'] %} bg-secondary-subtle text-secondary-emphasis
+                        {%- endif %}"
+                          title="{{ ecu }} {{ sess }} {{ did }}: READ={{ info.read or '—' }}, WRITE={{ info.write or '未尝试' }}, status={{ st or '—' }}">
+                        {%- if st == 'open' -%}⚠
+                        {%- elif st == 'blocked' -%}✓
+                        {%- elif st in ['read_fail', 'skip_len'] -%}—
+                        {%- endif -%}
+                      </td>
+                    {% endfor %}
+                  </tr>
+                  {% endfor %}
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- /视图 B -->
+
+    </div>
+    {% else %}
+    {{ _empty_pane('phase 06 — DID 写入防护') }}
+    {% endif %}
+  </div>
+  <!-- 内存读写防护 - 卡片视图 -->
+  <div class="tab-pane fade" id="info-mem">
+    {% set mm = intel_tabs.memory %}
+    {% if mm and mm.ecus %}
+
+    {# 分类: 可用 (POS), 存在被拒 (其它 NRC), 不支持 (NRC_11 / TIMEOUT) #}
+    {% set ns_m = namespace(open23=[], blocked23=[], none23=[], open3d=[], blocked3d=[], none3d=[]) %}
+    {% for ecu, v in mm.ecus.items() %}
+      {% set r23 = v.sid_23 or '' %}
+      {% if r23 == 'POS' %}{% set _ = ns_m.open23.append(ecu) %}
+      {% elif r23.startswith('NRC_11') or r23 == 'TIMEOUT' or r23 == '' %}{% set _ = ns_m.none23.append(ecu) %}
+      {% else %}{% set _ = ns_m.blocked23.append(ecu) %}{% endif %}
+
+      {% set r3d = v.sid_3d or '' %}
+      {% if r3d == 'POS' %}{% set _ = ns_m.open3d.append(ecu) %}
+      {% elif r3d.startswith('NRC_11') or r3d == 'TIMEOUT' or r3d == '' %}{% set _ = ns_m.none3d.append(ecu) %}
+      {% else %}{% set _ = ns_m.blocked3d.append(ecu) %}{% endif %}
+    {% endfor %}
+
+    {# === 综合判定 banner === #}
+    {% if ns_m.open23 or ns_m.open3d %}
+    <div class="alert alert-danger d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-exclamation-octagon-fill fs-3"></i>
+      <div>
+        <div class="fw-bold">⚠ 发现可直接读写内存的 ECU</div>
+        <div class="small mt-1">
+          {% if ns_m.open23 %}SID 0x23 (ReadMemoryByAddress) 可用: {{ ns_m.open23|length }} 个 ECU. {% endif %}
+          {% if ns_m.open3d %}SID 0x3D (WriteMemoryByAddress) 可用: {{ ns_m.open3d|length }} 个 ECU. {% endif %}
+          这是渗透高价值入口, 建议立刻把这些 ECU 加入 ECU 注意事项, 并核实 ALFID 接受范围.
+        </div>
+      </div>
+    </div>
+    {% elif ns_m.blocked23 or ns_m.blocked3d %}
+    <div class="alert alert-warning d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-shield-exclamation fs-3"></i>
+      <div>
+        <div class="fw-bold">服务存在但当前被拒绝</div>
+        <div class="small mt-1">
+          {% if ns_m.blocked23 %}{{ ns_m.blocked23|length }} 个 ECU 的 SID 0x23 被拒 (NRC 非 11). {% endif %}
+          {% if ns_m.blocked3d %}{{ ns_m.blocked3d|length }} 个 ECU 的 SID 0x3D 被拒. {% endif %}
+          说明 firmware 里有 handler, 一般需要 SecAccess / extended session 才能调用 — 完成 phase 04 后可再试.
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="alert alert-success d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-shield-fill-check fs-3"></i>
+      <div>
+        <div class="fw-bold">✓ 内存读写攻击面完全砍掉</div>
+        <div class="small mt-1">
+          全部 {{ mm.ecus|length }} 个 ECU 对 SID 0x23 (ReadMemoryByAddress) 和 SID 0x3D (WriteMemoryByAddress) 都返回 NRC_11 (ServiceNotSupported).
+          固件根本没实现 handler, 从源头阻断了内存读写攻击.
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    {# 顶部 stat 卡 #}
+    <div class="row g-2 mb-3">
+      <div class="col-md-4">
+        <div class="card border-success-subtle">
+          <div class="card-body py-2 d-flex align-items-center justify-content-between">
+            <div>
+              <div class="small text-muted">不支持 (NRC_11)</div>
+              <div class="fs-5 fw-semibold text-success-emphasis">{{ ns_m.none23|length }} / {{ mm.ecus|length }} <small class="text-muted">SID 23</small></div>
+              <div class="fs-5 fw-semibold text-success-emphasis">{{ ns_m.none3d|length }} / {{ mm.ecus|length }} <small class="text-muted">SID 3D</small></div>
+            </div>
+            <i class="bi bi-shield-fill-check fs-2 text-success"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-warning-subtle">
+          <div class="card-body py-2 d-flex align-items-center justify-content-between">
+            <div>
+              <div class="small text-muted">存在但被拒 (其它 NRC)</div>
+              <div class="fs-5 fw-semibold text-warning-emphasis">{{ ns_m.blocked23|length }} <small class="text-muted">SID 23</small></div>
+              <div class="fs-5 fw-semibold text-warning-emphasis">{{ ns_m.blocked3d|length }} <small class="text-muted">SID 3D</small></div>
+            </div>
+            <i class="bi bi-shield-exclamation fs-2 text-warning"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-danger-subtle">
+          <div class="card-body py-2 d-flex align-items-center justify-content-between">
+            <div>
+              <div class="small text-muted">可用 (POS) — 危险</div>
+              <div class="fs-5 fw-semibold text-danger-emphasis">{{ ns_m.open23|length }} <small class="text-muted">SID 23</small></div>
+              <div class="fs-5 fw-semibold text-danger-emphasis">{{ ns_m.open3d|length }} <small class="text-muted">SID 3D</small></div>
+            </div>
+            <i class="bi bi-exclamation-octagon-fill fs-2 text-danger"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-body py-2 small text-muted">
+        来源: phase 07 · 更新于 {{ mm.last_updated }} ·
+        每个 ECU 对 SID 0x23 (读) 和 SID 0x3D (写) 做一次"裸 SID + 异常 ALFID" 触发 NRC 探测, 不真读 / 真写任何地址.
+      </div>
+    </div>
+
+    {# === 红线保护的内存范围 (脚本禁读段) === #}
+    {% set unsafe_ranges = (red_lines_data.get('phase_07_memory', {}) or {}).get('unsafe_ranges', []) or [] %}
+    {% if unsafe_ranges %}
+    <div class="card shadow-sm mb-3">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h6 class="mb-0"><i class="bi bi-shield-lock text-warning"></i> 脚本禁读的内存段 ({{ unsafe_ranges|length }} 段)</h6>
+        <a href="{{ url_for('config_red_lines') }}#tab-mem" class="btn btn-sm btn-outline-primary">
+          <i class="bi bi-pencil"></i> 编辑红线
+        </a>
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-sm font-monospace small mb-0">
+          <thead class="table-light">
+            <tr>
+              <th style="width:25%">起始地址</th>
+              <th style="width:25%">结束地址</th>
+              <th>禁读原因</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in unsafe_ranges %}
+            <tr>
+              <td><code>{{ r.begin }}</code></td>
+              <td><code>{{ r.end }}</code></td>
+              <td class="text-muted">{{ r.reason or '—' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="card-body py-2 small text-muted border-top">
+        <i class="bi bi-info-circle"></i>
+        如果 SID 0x23 通过存在性探测, phase 07 会尝试在<strong>红线以外</strong>的安全段做少量地址采样 (RAM/Flash 首几字节).
+        {% if ns_m.none23|length == mm.ecus|length and ns_m.none3d|length == mm.ecus|length %}
+        本次全部 ECU 的 SID 0x23/0x3D 都返 NRC_11, 脚本直接跳过采样, 上述禁读段没被触发 — 属于最理想状态.
+        {% elif ns_m.open23 or ns_m.open3d %}
+        本次有 ECU 通过了存在性探测, 脚本对上述禁读段主动避让.
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {{ ecu_jump_row(mm.ecus.keys()|sort, 'ecu-mem') }}
+
+    <div class="card shadow-sm">
+      <div class="card-body p-0">
+        <table class="table table-hover font-monospace small mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ECU</th>
+              <th>SID 0x23 (Read)</th>
+              <th>SID 0x3D (Write)</th>
+              <th>ALFID 接受格式</th>
+              <th>判定</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ecu, v in mm.ecus|dictsort %}
+            <tr id="ecu-mem-{{ ecu|replace('0x','') }}">
+              <td>{{ ecu_label(ecu) }}</td>
+              {# SID 23 chip #}
+              {% set r = v.sid_23 or '' %}
+              <td>
+                {% if r == 'POS' %}<span class="sid-chip pos" style="margin:0;background:#fee2e2;color:#991b1b;border-color:#fca5a5"><span class="res">⚠ 可用</span></span>
+                {% elif r == 'NRC_11' %}<span class="sid-chip tout" style="margin:0"><span class="res">不支持 NRC 11</span></span>
+                {% elif r == 'TIMEOUT' %}<span class="sid-chip tout" style="margin:0"><span class="res">TIMEOUT</span></span>
+                {% elif r.startswith('NRC_') %}<span class="sid-chip nrc" style="margin:0"><span class="res">存在但拒 NRC {{ r[4:] }}</span></span>
+                {% else %}<span class="text-muted">—</span>{% endif %}
+              </td>
+              {# SID 3D chip #}
+              {% set r = v.sid_3d or '' %}
+              <td>
+                {% if r == 'POS' %}<span class="sid-chip pos" style="margin:0;background:#fee2e2;color:#991b1b;border-color:#fca5a5"><span class="res">⚠ 可用</span></span>
+                {% elif r == 'NRC_11' %}<span class="sid-chip tout" style="margin:0"><span class="res">不支持 NRC 11</span></span>
+                {% elif r == 'TIMEOUT' %}<span class="sid-chip tout" style="margin:0"><span class="res">TIMEOUT</span></span>
+                {% elif r.startswith('NRC_') %}<span class="sid-chip nrc" style="margin:0"><span class="res">存在但拒 NRC {{ r[4:] }}</span></span>
+                {% else %}<span class="text-muted">—</span>{% endif %}
+              </td>
+              {# ALFID 接受 (只有 SID 23 通过才会出来) #}
+              <td>
+                {% if v.alfid_accept %}
+                  {% for af, ar in v.alfid_accept|dictsort %}
+                    {% if ar == 'POS' %}<span class="sid-chip pos me-1" style="margin:0"><code>{{ af }}</code><span class="res">支持</span></span>
+                    {% else %}<span class="sid-chip nrc me-1" style="margin:0"><code>{{ af }}</code><span class="res">{{ ar }}</span></span>{% endif %}
+                  {% endfor %}
+                {% else %}<span class="text-muted">—</span>{% endif %}
+              </td>
+              {# 整体判定 #}
+              <td>
+                {% set high_risk = (v.sid_23 == 'POS') or (v.sid_3d == 'POS') %}
+                {% set mid_risk = (v.sid_23 and v.sid_23.startswith('NRC_') and not v.sid_23.startswith('NRC_11')) or (v.sid_3d and v.sid_3d.startswith('NRC_') and not v.sid_3d.startswith('NRC_11')) %}
+                {% if high_risk %}<span class="badge bg-danger"><i class="bi bi-exclamation-triangle"></i> 高危</span>
+                {% elif mid_risk %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="bi bi-shield-exclamation"></i> 中危 (可能被 SecAccess 解锁)</span>
+                {% else %}<span class="badge bg-success-subtle text-success-emphasis"><i class="bi bi-shield-check"></i> 低危 / 不暴露</span>{% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {% else %}
+    {{ _empty_pane('phase 07 — 内存读写防护') }}
+    {% endif %}
+  </div>
+  <!-- DTC 故障诊断 - 卡片视图 -->
+  <div class="tab-pane fade" id="info-dtc">
+    {% set dt = intel_tabs.dtc %}
+    {% if dt and dt.ecus %}
+
+    {# UDS 14229 SID 0x19 sub-function 友好名 #}
+    {% set SUB_LABELS = {
+      '0x01': ('ReportNumberOfDTCByStatusMask', '统计'),
+      '0x02': ('ReportDTCByStatusMask',         '按状态读'),
+      '0x03': ('ReportDTCSnapshotIdentification','快照 ID'),
+      '0x06': ('ReportDTCExtDataRecord',        '扩展数据'),
+      '0x0A': ('ReportSupportedDTC',            '支持的全部 DTC'),
+      '0x14': ('ReportDTCFaultDetectionCounter','检测计数'),
+      '0x15': ('ReportDTCWithPermanentStatus',  'Permanent DTC ★'),
+      '0x17': ('ReportUserDefMemoryDTCByStatusMask', '用户内存'),
+    } %}
+
+    {# 分类计数 #}
+    {% set ns_d = namespace(responding=[], permanent=[], clear_open_def=[], clear_open_ext=[], ctrl_used=[]) %}
+    {% for ecu, v in dt.ecus.items() %}
+      {% set any_pos = false %}
+      {% for sub, e in (v.subs or {}).items() %}
+        {% if e.result == 'POS' %}{% set any_pos = true %}{% endif %}
+      {% endfor %}
+      {% if any_pos %}{% set _ = ns_d.responding.append(ecu) %}{% endif %}
+      {% if (v.subs or {}).get('0x15', {}).get('result') == 'POS' %}{% set _ = ns_d.permanent.append(ecu) %}{% endif %}
+      {% if (v.clear_dtc or {}).get('def') == 'POS' %}{% set _ = ns_d.clear_open_def.append(ecu) %}{% endif %}
+      {% if (v.clear_dtc or {}).get('ext') == 'POS' %}{% set _ = ns_d.clear_open_ext.append(ecu) %}{% endif %}
+      {% if v.ctrl_dtc %}{% set _ = ns_d.ctrl_used.append(ecu) %}{% endif %}
+    {% endfor %}
+
+    {# === 综合判定 banner === #}
+    {% if ns_d.clear_open_def %}
+    <div class="alert alert-danger d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-exclamation-octagon-fill fs-3"></i>
+      <div>
+        <div class="fw-bold">⚠ ClearDTC (SID 0x14) 在 default 会话可调用</div>
+        <div class="small mt-1">{{ ns_d.clear_open_def|length }} 个 ECU 不要 SecAccess 就能清 DTC, 可用于"清除攻击痕迹" — 应至少 SecAccess 防护.</div>
+      </div>
+    </div>
+    {% elif ns_d.responding %}
+    <div class="alert alert-info d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-info-circle-fill fs-3"></i>
+      <div>
+        <div class="fw-bold">{{ ns_d.responding|length }} / {{ dt.ecus|length }} 个 ECU 实现了 SID 0x19 (ReadDTCInformation)</div>
+        <div class="small mt-1">
+          {% if ns_d.permanent %}其中 {{ ns_d.permanent|length }} 个支持 <strong>Permanent DTC (sub 0x15)</strong>, 法规合规.{% endif %}
+          ClearDTC 在 default 全部受保护.
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="alert alert-secondary d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-dash-circle fs-3"></i>
+      <div>
+        <div class="fw-bold">所有 ECU 对 SID 0x19 / 0x14 均无响应 (全 TIMEOUT)</div>
+        <div class="small mt-1">DTC 接口完全不可达, 攻击者读不到故障状态 / 清不掉痕迹.</div>
+      </div>
+    </div>
+    {% endif %}
+
+    {# 顶部 stat 卡 #}
+    <div class="row g-2 mb-3">
+      <div class="col-md-3">
+        <div class="card border-info-subtle">
+          <div class="card-body py-2 d-flex align-items-center justify-content-between">
+            <div>
+              <div class="small text-muted">实现 SID 0x19</div>
+              <div class="fs-5 fw-semibold text-info-emphasis">{{ ns_d.responding|length }} / {{ dt.ecus|length }}</div>
+            </div>
+            <i class="bi bi-bug-fill fs-3 text-info"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-success-subtle">
+          <div class="card-body py-2 d-flex align-items-center justify-content-between">
+            <div>
+              <div class="small text-muted">Permanent DTC (sub 0x15) ★</div>
+              <div class="fs-5 fw-semibold text-success-emphasis">{{ ns_d.permanent|length }}</div>
+            </div>
+            <i class="bi bi-shield-check fs-3 text-success"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card {% if ns_d.clear_open_def %}border-danger-subtle{% else %}border-success-subtle{% endif %}">
+          <div class="card-body py-2 d-flex align-items-center justify-content-between">
+            <div>
+              <div class="small text-muted">ClearDTC default 可调</div>
+              <div class="fs-5 fw-semibold {% if ns_d.clear_open_def %}text-danger-emphasis{% else %}text-success-emphasis{% endif %}">{{ ns_d.clear_open_def|length }}</div>
+            </div>
+            <i class="bi {% if ns_d.clear_open_def %}bi-exclamation-triangle-fill text-danger{% else %}bi-shield-fill-check text-success{% endif %} fs-3"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-secondary-subtle">
+          <div class="card-body py-2 d-flex align-items-center justify-content-between">
+            <div>
+              <div class="small text-muted">ControlDTC 探测 ECU</div>
+              <div class="fs-5 fw-semibold text-secondary-emphasis">{{ ns_d.ctrl_used|length }}</div>
+            </div>
+            <i class="bi bi-toggles fs-3 text-secondary"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-body py-2 small text-muted">
+        来源: phase 08 · 更新于 {{ dt.last_updated }} · 探测了 SID 0x19 ({{ SUB_LABELS|length }}+ sub) + 0x14 ClearDTC + 0x85 ControlDTCSetting.
+      </div>
+    </div>
+
+    {# 计算实际出现过的 sub 列, hex 升序 #}
+    {% set seen_subs = [] %}
+    {% for ecu, v in dt.ecus.items() %}{% for sub in (v.subs or {}).keys() %}{% if sub not in seen_subs %}{% set _ = seen_subs.append(sub) %}{% endif %}{% endfor %}{% endfor %}
+    {% set sub_cols = seen_subs|sort %}
+
+    {{ ecu_jump_row(dt.ecus.keys()|sort, 'ecu-dtc') }}
+
+    <div class="card shadow-sm">
+      <div class="card-body p-0">
+        <div style="overflow-x:auto">
+        <table class="table table-hover font-monospace small mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ECU</th>
+              {% for sub in sub_cols %}
+              <th class="text-center" title="{% if SUB_LABELS.get(sub) %}{{ SUB_LABELS[sub][0] }} — {{ SUB_LABELS[sub][1] }}{% endif %}">
+                <code>{{ sub }}</code>
+                {% if SUB_LABELS.get(sub) %}<br><small class="text-muted" style="font-weight:400">{{ SUB_LABELS[sub][1] }}</small>{% endif %}
+              </th>
+              {% endfor %}
+              <th class="text-center" title="SID 0x14 ClearDiagnosticInformation in default session">
+                ClearDTC<br><small class="text-muted" style="font-weight:400">default</small>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ecu, v in dt.ecus|dictsort %}
+            <tr id="ecu-dtc-{{ ecu|replace('0x','') }}">
+              <td>{{ ecu_label(ecu) }}</td>
+              {% for sub in sub_cols %}
+                {% set e = (v.subs or {}).get(sub) or {} %}
+                {% set r = e.result or '' %}
+                <td class="text-center
+                  {%- if r == 'POS' %} bg-success-subtle text-success-emphasis fw-semibold
+                  {%- elif r == 'NRC_7F' %} bg-info-subtle text-info-emphasis
+                  {%- elif r.startswith('NRC') and r != 'NRC_11' %} bg-warning-subtle text-warning-emphasis
+                  {%- elif r == 'NRC_11' %} bg-secondary-subtle text-secondary-emphasis
+                  {%- elif r == 'TIMEOUT' %} bg-secondary-subtle text-secondary-emphasis
+                  {%- endif %}"
+                    title="{{ ecu }} sub {{ sub }} = {{ r or '—' }}{% if e.count is defined %} (count={{ e.count }}){% endif %}">
+                  {%- if r == 'POS' -%}
+                    ✓{% if e.count is defined %} <small>({{ e.count }})</small>{% endif %}
+                  {%- elif r.startswith('NRC_') -%}{{ r[4:] }}
+                  {%- elif r == 'TIMEOUT' -%}—
+                  {%- else -%}{%- endif -%}
+                </td>
+              {% endfor %}
+              {# CLEAR_DTC default cell #}
+              {% set cr = (v.clear_dtc or {}).get('def') or '' %}
+              <td class="text-center
+                {%- if cr == 'POS' %} bg-danger text-white fw-bold
+                {%- elif cr.startswith('NRC') %} bg-success-subtle text-success-emphasis
+                {%- elif cr == 'TIMEOUT' %} bg-secondary-subtle text-secondary-emphasis
+                {%- endif %}"
+                  title="ClearDTC in default = {{ cr or '—' }}">
+                {%- if cr == 'POS' -%}⚠
+                {%- elif cr.startswith('NRC_') -%}✓ <small>NRC {{ cr[4:] }}</small>
+                {%- elif cr == 'TIMEOUT' -%}—
+                {%- endif -%}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        </div>
+        <div class="card-body py-2 small text-muted border-top">
+          <i class="bi bi-info-circle"></i> 列头悬停可看 sub-function 全名.
+          <span class="ms-2"><strong class="text-success-emphasis">✓</strong> = POS (支持)</span>
+          <span class="ms-2"><strong class="text-warning-emphasis">NRC xx</strong> = 存在但当前拒</span>
+          <span class="ms-2"><strong class="text-secondary-emphasis">—</strong> = TIMEOUT/未实现</span>
+          <span class="ms-2"><strong class="text-danger">⚠</strong> = ClearDTC 可调 (漏洞)</span>
+        </div>
+      </div>
+    </div>
+
+    {% else %}
+    {{ _empty_pane('phase 08 — DTC 故障诊断') }}
+    {% endif %}
+  </div>
+  <!-- 例程控制 - 卡片视图 -->
+  <div class="tab-pane fade" id="info-rtn">
+    {% set rt = intel_tabs.routines %}
+    {% if rt and rt.ecus %}
+
+    {# Routine ID 友好名 map (从 ROUTINE_BLACKLIST 来) #}
+    {% set rid_name_map = {} %}
+    {% for rid, name in ROUTINE_BLACKLIST %}{% set _ = rid_name_map.update({rid|upper: name}) %}{% endfor %}
+
+    {% set s = rt.summary or {} %}
+
+    {# === 综合判定 banner === #}
+    {% if s.total_pos_routines and s.total_pos_routines > 0 %}
+    <div class="alert alert-danger d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-exclamation-octagon-fill fs-3"></i>
+      <div>
+        <div class="fw-bold">⚠ 发现 {{ s.total_pos_routines }} 个 routine 调用成功</div>
+        <div class="small mt-1">详情见漏洞清单。 routine 一旦被启动可能造成 ECU 重启 / 数据清除 / 高压继电器动作等不可逆后果, 必须立即加入红线黑名单.</div>
+      </div>
+    </div>
+    {% else %}
+    <div class="alert alert-success d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-shield-fill-check fs-3"></i>
+      <div>
+        <div class="fw-bold">✓ 所有 routine 调用都被拒绝</div>
+        <div class="small mt-1">未发现可直接启动的 routine. ECU 对 SID 0x31 的访问做了完整防护.</div>
+      </div>
+    </div>
+    {% endif %}
+
+    {# 统计指标 #}
+    {% set ns_r = namespace(total_probes=0, nrc_31=0, nrc_33=0, nrc_12=0, nrc_other=0, timeout=0) %}
+    {% for ecu, v in rt.ecus.items() %}
+      {% for rid, r in (v.results or {}).items() %}
+        {% set ns_r.total_probes = ns_r.total_probes + 1 %}
+        {% if r == 'NRC_31' %}{% set ns_r.nrc_31 = ns_r.nrc_31 + 1 %}
+        {% elif r == 'NRC_33' %}{% set ns_r.nrc_33 = ns_r.nrc_33 + 1 %}
+        {% elif r == 'NRC_12' %}{% set ns_r.nrc_12 = ns_r.nrc_12 + 1 %}
+        {% elif r == 'TIMEOUT' %}{% set ns_r.timeout = ns_r.timeout + 1 %}
+        {% elif r.startswith('NRC_') %}{% set ns_r.nrc_other = ns_r.nrc_other + 1 %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+
+    <div class="row g-2 mb-3">
+      <div class="col-md-3">
+        <div class="card border-secondary-subtle">
+          <div class="card-body py-2">
+            <div class="small text-muted">总探测</div>
+            <div class="fs-5 fw-semibold">{{ ns_r.total_probes }} <small class="text-muted">probe</small></div>
+            <div class="small text-muted">{{ rt.ecus|length }} ECU · {{ ns_r.total_probes // (rt.ecus|length if rt.ecus|length else 1) }} routine/ECU</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-warning-subtle">
+          <div class="card-body py-2">
+            <div class="small text-muted" title="RequestOutOfRange — RID 不在 ECU 实现表里">NRC 31 OutOfRange</div>
+            <div class="fs-5 fw-semibold text-warning-emphasis">{{ ns_r.nrc_31 }}</div>
+            <div class="small text-muted">routine 不存在</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-info-subtle">
+          <div class="card-body py-2">
+            <div class="small text-muted" title="SecAccessDenied — ECU 实现了该 routine 但需 SecAccess">NRC 33 SecAccessDenied</div>
+            <div class="fs-5 fw-semibold text-info-emphasis">{{ ns_r.nrc_33 }}</div>
+            <div class="small text-muted">需 SecAccess 才能调</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card {% if s.total_pos_routines %}border-danger-subtle{% else %}border-success-subtle{% endif %}">
+          <div class="card-body py-2">
+            <div class="small text-muted">POS — 直接启动成功</div>
+            <div class="fs-5 fw-semibold {% if s.total_pos_routines %}text-danger-emphasis{% else %}text-success-emphasis{% endif %}">{{ s.total_pos_routines or 0 }}</div>
+            <div class="small text-muted">⚠ 漏洞 (应为 0)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {# 漏洞清单 (有 POS 时显示) #}
+    {% set has_pos = false %}
+    {% for ecu, v in rt.ecus.items() %}{% for rid in (v.pos_routines or []) %}{% set has_pos = true %}{% endfor %}{% endfor %}
+    {% if has_pos %}
+    <div class="card shadow-sm mb-3 border-danger">
+      <div class="card-header bg-danger-subtle">
+        <h6 class="mb-0 text-danger-emphasis"><i class="bi bi-exclamation-triangle-fill"></i> 漏洞清单 — 这些 routine 直接调用成功</h6>
+      </div>
+      <div class="card-body p-2">
+        <table class="table table-sm font-monospace small mb-0">
+          <thead class="table-light"><tr><th>ECU</th><th>Routine ID</th><th>含义</th></tr></thead>
+          <tbody>
+            {% for ecu, v in rt.ecus|dictsort %}
+              {% for rid in (v.pos_routines or []) %}
+              <tr>
+                <td><a href="#ecu-rtn-{{ ecu|replace('0x','') }}" class="ecu-jump-btn">{{ ecu_label(ecu) }}</a></td>
+                <td><code class="text-danger">{{ rid }}</code></td>
+                <td>{{ rid_name_map.get(rid|upper, '—') }}</td>
+              </tr>
+              {% endfor %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-body py-2 small text-muted">
+        来源: phase 09 · 更新于 {{ rt.last_updated }} · 对每 ECU 跑遍红线 routine 黑名单, 用 SID 0x31 试启动.
+      </div>
+    </div>
+
+    {# 计算所有出现过的 RID 列, hex 升序 #}
+    {% set seen_rids = [] %}
+    {% for ecu, v in rt.ecus.items() %}{% for rid in (v.results or {}).keys() %}{% if rid not in seen_rids %}{% set _ = seen_rids.append(rid) %}{% endif %}{% endfor %}{% endfor %}
+    {% set rid_cols = seen_rids|sort %}
+
+    {{ ecu_jump_row(rt.ecus.keys()|sort, 'ecu-rtn') }}
+
+    {# 每 ECU 一张卡: NRC 分布 + routine 表 #}
+    <div class="row g-3">
+      {% for ecu, v in rt.ecus|dictsort %}
+      <div class="col-12">
+        <div class="card shadow-sm" id="ecu-rtn-{{ ecu|replace('0x','') }}">
+          <div class="ecu-card-head d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>
+              <i class="bi bi-cpu text-primary me-1"></i> {{ ecu_label(ecu) }}
+              {% if v.pos_routines %}<span class="badge bg-danger ms-2">⚠ POS {{ v.pos_routines|length }}</span>{% endif %}
+              {% if v.sec_access_denied %}<span class="badge bg-info-subtle text-info-emphasis ms-2">SecAccess 拒 {{ v.sec_access_denied|length }}</span>{% endif %}
+            </span>
+            <span class="small">
+              {# NRC 分布迷你 chip 行 - 一眼看出该 ECU 用什么策略防御 #}
+              {% for nrc, n in (v.nrc_distribution or {})|dictsort %}
+                {% if nrc == 'POS' %}<span class="badge bg-danger">{{ nrc }} ×{{ n }}</span>
+                {% elif nrc == 'NRC_31' %}<span class="badge bg-warning-subtle text-warning-emphasis" title="RequestOutOfRange — routine 不存在">{{ nrc }} ×{{ n }}</span>
+                {% elif nrc == 'NRC_33' %}<span class="badge bg-info-subtle text-info-emphasis" title="SecAccessDenied — 需 SecAccess">{{ nrc }} ×{{ n }}</span>
+                {% elif nrc == 'NRC_12' %}<span class="badge bg-secondary-subtle text-secondary-emphasis" title="SubFuncNotSupported — sub-function 不允许">{{ nrc }} ×{{ n }}</span>
+                {% elif nrc == 'TIMEOUT' %}<span class="badge bg-secondary-subtle text-secondary-emphasis">TIMEOUT ×{{ n }}</span>
+                {% elif nrc.startswith('NRC_') %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ nrc }} ×{{ n }}</span>
+                {% endif %}
+              {% endfor %}
+            </span>
+          </div>
+          <div class="card-body p-2">
+            {# routine grid (chip per RID) — 紧凑, 默认每 ECU 28-50 个 RID #}
+            <div class="d-flex flex-wrap gap-1">
+              {% for rid, r in (v.results or {})|dictsort %}
+                {% set rname = rid_name_map.get(rid|upper, '') %}
+                {% if r == 'POS' %}
+                  <span class="sid-chip pos" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5" title="{{ rid }}{% if rname %} ({{ rname }}){% endif %} = ⚠ POS">
+                    <code>{{ rid }}</code><span class="res">⚠</span>
+                  </span>
+                {% elif r == 'NRC_33' %}
+                  <span class="sid-chip nrc7f" title="{{ rid }}{% if rname %} ({{ rname }}){% endif %} = NRC 33 SecAccessDenied"><code>{{ rid }}</code><span class="res">33</span></span>
+                {% elif r == 'NRC_31' %}
+                  <span class="sid-chip nrc" title="{{ rid }}{% if rname %} ({{ rname }}){% endif %} = NRC 31 OutOfRange (routine 不存在)"><code>{{ rid }}</code><span class="res">31</span></span>
+                {% elif r == 'NRC_12' %}
+                  <span class="sid-chip tout" title="{{ rid }}{% if rname %} ({{ rname }}){% endif %} = NRC 12 SubFuncNotSupported"><code>{{ rid }}</code><span class="res">12</span></span>
+                {% elif r == 'TIMEOUT' %}
+                  <span class="sid-chip tout" title="{{ rid }}{% if rname %} ({{ rname }}){% endif %} = TIMEOUT"><code>{{ rid }}</code><span class="res">—</span></span>
+                {% elif r.startswith('NRC_') %}
+                  <span class="sid-chip nrc" title="{{ rid }}{% if rname %} ({{ rname }}){% endif %} = {{ r }}"><code>{{ rid }}</code><span class="res">{{ r[4:] }}</span></span>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    {{ _empty_pane('phase 09 — 例程控制') }}
+    {% endif %}
+  </div>
+  <!-- 固件刷写攻击面 - 卡片视图 -->
+  <div class="tab-pane fade" id="info-flash">
+    {% set fl = intel_tabs.flash %}
+    {% if fl and fl.ecus %}
+
+    {# SID 友好名 - 限定本 phase 用到的 #}
+    {% set FLASH_SID_LABELS = {
+      '0x34': ('RequestDownload',     '请求下载固件'),
+      '0x35': ('RequestUpload',       '请求上传固件'),
+      '0x36': ('TransferData',        '传输数据'),
+      '0x37': ('RequestTransferExit', '结束传输'),
+    } %}
+
+    {% set s = fl.summary or {} %}
+
+    {# === 综合判定 banner === #}
+    {% if s.flash_chain_reachable and s.flash_chain_reachable|length > 0 %}
+    <div class="alert alert-danger d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-exclamation-octagon-fill fs-3"></i>
+      <div>
+        <div class="fw-bold">⚠ {{ s.flash_chain_reachable|length }} 个 ECU 暴露完整刷写攻击面</div>
+        <div class="small mt-1">既能进 programming session 又能调用 0x34/0x36 完整下载-传输链. 攻击者可写入任意 firmware. 详见下方"漏洞清单".</div>
+      </div>
+    </div>
+    {% elif s.programming_session_no_auth and s.programming_session_no_auth|length > 0 %}
+    <div class="alert alert-warning d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-shield-exclamation fs-3"></i>
+      <div>
+        <div class="fw-bold">{{ s.programming_session_no_auth|length }} 个 ECU 不需 SecAccess 就能进 programming session</div>
+        <div class="small mt-1">但下游 SID 0x34/0x36 服务被进一步防护 (NRC). 攻击面收窄, 但应继续加固 0x10 02 的访问.</div>
+      </div>
+    </div>
+    {% else %}
+    <div class="alert alert-success d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-shield-fill-check fs-3"></i>
+      <div>
+        <div class="fw-bold">✓ 刷写攻击面完全受保护</div>
+        <div class="small mt-1">所有 ECU 进入 programming session 都被拒, 攻击者无法接触 firmware 下载链.</div>
+      </div>
+    </div>
+    {% endif %}
+
+    {# === 顶部 stat 卡 === #}
+    <div class="row g-2 mb-3">
+      <div class="col-md-3">
+        <div class="card {% if s.programming_session_no_auth %}border-warning-subtle{% else %}border-success-subtle{% endif %}">
+          <div class="card-body py-2">
+            <div class="small text-muted">进 Prog Session 无需 auth</div>
+            <div class="fs-5 fw-semibold {% if s.programming_session_no_auth %}text-warning-emphasis{% else %}text-success-emphasis{% endif %}">{{ (s.programming_session_no_auth or [])|length }}</div>
+            <div class="small text-muted">10 02 直接 POS</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card {% if s.flash_chain_reachable %}border-danger-subtle{% else %}border-success-subtle{% endif %}">
+          <div class="card-body py-2">
+            <div class="small text-muted">完整刷写链可达</div>
+            <div class="fs-5 fw-semibold {% if s.flash_chain_reachable %}text-danger-emphasis{% else %}text-success-emphasis{% endif %}">{{ (s.flash_chain_reachable or [])|length }}</div>
+            <div class="small text-muted">0x34 + 0x36 都 reach</div>
+          </div>
+        </div>
+      </div>
+      {# 统计每个 flash SID 的可达 ECU 数 #}
+      {% set ns_f = namespace(c34=0, c35=0, c36=0, c37=0, ec=0) %}
+      {% for ecu, v in fl.ecus.items() %}
+        {% if v.prog_enter == 'POS' %}
+          {% if v.flash_sids and v.flash_sids.get('0x34', '').startswith('NRC') and v.flash_sids['0x34'] not in ('NRC_11','NRC_7F') %}{% set ns_f.c34 = ns_f.c34 + 1 %}{% elif v.flash_sids.get('0x34') == 'POS' %}{% set ns_f.c34 = ns_f.c34 + 1 %}{% endif %}
+          {% if v.flash_sids and v.flash_sids.get('0x35', '').startswith('NRC') and v.flash_sids['0x35'] not in ('NRC_11','NRC_7F') %}{% set ns_f.c35 = ns_f.c35 + 1 %}{% elif v.flash_sids.get('0x35') == 'POS' %}{% set ns_f.c35 = ns_f.c35 + 1 %}{% endif %}
+          {% if v.flash_sids and v.flash_sids.get('0x36', '').startswith('NRC') and v.flash_sids['0x36'] not in ('NRC_11','NRC_7F') %}{% set ns_f.c36 = ns_f.c36 + 1 %}{% elif v.flash_sids.get('0x36') == 'POS' %}{% set ns_f.c36 = ns_f.c36 + 1 %}{% endif %}
+        {% endif %}
+      {% endfor %}
+      <div class="col-md-3">
+        <div class="card border-info-subtle">
+          <div class="card-body py-2">
+            <div class="small text-muted">0x34 RequestDownload 可达</div>
+            <div class="fs-5 fw-semibold text-info-emphasis">{{ ns_f.c34 }}</div>
+            <div class="small text-muted">参数错 ≠ 不可达</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-info-subtle">
+          <div class="card-body py-2">
+            <div class="small text-muted">0x36 TransferData 可达</div>
+            <div class="fs-5 fw-semibold text-info-emphasis">{{ ns_f.c36 }}</div>
+            <div class="small text-muted">参数错 ≠ 不可达</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {# 漏洞清单 #}
+    {% if s.flash_chain_reachable %}
+    <div class="card shadow-sm mb-3 border-danger">
+      <div class="card-header bg-danger-subtle">
+        <h6 class="mb-0 text-danger-emphasis"><i class="bi bi-exclamation-triangle-fill"></i> 漏洞清单 — 这些 ECU 的完整刷写链可达</h6>
+      </div>
+      <div class="card-body p-2">
+        <table class="table table-sm font-monospace small mb-0">
+          <thead class="table-light"><tr><th>ECU</th><th>0x10 02</th><th>0x34</th><th>0x36</th><th>0x37</th></tr></thead>
+          <tbody>
+            {% for ecu in s.flash_chain_reachable|sort %}
+              {% set v = fl.ecus.get(ecu) or {} %}
+              <tr>
+                <td><a href="#ecu-flash-{{ ecu|replace('0x','') }}" class="ecu-jump-btn">{{ ecu_label(ecu) }}</a></td>
+                <td><code class="text-danger">{{ v.prog_enter }}</code></td>
+                <td><code>{{ (v.flash_sids or {}).get('0x34', '—') }}</code></td>
+                <td><code>{{ (v.flash_sids or {}).get('0x36', '—') }}</code></td>
+                <td><code>{{ (v.flash_sids or {}).get('0x37', '—') }}</code></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-body py-2 small text-muted">
+        来源: phase 10 · 更新于 {{ fl.last_updated }} ·
+        每 ECU 先试 10 02 进 programming session, 成功才会继续探测 0x34/0x35/0x36/0x37 + 0x87 LinkControl.
+        <strong>可达 ≠ 攻击成功</strong>: NRC_13 (Length) / NRC_24 (Sequence) / NRC_33 (SecAccess) 都算可达 — 表示 ECU 实现了该服务, 只是需要正确参数/认证才能调用.
+      </div>
+    </div>
+
+    {{ ecu_jump_row(fl.ecus.keys()|sort, 'ecu-flash') }}
+
+    <div class="card shadow-sm">
+      <div class="card-body p-0">
+        <table class="table table-hover font-monospace small mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ECU</th>
+              <th class="text-center" title="DiagnosticSessionControl sub 02 — programming session">10 02<br><small class="text-muted" style="font-weight:400">入口</small></th>
+              <th class="text-center" title="RequestDownload">0x34<br><small class="text-muted" style="font-weight:400">下载</small></th>
+              <th class="text-center" title="RequestUpload">0x35<br><small class="text-muted" style="font-weight:400">上传</small></th>
+              <th class="text-center" title="TransferData">0x36<br><small class="text-muted" style="font-weight:400">传输</small></th>
+              <th class="text-center" title="RequestTransferExit">0x37<br><small class="text-muted" style="font-weight:400">结束</small></th>
+              <th class="text-center" title="LinkControl 0x87 sub 0">0x87<br><small class="text-muted" style="font-weight:400">链路</small></th>
+              <th>判定</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ecu, v in fl.ecus|dictsort %}
+            <tr id="ecu-flash-{{ ecu|replace('0x','') }}">
+              <td>{{ ecu_label(ecu) }}</td>
+              {# PROG_ENTER chip #}
+              {% set r = v.prog_enter or '' %}
+              <td class="text-center">
+                {% if r == 'POS' %}<span class="sid-chip pos" style="margin:0;background:#fee2e2;color:#991b1b;border-color:#fca5a5"><span class="res">⚠ POS</span></span>
+                {% elif r == 'NRC_7E' %}<span class="sid-chip nrc7f" style="margin:0" title="SubFuncNotSupInSession — 需 extended 才能切 prog"><span class="res">7E</span></span>
+                {% elif r == 'NRC_11' %}<span class="sid-chip tout" style="margin:0"><span class="res">不支持</span></span>
+                {% elif r.startswith('NRC_') %}<span class="sid-chip nrc" style="margin:0"><span class="res">{{ r[4:] }}</span></span>
+                {% elif r == 'TIMEOUT' %}<span class="sid-chip tout" style="margin:0"><span class="res">—</span></span>
+                {% else %}<span class="text-muted">—</span>{% endif %}
+              </td>
+              {# 0x34 / 0x35 / 0x36 / 0x37 #}
+              {% for sid in ['0x34','0x35','0x36','0x37'] %}
+                {% set r = (v.flash_sids or {}).get(sid, '') %}
+                <td class="text-center
+                  {%- if r == 'POS' %} bg-danger text-white fw-bold
+                  {%- elif r == 'NRC_11' or r == 'NRC_7F' %} bg-success-subtle text-success-emphasis
+                  {%- elif r.startswith('NRC_') %} bg-warning-subtle text-warning-emphasis
+                  {%- endif %}"
+                    title="{{ sid }} = {{ r or '未测' }}">
+                  {%- if r == 'POS' -%}⚠
+                  {%- elif r == 'NRC_11' -%}不支持
+                  {%- elif r.startswith('NRC_') -%}NRC {{ r[4:] }}
+                  {%- elif r == 'TIMEOUT' -%}—
+                  {%- else -%}<span class="text-muted">—</span>{%- endif -%}
+                </td>
+              {% endfor %}
+              {# 0x87 LINK_CTRL #}
+              {% set r = (v.link_ctrl or {}).get('0x00', '') %}
+              <td class="text-center
+                {%- if r == 'POS' %} bg-danger text-white fw-bold
+                {%- elif r == 'NRC_11' or r == 'NRC_7F' %} bg-success-subtle text-success-emphasis
+                {%- elif r.startswith('NRC_') %} bg-warning-subtle text-warning-emphasis
+                {%- endif %}"
+                  title="0x87 sub 0 = {{ r or '未测' }}">
+                {%- if r == 'POS' -%}⚠
+                {%- elif r == 'NRC_11' -%}不支持
+                {%- elif r.startswith('NRC_') -%}NRC {{ r[4:] }}
+                {%- else -%}<span class="text-muted">—</span>{%- endif -%}
+              </td>
+              {# 判定 #}
+              <td>
+                {% set chain_reach = ecu in (s.flash_chain_reachable or []) %}
+                {% set prog_open = ecu in (s.programming_session_no_auth or []) %}
+                {% if chain_reach %}<span class="badge bg-danger"><i class="bi bi-exclamation-triangle"></i> 完整链可达</span>
+                {% elif prog_open %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="bi bi-shield-exclamation"></i> 仅 prog 可进</span>
+                {% else %}<span class="badge bg-success-subtle text-success-emphasis"><i class="bi bi-shield-check"></i> 受保护</span>{% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="card-body py-2 small text-muted border-top">
+        <span><strong class="text-danger">⚠</strong> = POS / 服务直接可调 (高危)</span>
+        <span class="ms-2"><strong class="text-warning-emphasis">NRC xx</strong> = 服务存在但参数错 (中危 — 攻击者可继续试探)</span>
+        <span class="ms-2"><strong class="text-success-emphasis">不支持</strong> = NRC_11/7F (低危)</span>
+      </div>
+    </div>
+
+    {% else %}
+    {{ _empty_pane('phase 10 — 固件刷写攻击面') }}
+    {% endif %}
+  </div>
+  <!-- 网关与跨子网 - 卡片视图 -->
+  <div class="tab-pane fade" id="info-gw">
+    {% set gw = intel_tabs.gateway %}
+    {% if gw and gw.ecus %}
+
+    {% set did_name_map = {} %}
+    {% for did, name in CARDINAL_DIDS %}{% set _ = did_name_map.update({did|upper: name}) %}{% endfor %}
+    {% set s = gw.summary or {} %}
+
+    {# 计算 CommCtrl POS (能被静默的 ECU - DoS 风险) #}
+    {% set ns_g = namespace(cc_pos=[], cc_blocked=[], cc_total=0,
+                            total_bcast_pos=0, total_direct_pos=0,
+                            asym_ecus=[]) %}
+    {% for ecu, v in gw.ecus.items() %}
+      {% set ns_g.total_bcast_pos = ns_g.total_bcast_pos + (v.bcast_pos_count or 0) %}
+      {% set ns_g.total_direct_pos = ns_g.total_direct_pos + (v.direct_pos_count or 0) %}
+      {% for sub, r in (v.comm_ctrl or {}).items() %}
+        {% set ns_g.cc_total = ns_g.cc_total + 1 %}
+        {% if r == 'POS' %}{% set _ = ns_g.cc_pos.append(ecu) %}
+        {% elif r.startswith('NRC_') %}{% set _ = ns_g.cc_blocked.append(ecu) %}{% endif %}
+      {% endfor %}
+      {% set diff = (v.direct_pos_count or 0) - (v.bcast_pos_count or 0) %}
+      {% if diff > 0 %}{% set _ = ns_g.asym_ecus.append(ecu) %}{% endif %}
+    {% endfor %}
+
+    {# === 综合判定 banner === #}
+    {% if ns_g.cc_pos %}
+    <div class="alert alert-danger d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-exclamation-octagon-fill fs-3"></i>
+      <div>
+        <div class="fw-bold">⚠ {{ ns_g.cc_pos|length }} 个 ECU 可被 CommunicationControl (SID 0x28) 静默</div>
+        <div class="small mt-1">这些 ECU 收到 0x28 0x00 (Disable RxTx) 后会停止收发, 可造成 DoS / 安全报文丢失. 详见下方"漏洞清单".</div>
+      </div>
+    </div>
+    {% elif s.likely_gateway_ecus %}
+    <div class="alert alert-info d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-router fs-3"></i>
+      <div>
+        <div class="fw-bold">检测到 {{ s.likely_gateway_ecus|length }} 个 ECU 疑似网关过滤角色</div>
+        <div class="small mt-1">直接寻址 DID 响应明显多于广播 (差值 &gt; 3). 说明该 ECU 实现了"广播过滤", 是网络分段的迹象 — 一般是网关或 DCU.</div>
+      </div>
+    </div>
+    {% else %}
+    <div class="alert alert-success d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-shield-fill-check fs-3"></i>
+      <div>
+        <div class="fw-bold">✓ 未发现网关跨子网异常</div>
+        <div class="small mt-1">广播与直接寻址 DID 暴露面相当, 且 CommunicationControl 全部受保护.</div>
+      </div>
+    </div>
+    {% endif %}
+
+    {# === Stat 卡 === #}
+    <div class="row g-2 mb-3">
+      <div class="col-md-3">
+        <div class="card border-secondary-subtle">
+          <div class="card-body py-2">
+            <div class="small text-muted">广播暴露 (POS 总数)</div>
+            <div class="fs-5 fw-semibold">{{ ns_g.total_bcast_pos }}</div>
+            <div class="small text-muted">不需寻址就能拿到</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-secondary-subtle">
+          <div class="card-body py-2">
+            <div class="small text-muted">直接寻址暴露 (POS 总数)</div>
+            <div class="fs-5 fw-semibold">{{ ns_g.total_direct_pos }}</div>
+            <div class="small text-muted">物理寻址逐个读</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-info-subtle">
+          <div class="card-body py-2">
+            <div class="small text-muted">网关疑似 ECU</div>
+            <div class="fs-5 fw-semibold text-info-emphasis">{{ (s.likely_gateway_ecus or [])|length }}</div>
+            <div class="small text-muted">直接 ≫ 广播 (+3)</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card {% if ns_g.cc_pos %}border-danger-subtle{% else %}border-success-subtle{% endif %}">
+          <div class="card-body py-2">
+            <div class="small text-muted">CommCtrl 可静默 (DoS)</div>
+            <div class="fs-5 fw-semibold {% if ns_g.cc_pos %}text-danger-emphasis{% else %}text-success-emphasis{% endif %}">{{ ns_g.cc_pos|length }}</div>
+            <div class="small text-muted">0x28 直接 POS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {# 漏洞清单 #}
+    {% if ns_g.cc_pos %}
+    <div class="card shadow-sm mb-3 border-danger">
+      <div class="card-header bg-danger-subtle">
+        <h6 class="mb-0 text-danger-emphasis"><i class="bi bi-exclamation-triangle-fill"></i> 漏洞清单 — 这些 ECU 可被 CommControl 静默</h6>
+      </div>
+      <div class="card-body p-2">
+        <table class="table table-sm font-monospace small mb-0">
+          <thead class="table-light"><tr><th>ECU</th><th>session</th><th>sub</th><th>result</th></tr></thead>
+          <tbody>
+            {% for ecu in ns_g.cc_pos|sort %}
+              {% set v = gw.ecus.get(ecu) or {} %}
+              {% for sub, r in (v.comm_ctrl or {}).items() %}
+                {% if r == 'POS' %}
+                <tr>
+                  <td><a href="#ecu-gw-{{ ecu|replace('0x','') }}" class="ecu-jump-btn">{{ ecu_label(ecu) }}</a></td>
+                  <td><span class="badge bg-light text-dark border">ext</span></td>
+                  <td><code>{{ sub }}</code> <small class="text-muted">DisableRxTx</small></td>
+                  <td><code class="text-danger">POS</code></td>
+                </tr>
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-body py-2 small text-muted">
+        来源: phase 11 · 更新于 {{ gw.last_updated }} · 对比"广播 0x7DF 读 DID" vs "物理寻址逐个读"暴露面差异;
+        探 SID 0x28 CommunicationControl 0x00 (Disable RxTx) — 用于发现可被静默的安全报文 ECU.
+      </div>
+    </div>
+
+    {{ ecu_jump_row(gw.ecus.keys()|sort, 'ecu-gw') }}
+
+    {# 每 ECU 一张卡: 广播 vs 直接 DID 对比 + CommCtrl #}
+    <div class="row g-3">
+      {% for ecu, v in gw.ecus|dictsort %}
+      {% set all_dids_set = [] %}
+      {% for d in (v.bcast_dids or {}).keys() %}{% if d not in all_dids_set %}{% set _ = all_dids_set.append(d) %}{% endif %}{% endfor %}
+      {% for d in (v.direct_dids or {}).keys() %}{% if d not in all_dids_set %}{% set _ = all_dids_set.append(d) %}{% endif %}{% endfor %}
+      {% set all_dids = all_dids_set|sort %}
+
+      <div class="col-12">
+        <div class="card shadow-sm" id="ecu-gw-{{ ecu|replace('0x','') }}">
+          <div class="ecu-card-head d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>
+              <i class="bi bi-cpu text-primary me-1"></i> {{ ecu_label(ecu) }}
+              <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2" title="广播 0x7DF 读 DID 拿到 POS/POS_MF 数">广播暴露 {{ v.bcast_pos_count or 0 }}</span>
+              <span class="badge bg-info-subtle text-info-emphasis" title="物理寻址逐个读 DID 拿到 POS/POS_MF 数">直接寻址 {{ v.direct_pos_count or 0 }}</span>
+              {% if v.likely_gateway_filtering %}<span class="badge bg-info"><i class="bi bi-router"></i> 网关嫌疑</span>{% endif %}
+            </span>
+            <span class="small">
+              {% if v.comm_ctrl %}
+                {% for sub, r in (v.comm_ctrl or {}).items() %}
+                  {% if r == 'POS' %}<span class="badge bg-danger" title="CommCtrl sub {{ sub }} = POS (可静默)">CommCtrl ⚠ POS</span>
+                  {% else %}<span class="badge bg-success-subtle text-success-emphasis" title="CommCtrl sub {{ sub }} = {{ r }}">CommCtrl ✓ {{ r }}</span>{% endif %}
+                {% endfor %}
+              {% else %}
+                <span class="badge bg-light text-muted border">CommCtrl 未测</span>
+              {% endif %}
+            </span>
+          </div>
+          <div class="card-body p-2">
+            <table class="table table-sm font-monospace small mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>DID</th>
+                  <th>名称</th>
+                  <th class="text-center">广播 0x7DF</th>
+                  <th class="text-center">直接寻址</th>
+                  <th>差异</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for did in all_dids %}
+                {% set rb = (v.bcast_dids or {}).get(did, '') %}
+                {% set rd = (v.direct_dids or {}).get(did, '') %}
+                <tr>
+                  <td><code>{{ did }}</code></td>
+                  <td class="text-muted">{{ did_name_map.get(did|upper, '—') }}</td>
+                  {# 广播 chip #}
+                  <td class="text-center">
+                    {% if rb == 'POS' %}<span class="sid-chip pos" style="margin:0"><span class="res">支持</span></span>
+                    {% elif rb == 'POS_MF' %}<span class="sid-chip pos" style="margin:0"><span class="res">支持 (多帧)</span></span>
+                    {% elif rb == 'NRC_7F' %}<span class="sid-chip nrc7f" style="margin:0"><span class="res">NRC 7F</span></span>
+                    {% elif rb.startswith('NRC_') %}<span class="sid-chip nrc" style="margin:0"><span class="res">NRC {{ rb[4:] }}</span></span>
+                    {% elif rb == 'TIMEOUT' %}<span class="sid-chip tout" style="margin:0"><span class="res">无响应</span></span>
+                    {% else %}<span class="text-muted small">未测</span>{% endif %}
+                  </td>
+                  {# 直接寻址 chip #}
+                  <td class="text-center">
+                    {% if rd == 'POS' %}<span class="sid-chip pos" style="margin:0"><span class="res">支持</span></span>
+                    {% elif rd == 'POS_MF' %}<span class="sid-chip pos" style="margin:0"><span class="res">支持 (多帧)</span></span>
+                    {% elif rd == 'NRC_7F' %}<span class="sid-chip nrc7f" style="margin:0"><span class="res">NRC 7F</span></span>
+                    {% elif rd.startswith('NRC_') %}<span class="sid-chip nrc" style="margin:0"><span class="res">NRC {{ rd[4:] }}</span></span>
+                    {% elif rd == 'TIMEOUT' %}<span class="sid-chip tout" style="margin:0"><span class="res">TIMEOUT</span></span>
+                    {% else %}<span class="text-muted small">未测</span>{% endif %}
+                  </td>
+                  {# 差异: 广播没回 + 直接回了 = 网络过滤 #}
+                  <td>
+                    {% set b_pos = rb.startswith('POS') %}
+                    {% set d_pos = rd.startswith('POS') %}
+                    {% if b_pos and d_pos %}<span class="badge bg-light text-muted border">两边都开放</span>
+                    {% elif not b_pos and d_pos %}<span class="badge bg-info-subtle text-info-emphasis" title="广播过滤掉了, 但物理寻址能拿到"><i class="bi bi-funnel"></i> 仅直接可读</span>
+                    {% elif b_pos and not d_pos %}<span class="badge bg-warning-subtle text-warning-emphasis" title="广播能拿但直接寻址不行 — 异常"><i class="bi bi-question-circle"></i> 仅广播可读</span>
+                    {% else %}<span class="badge bg-light text-muted border">都不可读</span>{% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    {{ _empty_pane('phase 11 — 网关与跨子网') }}
+    {% endif %}
+  </div>
+  <!-- Fuzz - 卡片视图 -->
+  <div class="tab-pane fade" id="info-fuzz">
+    {% set fz = intel_tabs.fuzz %}
+    {% if fz and fz.ecus %}
+
+    {% set s = fz.summary or {} %}
+
+    {# 统计 #}
+    {% set ns_fz = namespace(total=0, pos=0, nrc=0, timeout=0, anomaly_total=0) %}
+    {% set seen_sids = [] %}
+    {% for ecu, v in fz.ecus.items() %}
+      {% set ns_fz.anomaly_total = ns_fz.anomaly_total + (v.anomalies or [])|length %}
+      {% for sid, cases in (v.fuzz_results or {}).items() %}
+        {% if sid not in seen_sids %}{% set _ = seen_sids.append(sid) %}{% endif %}
+        {% for c in cases %}
+          {% set ns_fz.total = ns_fz.total + 1 %}
+          {% if c.result == 'POS' %}{% set ns_fz.pos = ns_fz.pos + 1 %}
+          {% elif c.result == 'TIMEOUT' %}{% set ns_fz.timeout = ns_fz.timeout + 1 %}
+          {% elif c.result.startswith('NRC_') %}{% set ns_fz.nrc = ns_fz.nrc + 1 %}{% endif %}
+        {% endfor %}
+      {% endfor %}
+    {% endfor %}
+    {% set sid_cols = seen_sids|sort %}
+
+    {% set SID_LABELS = {
+      '0x10': 'DSC',
+      '0x19': 'ReadDTC',
+      '0x22': 'ReadDID',
+      '0x27': 'SecAccess',
+      '0x2E': 'WriteDID',
+      '0x31': 'Routine',
+      '0x3E': 'TesterPresent',
+    } %}
+
+    {# === 综合判定 banner === #}
+    {% if ns_fz.anomaly_total > 0 %}
+    <div class="alert alert-warning d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-exclamation-triangle-fill fs-3"></i>
+      <div>
+        <div class="fw-bold">发现 {{ ns_fz.anomaly_total }} 个 fuzz 异常响应</div>
+        <div class="small mt-1">"异常"指 ECU 对异常报文返回了非预期结果 (如 POS 而非 NRC, 或 NRC 类型不符) — 可能存在解析缺陷或越权处理. 详见下方"异常清单".</div>
+      </div>
+    </div>
+    {% elif ns_fz.pos > 0 %}
+    <div class="alert alert-info d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-info-circle-fill fs-3"></i>
+      <div>
+        <div class="fw-bold">{{ ns_fz.pos }} 个 fuzz case 收到 POS 响应</div>
+        <div class="small mt-1">虽未触发异常判定, 但有 ECU 接受了异常报文. 建议人工复核.</div>
+      </div>
+    </div>
+    {% else %}
+    <div class="alert alert-success d-flex align-items-start gap-2 mb-3">
+      <i class="bi bi-shield-fill-check fs-3"></i>
+      <div>
+        <div class="fw-bold">✓ Fuzz 全部被拒绝</div>
+        <div class="small mt-1">所有 {{ ns_fz.total }} 个异常 case 都被 ECU 用 NRC 拒绝, 协议解析鲁棒.</div>
+      </div>
+    </div>
+    {% endif %}
+
+    {# === Stat 卡 === #}
+    <div class="row g-2 mb-3">
+      <div class="col-md-3">
+        <div class="card border-secondary-subtle">
+          <div class="card-body py-2">
+            <div class="small text-muted">总 case 数</div>
+            <div class="fs-5 fw-semibold">{{ ns_fz.total }}</div>
+            <div class="small text-muted">{{ fz.ecus|length }} ECU × {{ sid_cols|length }} SID × cases</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-warning-subtle">
+          <div class="card-body py-2">
+            <div class="small text-muted">NRC 被拒</div>
+            <div class="fs-5 fw-semibold text-warning-emphasis">{{ ns_fz.nrc }}</div>
+            <div class="small text-muted">协议层防护</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-secondary-subtle">
+          <div class="card-body py-2">
+            <div class="small text-muted">TIMEOUT</div>
+            <div class="fs-5 fw-semibold text-secondary-emphasis">{{ ns_fz.timeout }}</div>
+            <div class="small text-muted">ECU 没回</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card {% if ns_fz.anomaly_total > 0 %}border-warning-subtle{% elif ns_fz.pos > 0 %}border-info-subtle{% else %}border-success-subtle{% endif %}">
+          <div class="card-body py-2">
+            <div class="small text-muted">异常 / POS</div>
+            <div class="fs-5 fw-semibold {% if ns_fz.anomaly_total > 0 %}text-warning-emphasis{% elif ns_fz.pos > 0 %}text-info-emphasis{% else %}text-success-emphasis{% endif %}">{{ ns_fz.anomaly_total }} <small class="text-muted">异常</small> / {{ ns_fz.pos }} <small class="text-muted">POS</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {# 异常清单 #}
+    {% if ns_fz.anomaly_total > 0 %}
+    <div class="card shadow-sm mb-3 border-warning">
+      <div class="card-header bg-warning-subtle">
+        <h6 class="mb-0 text-warning-emphasis"><i class="bi bi-exclamation-triangle-fill"></i> 异常清单</h6>
+      </div>
+      <div class="card-body p-2">
+        <table class="table table-sm font-monospace small mb-0">
+          <thead class="table-light"><tr><th>ECU</th><th>case</th><th>类型</th><th>含义</th></tr></thead>
+          <tbody>
+            {% for ecu, v in fz.ecus|dictsort %}
+              {% for a in (v.anomalies or []) %}
+              <tr>
+                <td><a href="#ecu-fuzz-{{ ecu|replace('0x','') }}" class="ecu-jump-btn">{{ ecu_label(ecu) }}</a></td>
+                <td><code>case={{ a.case }}</code></td>
+                <td><code class="text-warning-emphasis">{{ a.type }}</code></td>
+                <td class="text-muted">
+                  {% if a.type == 'unexpected_pos' %}对异常 fuzz 报文返回了 POS, 解析缺陷或越权
+                  {% elif a.type == 'unexpected_nrc' %}NRC 类型与预期不符
+                  {% elif a.type == 'timeout_burst' %}多个连续 TIMEOUT (ECU 可能卡住)
+                  {% else %}{{ a.type }}{% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-body py-2 small text-muted">
+        来源: phase 12 · 更新于 {{ fz.last_updated }} ·
+        对 4 个常用 SID (0x10/0x19/0x22/0x3E) 各发 16 个 fuzz case (长度异常 / sub-function 异常 / 奇异参数),
+        检测 ECU 协议解析层是否鲁棒.
+      </div>
+    </div>
+
+    {{ ecu_jump_row(fz.ecus.keys()|sort, 'ecu-fuzz') }}
+
+    {# 每 ECU 一张卡: SID 分组 fuzz 结果 #}
+    <div class="row g-3">
+      {% for ecu, v in fz.ecus|dictsort %}
+      {% set has_anomaly = (v.anomalies or [])|length > 0 %}
+      <div class="col-12">
+        <div class="card shadow-sm {% if has_anomaly %}border-warning{% endif %}" id="ecu-fuzz-{{ ecu|replace('0x','') }}">
+          <div class="ecu-card-head d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>
+              <i class="bi bi-cpu text-primary me-1"></i> {{ ecu_label(ecu) }}
+              {% if has_anomaly %}<span class="badge bg-warning text-dark"><i class="bi bi-exclamation-triangle"></i> {{ v.anomalies|length }} 个异常</span>{% endif %}
+              {# per-ECU 计数 #}
+              {% set ns_e = namespace(pos=0, nrc=0, tout=0) %}
+              {% for sid, cs in (v.fuzz_results or {}).items() %}{% for c in cs %}
+                {% if c.result == 'POS' %}{% set ns_e.pos = ns_e.pos + 1 %}
+                {% elif c.result == 'TIMEOUT' %}{% set ns_e.tout = ns_e.tout + 1 %}
+                {% elif c.result.startswith('NRC_') %}{% set ns_e.nrc = ns_e.nrc + 1 %}{% endif %}
+              {% endfor %}{% endfor %}
+              {% if ns_e.pos %}<span class="badge bg-danger ms-1">POS {{ ns_e.pos }}</span>{% endif %}
+              <span class="badge bg-warning-subtle text-warning-emphasis ms-1">NRC {{ ns_e.nrc }}</span>
+              <span class="badge bg-secondary-subtle text-secondary-emphasis">TIMEOUT {{ ns_e.tout }}</span>
+            </span>
+          </div>
+          <div class="card-body p-2">
+            {% for sid in sid_cols %}
+              {% set cases = (v.fuzz_results or {}).get(sid) %}
+              {% if cases %}
+              <div class="mb-2">
+                <div class="small text-muted mb-1">
+                  SID <code>{{ sid }}</code>
+                  {% if SID_LABELS.get(sid) %}<span class="text-muted">{{ SID_LABELS[sid] }}</span>{% endif %}
+                  <span class="text-muted ms-2">— {{ cases|length }} 个 case</span>
+                </div>
+                <div class="d-flex flex-wrap gap-1">
+                  {% set anomaly_cases = [] %}
+                  {% for a in (v.anomalies or []) %}{% set _ = anomaly_cases.append(a.case) %}{% endfor %}
+                  {% for c in cases|sort(attribute='case') %}
+                    {% set is_anomaly = c.case in anomaly_cases %}
+                    {% set r = c.result %}
+                    {% if r == 'POS' %}
+                      <span class="sid-chip pos" style="margin:0;{% if is_anomaly %}background:#fef3c7;color:#92400e;border-color:#fcd34d;{% endif %}"
+                            title="case={{ c.case }} = POS{% if is_anomaly %} (anomaly!){% endif %}">
+                        <code>{{ c.case }}</code><span class="res">{% if is_anomaly %}⚠ {% endif %}POS</span>
+                      </span>
+                    {% elif r == 'NRC_7F' %}
+                      <span class="sid-chip nrc7f" style="margin:0" title="case={{ c.case }} = NRC 7F"><code>{{ c.case }}</code><span class="res">7F</span></span>
+                    {% elif r.startswith('NRC_') %}
+                      <span class="sid-chip nrc" style="margin:0" title="case={{ c.case }} = {{ r }}"><code>{{ c.case }}</code><span class="res">{{ r[4:] }}</span></span>
+                    {% elif r == 'TIMEOUT' %}
+                      <span class="sid-chip tout" style="margin:0" title="case={{ c.case }} = TIMEOUT"><code>{{ c.case }}</code><span class="res">—</span></span>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    {{ _empty_pane('phase 12 — Fuzz') }}
+    {% endif %}
+  </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+// tab 切换时更新标题/面包屑 + URL hash
+function syncTabFromHash() {
+  const hash = (window.location.hash || '').replace('#', '');
+  if (!hash) return;
+  const trigger = document.querySelector(`a[data-bs-toggle="tab"][href="#${hash}"]`);
+  if (trigger) new bootstrap.Tab(trigger).show();
+}
+function updateActiveTitle(name) {
+  const t = document.getElementById('active-info-title');
+  const c = document.getElementById('info-crumb');
+  if (t) t.textContent = name;
+  if (c) c.textContent = name;
+  document.title = '信息清单 - ' + name + ' - OBD Test ToolKit';
+}
+window.addEventListener('DOMContentLoaded', () => {
+  syncTabFromHash();
+  document.querySelectorAll('a[data-bs-toggle="tab"]').forEach(a => {
+    a.addEventListener('shown.bs.tab', (e) => {
+      const id = e.target.getAttribute('href').replace('#', '');
+      const name = e.target.getAttribute('data-info-name') || id;
+      updateActiveTitle(name);
+      history.replaceState(null, '', '#' + id);
+      // 同步 ❓ 帮助按钮的 data-help-id
+      const map = {
+        'info-ecus':'phase-01','info-sid':'phase-02','info-sess':'phase-03','info-sec':'phase-04',
+        'info-didr':'phase-05','info-didw':'phase-06','info-mem':'phase-07','info-dtc':'phase-08',
+        'info-rtn':'phase-09','info-flash':'phase-10','info-gw':'phase-11','info-fuzz':'phase-12'
+      };
+      const btn = document.getElementById('info-help-btn');
+      if (btn && map[id]) btn.setAttribute('data-help-id', map[id]);
+    });
+  });
+  // 初始化时也同步一次 (从 hash 或默认 tab)
+  (function(){
+    const map = {
+      'info-ecus':'phase-01','info-sid':'phase-02','info-sess':'phase-03','info-sec':'phase-04',
+      'info-didr':'phase-05','info-didw':'phase-06','info-mem':'phase-07','info-dtc':'phase-08',
+      'info-rtn':'phase-09','info-flash':'phase-10','info-gw':'phase-11','info-fuzz':'phase-12'
+    };
+    const initial = (window.location.hash || '#info-ecus').replace('#', '');
+    const btn = document.getElementById('info-help-btn');
+    if (btn && map[initial]) btn.setAttribute('data-help-id', map[initial]);
+  })();
+});
+window.addEventListener('hashchange', syncTabFromHash);
+</script>
+{% endblock %}

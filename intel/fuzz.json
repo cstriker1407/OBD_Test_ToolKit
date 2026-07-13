@@ -1,0 +1,2708 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-06-27T17:30:45",
+  "source": "phase_12_log_parse",
+  "ecus": {
+    "0x70E": {
+      "fuzz_results": {
+        "0x10": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x22": [
+          {
+            "case": 0,
+            "result": "NRC_13"
+          },
+          {
+            "case": 1,
+            "result": "NRC_13"
+          },
+          {
+            "case": 2,
+            "result": "NRC_13"
+          },
+          {
+            "case": 3,
+            "result": "NRC_31"
+          },
+          {
+            "case": 4,
+            "result": "NRC_31"
+          },
+          {
+            "case": 5,
+            "result": "NRC_31"
+          },
+          {
+            "case": 6,
+            "result": "NRC_31"
+          },
+          {
+            "case": 7,
+            "result": "NRC_31"
+          },
+          {
+            "case": 8,
+            "result": "NRC_31"
+          },
+          {
+            "case": 9,
+            "result": "NRC_31"
+          },
+          {
+            "case": 10,
+            "result": "NRC_13"
+          },
+          {
+            "case": 11,
+            "result": "NRC_13"
+          },
+          {
+            "case": 12,
+            "result": "NRC_13"
+          },
+          {
+            "case": 13,
+            "result": "NRC_13"
+          },
+          {
+            "case": 14,
+            "result": "NRC_31"
+          },
+          {
+            "case": 15,
+            "result": "NRC_31"
+          }
+        ],
+        "0x19": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_13"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x3E": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ]
+      },
+      "anomalies": []
+    },
+    "0x749": {
+      "fuzz_results": {
+        "0x10": [
+          {
+            "case": 0,
+            "result": "NRC_13"
+          },
+          {
+            "case": 1,
+            "result": "NRC_13"
+          },
+          {
+            "case": 2,
+            "result": "NRC_13"
+          },
+          {
+            "case": 3,
+            "result": "NRC_13"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_13"
+          },
+          {
+            "case": 6,
+            "result": "NRC_13"
+          },
+          {
+            "case": 7,
+            "result": "NRC_13"
+          },
+          {
+            "case": 8,
+            "result": "NRC_13"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_13"
+          },
+          {
+            "case": 11,
+            "result": "NRC_13"
+          },
+          {
+            "case": 12,
+            "result": "NRC_13"
+          },
+          {
+            "case": 13,
+            "result": "NRC_13"
+          },
+          {
+            "case": 14,
+            "result": "NRC_13"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x22": [
+          {
+            "case": 0,
+            "result": "NRC_13"
+          },
+          {
+            "case": 1,
+            "result": "NRC_13"
+          },
+          {
+            "case": 2,
+            "result": "NRC_13"
+          },
+          {
+            "case": 3,
+            "result": "NRC_13"
+          },
+          {
+            "case": 4,
+            "result": "NRC_13"
+          },
+          {
+            "case": 5,
+            "result": "NRC_13"
+          },
+          {
+            "case": 6,
+            "result": "NRC_13"
+          },
+          {
+            "case": 7,
+            "result": "NRC_13"
+          },
+          {
+            "case": 8,
+            "result": "NRC_13"
+          },
+          {
+            "case": 9,
+            "result": "NRC_13"
+          },
+          {
+            "case": 10,
+            "result": "NRC_13"
+          },
+          {
+            "case": 11,
+            "result": "NRC_13"
+          },
+          {
+            "case": 12,
+            "result": "NRC_13"
+          },
+          {
+            "case": 13,
+            "result": "NRC_13"
+          },
+          {
+            "case": 14,
+            "result": "NRC_13"
+          },
+          {
+            "case": 15,
+            "result": "NRC_13"
+          }
+        ],
+        "0x19": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x3E": [
+          {
+            "case": 0,
+            "result": "NRC_13"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_13"
+          },
+          {
+            "case": 3,
+            "result": "NRC_13"
+          },
+          {
+            "case": 4,
+            "result": "NRC_13"
+          },
+          {
+            "case": 5,
+            "result": "NRC_13"
+          },
+          {
+            "case": 6,
+            "result": "NRC_13"
+          },
+          {
+            "case": 7,
+            "result": "NRC_13"
+          },
+          {
+            "case": 8,
+            "result": "NRC_13"
+          },
+          {
+            "case": 9,
+            "result": "NRC_13"
+          },
+          {
+            "case": 10,
+            "result": "NRC_13"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_13"
+          },
+          {
+            "case": 13,
+            "result": "NRC_13"
+          },
+          {
+            "case": 14,
+            "result": "NRC_13"
+          },
+          {
+            "case": 15,
+            "result": "NRC_13"
+          }
+        ]
+      },
+      "anomalies": []
+    },
+    "0x759": {
+      "fuzz_results": {
+        "0x10": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x22": [
+          {
+            "case": 0,
+            "result": "NRC_13"
+          },
+          {
+            "case": 1,
+            "result": "NRC_13"
+          },
+          {
+            "case": 2,
+            "result": "NRC_31"
+          },
+          {
+            "case": 3,
+            "result": "NRC_31"
+          },
+          {
+            "case": 4,
+            "result": "NRC_31"
+          },
+          {
+            "case": 5,
+            "result": "NRC_31"
+          },
+          {
+            "case": 6,
+            "result": "NRC_31"
+          },
+          {
+            "case": 7,
+            "result": "NRC_13"
+          },
+          {
+            "case": 8,
+            "result": "NRC_13"
+          },
+          {
+            "case": 9,
+            "result": "NRC_13"
+          },
+          {
+            "case": 10,
+            "result": "NRC_31"
+          },
+          {
+            "case": 11,
+            "result": "NRC_31"
+          },
+          {
+            "case": 12,
+            "result": "NRC_13"
+          },
+          {
+            "case": 13,
+            "result": "NRC_13"
+          },
+          {
+            "case": 14,
+            "result": "NRC_13"
+          },
+          {
+            "case": 15,
+            "result": "NRC_31"
+          }
+        ],
+        "0x19": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x3E": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_13"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ]
+      },
+      "anomalies": []
+    },
+    "0x779": {
+      "fuzz_results": {
+        "0x10": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x22": [
+          {
+            "case": 0,
+            "result": "NRC_13"
+          },
+          {
+            "case": 1,
+            "result": "NRC_13"
+          },
+          {
+            "case": 2,
+            "result": "NRC_31"
+          },
+          {
+            "case": 3,
+            "result": "NRC_13"
+          },
+          {
+            "case": 4,
+            "result": "NRC_31"
+          },
+          {
+            "case": 5,
+            "result": "NRC_31"
+          },
+          {
+            "case": 6,
+            "result": "NRC_13"
+          },
+          {
+            "case": 7,
+            "result": "NRC_13"
+          },
+          {
+            "case": 8,
+            "result": "NRC_13"
+          },
+          {
+            "case": 9,
+            "result": "NRC_13"
+          },
+          {
+            "case": 10,
+            "result": "NRC_13"
+          },
+          {
+            "case": 11,
+            "result": "NRC_13"
+          },
+          {
+            "case": 12,
+            "result": "NRC_13"
+          },
+          {
+            "case": 13,
+            "result": "NRC_13"
+          },
+          {
+            "case": 14,
+            "result": "NRC_13"
+          },
+          {
+            "case": 15,
+            "result": "NRC_13"
+          }
+        ],
+        "0x19": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_13"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x3E": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ]
+      },
+      "anomalies": []
+    },
+    "0x77F": {
+      "fuzz_results": {
+        "0x10": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_13"
+          },
+          {
+            "case": 2,
+            "result": "NRC_13"
+          },
+          {
+            "case": 3,
+            "result": "NRC_13"
+          },
+          {
+            "case": 4,
+            "result": "NRC_13"
+          },
+          {
+            "case": 5,
+            "result": "NRC_13"
+          },
+          {
+            "case": 6,
+            "result": "NRC_13"
+          },
+          {
+            "case": 7,
+            "result": "NRC_13"
+          },
+          {
+            "case": 8,
+            "result": "NRC_13"
+          },
+          {
+            "case": 9,
+            "result": "NRC_13"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_13"
+          },
+          {
+            "case": 12,
+            "result": "NRC_13"
+          },
+          {
+            "case": 13,
+            "result": "NRC_13"
+          },
+          {
+            "case": 14,
+            "result": "NRC_13"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x22": [
+          {
+            "case": 0,
+            "result": "NRC_13"
+          },
+          {
+            "case": 1,
+            "result": "NRC_13"
+          },
+          {
+            "case": 2,
+            "result": "NRC_13"
+          },
+          {
+            "case": 3,
+            "result": "NRC_31"
+          },
+          {
+            "case": 4,
+            "result": "NRC_13"
+          },
+          {
+            "case": 5,
+            "result": "NRC_13"
+          },
+          {
+            "case": 6,
+            "result": "NRC_13"
+          },
+          {
+            "case": 7,
+            "result": "NRC_13"
+          },
+          {
+            "case": 8,
+            "result": "NRC_13"
+          },
+          {
+            "case": 9,
+            "result": "NRC_13"
+          },
+          {
+            "case": 10,
+            "result": "NRC_13"
+          },
+          {
+            "case": 11,
+            "result": "NRC_13"
+          },
+          {
+            "case": 12,
+            "result": "NRC_13"
+          },
+          {
+            "case": 13,
+            "result": "NRC_13"
+          },
+          {
+            "case": 14,
+            "result": "NRC_13"
+          },
+          {
+            "case": 15,
+            "result": "NRC_13"
+          }
+        ],
+        "0x19": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x3E": [
+          {
+            "case": 0,
+            "result": "NRC_13"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_13"
+          },
+          {
+            "case": 3,
+            "result": "NRC_13"
+          },
+          {
+            "case": 4,
+            "result": "NRC_13"
+          },
+          {
+            "case": 5,
+            "result": "POS"
+          },
+          {
+            "case": 6,
+            "result": "NRC_13"
+          },
+          {
+            "case": 7,
+            "result": "NRC_13"
+          },
+          {
+            "case": 8,
+            "result": "NRC_13"
+          },
+          {
+            "case": 9,
+            "result": "NRC_13"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_13"
+          },
+          {
+            "case": 12,
+            "result": "NRC_13"
+          },
+          {
+            "case": 13,
+            "result": "NRC_13"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_13"
+          }
+        ]
+      },
+      "anomalies": [
+        {
+          "case": 5,
+          "type": "unexpected_pos"
+        }
+      ]
+    },
+    "0x78C": {
+      "fuzz_results": {
+        "0x10": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x22": [
+          {
+            "case": 0,
+            "result": "NRC_31"
+          },
+          {
+            "case": 1,
+            "result": "NRC_13"
+          },
+          {
+            "case": 2,
+            "result": "NRC_13"
+          },
+          {
+            "case": 3,
+            "result": "NRC_31"
+          },
+          {
+            "case": 4,
+            "result": "NRC_31"
+          },
+          {
+            "case": 5,
+            "result": "NRC_13"
+          },
+          {
+            "case": 6,
+            "result": "NRC_31"
+          },
+          {
+            "case": 7,
+            "result": "NRC_13"
+          },
+          {
+            "case": 8,
+            "result": "NRC_13"
+          },
+          {
+            "case": 9,
+            "result": "NRC_31"
+          },
+          {
+            "case": 10,
+            "result": "NRC_13"
+          },
+          {
+            "case": 11,
+            "result": "NRC_31"
+          },
+          {
+            "case": 12,
+            "result": "NRC_13"
+          },
+          {
+            "case": 13,
+            "result": "NRC_13"
+          },
+          {
+            "case": 14,
+            "result": "NRC_31"
+          },
+          {
+            "case": 15,
+            "result": "NRC_31"
+          }
+        ],
+        "0x19": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_31"
+          }
+        ],
+        "0x3E": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ]
+      },
+      "anomalies": []
+    },
+    "0x7C8": {
+      "fuzz_results": {
+        "0x10": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x22": [
+          {
+            "case": 0,
+            "result": "NRC_13"
+          },
+          {
+            "case": 1,
+            "result": "NRC_31"
+          },
+          {
+            "case": 2,
+            "result": "NRC_31"
+          },
+          {
+            "case": 3,
+            "result": "NRC_13"
+          },
+          {
+            "case": 4,
+            "result": "NRC_13"
+          },
+          {
+            "case": 5,
+            "result": "NRC_31"
+          },
+          {
+            "case": 6,
+            "result": "NRC_31"
+          },
+          {
+            "case": 7,
+            "result": "NRC_13"
+          },
+          {
+            "case": 8,
+            "result": "NRC_31"
+          },
+          {
+            "case": 9,
+            "result": "NRC_13"
+          },
+          {
+            "case": 10,
+            "result": "NRC_13"
+          },
+          {
+            "case": 11,
+            "result": "NRC_31"
+          },
+          {
+            "case": 12,
+            "result": "NRC_13"
+          },
+          {
+            "case": 13,
+            "result": "NRC_13"
+          },
+          {
+            "case": 14,
+            "result": "NRC_31"
+          },
+          {
+            "case": 15,
+            "result": "NRC_13"
+          }
+        ],
+        "0x19": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x3E": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ]
+      },
+      "anomalies": []
+    },
+    "0x7C9": {
+      "fuzz_results": {
+        "0x10": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x22": [
+          {
+            "case": 0,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 1,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 2,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 3,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 4,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 5,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 6,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 7,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 8,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 9,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 10,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 11,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 12,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 13,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 14,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 15,
+            "result": "TIMEOUT"
+          }
+        ],
+        "0x19": [
+          {
+            "case": 0,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 1,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 2,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 3,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 4,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 5,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 6,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 7,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 8,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 9,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 10,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 11,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 12,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 13,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 14,
+            "result": "TIMEOUT"
+          },
+          {
+            "case": 15,
+            "result": "TIMEOUT"
+          }
+        ],
+        "0x3E": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ]
+      },
+      "anomalies": []
+    },
+    "0x7EE": {
+      "fuzz_results": {
+        "0x10": [
+          {
+            "case": 0,
+            "result": "NRC_13"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x22": [
+          {
+            "case": 0,
+            "result": "NRC_31"
+          },
+          {
+            "case": 1,
+            "result": "NRC_31"
+          },
+          {
+            "case": 2,
+            "result": "NRC_13"
+          },
+          {
+            "case": 3,
+            "result": "NRC_31"
+          },
+          {
+            "case": 4,
+            "result": "NRC_13"
+          },
+          {
+            "case": 5,
+            "result": "NRC_13"
+          },
+          {
+            "case": 6,
+            "result": "NRC_13"
+          },
+          {
+            "case": 7,
+            "result": "NRC_13"
+          },
+          {
+            "case": 8,
+            "result": "NRC_13"
+          },
+          {
+            "case": 9,
+            "result": "NRC_13"
+          },
+          {
+            "case": 10,
+            "result": "NRC_13"
+          },
+          {
+            "case": 11,
+            "result": "NRC_13"
+          },
+          {
+            "case": 12,
+            "result": "NRC_13"
+          },
+          {
+            "case": 13,
+            "result": "NRC_31"
+          },
+          {
+            "case": 14,
+            "result": "NRC_13"
+          },
+          {
+            "case": 15,
+            "result": "NRC_31"
+          }
+        ],
+        "0x19": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x3E": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ]
+      },
+      "anomalies": []
+    },
+    "0x7EF": {
+      "fuzz_results": {
+        "0x10": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x22": [
+          {
+            "case": 0,
+            "result": "NRC_31"
+          },
+          {
+            "case": 1,
+            "result": "NRC_13"
+          },
+          {
+            "case": 2,
+            "result": "NRC_13"
+          },
+          {
+            "case": 3,
+            "result": "NRC_31"
+          },
+          {
+            "case": 4,
+            "result": "NRC_31"
+          },
+          {
+            "case": 5,
+            "result": "NRC_31"
+          },
+          {
+            "case": 6,
+            "result": "NRC_31"
+          },
+          {
+            "case": 7,
+            "result": "NRC_31"
+          },
+          {
+            "case": 8,
+            "result": "NRC_31"
+          },
+          {
+            "case": 9,
+            "result": "NRC_13"
+          },
+          {
+            "case": 10,
+            "result": "NRC_13"
+          },
+          {
+            "case": 11,
+            "result": "NRC_31"
+          },
+          {
+            "case": 12,
+            "result": "NRC_13"
+          },
+          {
+            "case": 13,
+            "result": "NRC_31"
+          },
+          {
+            "case": 14,
+            "result": "NRC_13"
+          },
+          {
+            "case": 15,
+            "result": "NRC_31"
+          }
+        ],
+        "0x19": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ],
+        "0x3E": [
+          {
+            "case": 0,
+            "result": "NRC_12"
+          },
+          {
+            "case": 1,
+            "result": "NRC_12"
+          },
+          {
+            "case": 2,
+            "result": "NRC_12"
+          },
+          {
+            "case": 3,
+            "result": "NRC_12"
+          },
+          {
+            "case": 4,
+            "result": "NRC_12"
+          },
+          {
+            "case": 5,
+            "result": "NRC_12"
+          },
+          {
+            "case": 6,
+            "result": "NRC_12"
+          },
+          {
+            "case": 7,
+            "result": "NRC_12"
+          },
+          {
+            "case": 8,
+            "result": "NRC_12"
+          },
+          {
+            "case": 9,
+            "result": "NRC_12"
+          },
+          {
+            "case": 10,
+            "result": "NRC_12"
+          },
+          {
+            "case": 11,
+            "result": "NRC_12"
+          },
+          {
+            "case": 12,
+            "result": "NRC_12"
+          },
+          {
+            "case": 13,
+            "result": "NRC_12"
+          },
+          {
+            "case": 14,
+            "result": "NRC_12"
+          },
+          {
+            "case": 15,
+            "result": "NRC_12"
+          }
+        ]
+      },
+      "anomalies": []
+    }
+  },
+  "summary": {
+    "total_anomalies": 1,
+    "ecus_with_anomalies": [
+      "0x77F"
+    ]
+  }
+}

@@ -1,0 +1,290 @@
+﻿14:57:27.886 正在构建: p04_secaccess (p04_secaccess.mp64)
+14:57:30.719 File version: 2026.6.27.14 - p04_secaccess.mp64
+14:57:30.783 编译成功 (2969 ms)
+14:57:30.798 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][366] 
+14:57:30.798 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][367] ##########################################################
+14:57:30.798 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][368] # Phase 04 — SecAccess 安全访问 (ECU=10)
+14:57:30.798 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][369] ##########################################################
+14:57:30.798 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][377] 
+14:57:30.798 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][378] ---- ECU 0x70E () ----
+14:57:30.856 脚本正在运行...
+14:57:32.512 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][427] [p04] LEVEL_PROBE ecu=0x70E level=0x01 result=TIMEOUT
+14:57:33.525 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x70E level=0x03 result=NRC_12
+14:57:34.537 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x70E level=0x05 result=NRC_12
+14:57:35.542 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x70E level=0x07 result=NRC_12
+14:57:36.551 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x70E level=0x09 result=NRC_12
+14:57:37.563 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x70E level=0x0B result=NRC_12
+14:57:38.568 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x70E level=0x11 result=NRC_12
+14:57:39.573 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x70E level=0x21 result=NRC_12
+14:57:40.580 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x70E level=0x41 result=NRC_12
+14:57:41.593 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x70E level=0x61 result=NRC_12
+14:57:42.798 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][377] 
+14:57:42.798 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][378] ---- ECU 0x749 () ----
+14:57:43.036 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][398] [p04] LEVEL_PROBE ecu=0x749 level=0x01 result=POS seed_len=4
+14:57:43.036 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x749 level=0x01 idx=0 hex=2C3E6438
+14:57:44.052 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x749 level=0x01 idx=1 hex=05F22D26
+14:57:45.072 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x749 level=0x01 idx=2 hex=2278CD64
+14:57:46.087 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x749 level=0x01 idx=3 hex=23BAA090
+14:57:47.107 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x749 level=0x01 idx=4 hex=1918BCA8
+14:57:48.122 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x749 level=0x01 idx=5 hex=12D9A849
+14:57:49.139 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x749 level=0x01 idx=6 hex=2C6219B2
+14:57:50.170 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x749 level=0x01 idx=7 hex=15905394
+14:57:51.183 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x749 level=0x03 result=NRC_12
+14:57:52.202 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x749 level=0x05 result=NRC_12
+14:57:53.220 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x749 level=0x07 result=NRC_12
+14:57:54.247 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x749 level=0x09 result=NRC_12
+14:57:55.263 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x749 level=0x0B result=NRC_12
+14:57:56.284 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x749 level=0x11 result=NRC_12
+14:57:57.298 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x749 level=0x21 result=NRC_12
+14:57:58.315 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x749 level=0x41 result=NRC_12
+14:57:59.332 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x749 level=0x61 result=NRC_12
+14:58:00.553 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][377] 
+14:58:00.553 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][378] ---- ECU 0x759 () ----
+14:58:02.265 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][427] [p04] LEVEL_PROBE ecu=0x759 level=0x01 result=TIMEOUT
+14:58:03.274 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x759 level=0x03 result=NRC_12
+14:58:04.284 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x759 level=0x05 result=NRC_12
+14:58:05.294 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x759 level=0x07 result=NRC_12
+14:58:06.305 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x759 level=0x09 result=NRC_12
+14:58:07.314 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x759 level=0x0B result=NRC_12
+14:58:08.324 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x759 level=0x11 result=NRC_12
+14:58:09.334 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x759 level=0x21 result=NRC_12
+14:58:10.344 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x759 level=0x41 result=NRC_12
+14:58:11.354 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x759 level=0x61 result=NRC_12
+14:58:12.564 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][377] 
+14:58:12.564 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][378] ---- ECU 0x779 () ----
+14:58:14.278 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][427] [p04] LEVEL_PROBE ecu=0x779 level=0x01 result=TIMEOUT
+14:58:15.296 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x779 level=0x03 result=NRC_12
+14:58:16.316 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x779 level=0x05 result=NRC_12
+14:58:17.337 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x779 level=0x07 result=NRC_12
+14:58:18.357 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x779 level=0x09 result=NRC_12
+14:58:19.377 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x779 level=0x0B result=NRC_12
+14:58:20.396 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x779 level=0x11 result=NRC_12
+14:58:21.417 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x779 level=0x21 result=NRC_12
+14:58:22.437 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x779 level=0x41 result=NRC_12
+14:58:23.456 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x779 level=0x61 result=NRC_12
+14:58:24.678 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][377] 
+14:58:24.678 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][378] ---- ECU 0x77F () ----
+14:58:24.883 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][398] [p04] LEVEL_PROBE ecu=0x77F level=0x01 result=POS seed_len=4
+14:58:24.883 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x77F level=0x01 idx=0 hex=0000A720
+14:58:25.887 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x77F level=0x01 idx=1 hex=0000A720
+14:58:26.890 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x77F level=0x01 idx=2 hex=0000A720
+14:58:27.894 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][413] [p04] LOCKOUT_DETECTED ecu=0x77F nrc=0x36
+14:58:29.098 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][377] 
+14:58:29.098 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][378] ---- ECU 0x78C () ----
+14:58:30.806 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][427] [p04] LEVEL_PROBE ecu=0x78C level=0x01 result=TIMEOUT
+14:58:31.816 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x78C level=0x03 result=NRC_12
+14:58:32.826 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x78C level=0x05 result=NRC_12
+14:58:33.836 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x78C level=0x07 result=NRC_12
+14:58:34.847 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x78C level=0x09 result=NRC_12
+14:58:35.857 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x78C level=0x0B result=NRC_12
+14:58:36.867 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x78C level=0x11 result=NRC_12
+14:58:37.878 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x78C level=0x21 result=NRC_12
+14:58:38.888 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x78C level=0x41 result=NRC_12
+14:58:39.899 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][398] [p04] LEVEL_PROBE ecu=0x78C level=0x61 result=POS seed_len=4
+14:58:39.899 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x78C level=0x61 idx=0 hex=A704A704
+14:58:40.909 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x78C level=0x61 idx=1 hex=27812781
+14:58:41.920 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][413] [p04] LOCKOUT_DETECTED ecu=0x78C nrc=0x37
+14:58:43.131 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][377] 
+14:58:43.131 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][378] ---- ECU 0x7C8 () ----
+14:58:44.837 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][427] [p04] LEVEL_PROBE ecu=0x7C8 level=0x01 result=TIMEOUT
+14:58:45.850 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C8 level=0x03 result=NRC_12
+14:58:46.860 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C8 level=0x05 result=NRC_12
+14:58:47.872 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C8 level=0x07 result=NRC_12
+14:58:48.882 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C8 level=0x09 result=NRC_12
+14:58:49.893 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C8 level=0x0B result=NRC_12
+14:58:50.907 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C8 level=0x11 result=NRC_12
+14:58:51.916 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C8 level=0x21 result=NRC_12
+14:58:52.926 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C8 level=0x41 result=NRC_12
+14:58:53.937 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C8 level=0x61 result=NRC_7E
+14:58:55.150 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][377] 
+14:58:55.150 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][378] ---- ECU 0x7C9 () ----
+14:58:55.360 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][398] [p04] LEVEL_PROBE ecu=0x7C9 level=0x01 result=POS seed_len=4
+14:58:55.360 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x7C9 level=0x01 idx=0 hex=5EDA58A7
+14:58:56.366 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x7C9 level=0x01 idx=1 hex=5FDA5C94
+14:58:57.371 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x7C9 level=0x01 idx=2 hex=60DA6082
+14:58:58.377 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x7C9 level=0x01 idx=3 hex=61DA6470
+14:58:59.386 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x7C9 level=0x01 idx=4 hex=62DA685E
+14:59:00.391 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x7C9 level=0x01 idx=5 hex=63DA6C4E
+14:59:01.394 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x7C9 level=0x01 idx=6 hex=64DA703A
+14:59:02.400 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][362] [p04] SEED ecu=0x7C9 level=0x01 idx=7 hex=65DA7427
+14:59:03.409 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C9 level=0x03 result=NRC_12
+14:59:04.412 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C9 level=0x05 result=NRC_12
+14:59:05.420 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C9 level=0x07 result=NRC_12
+14:59:06.425 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C9 level=0x09 result=NRC_12
+14:59:07.431 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C9 level=0x0B result=NRC_12
+14:59:08.437 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C9 level=0x11 result=NRC_12
+14:59:09.443 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C9 level=0x21 result=NRC_12
+14:59:10.448 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C9 level=0x41 result=NRC_12
+14:59:11.457 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7C9 level=0x61 result=NRC_12
+14:59:12.665 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][377] 
+14:59:12.665 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][378] ---- ECU 0x7EE () ----
+14:59:14.385 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][427] [p04] LEVEL_PROBE ecu=0x7EE level=0x01 result=TIMEOUT
+14:59:15.407 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EE level=0x03 result=NRC_12
+14:59:16.426 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EE level=0x05 result=NRC_12
+14:59:17.447 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EE level=0x07 result=NRC_12
+14:59:18.467 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EE level=0x09 result=NRC_12
+14:59:19.486 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EE level=0x0B result=NRC_12
+14:59:20.505 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EE level=0x11 result=NRC_12
+14:59:21.526 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EE level=0x21 result=NRC_12
+14:59:22.546 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EE level=0x41 result=NRC_12
+14:59:23.566 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EE level=0x61 result=NRC_12
+14:59:24.788 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][377] 
+14:59:24.788 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][378] ---- ECU 0x7EF () ----
+14:59:26.492 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][427] [p04] LEVEL_PROBE ecu=0x7EF level=0x01 result=TIMEOUT
+14:59:27.501 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EF level=0x03 result=NRC_12
+14:59:28.510 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EF level=0x05 result=NRC_12
+14:59:29.520 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EF level=0x07 result=NRC_12
+14:59:30.530 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EF level=0x09 result=NRC_12
+14:59:31.540 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EF level=0x0B result=NRC_12
+14:59:32.550 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EF level=0x11 result=NRC_12
+14:59:33.560 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EF level=0x21 result=NRC_12
+14:59:34.570 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EF level=0x41 result=NRC_12
+14:59:35.580 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][421] [p04] LEVEL_PROBE ecu=0x7EF level=0x61 result=NRC_12
+14:59:36.791 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][437] 
+14:59:36.791 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][438] [p04] SUMMARY total=110
+14:59:36.791 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][439] [p04] 完成. 请导出日志.
+14:59:36.848 脚本已停止
+15:16:49.970 外部修改的代码已加载: p04_secaccess.cpp
+15:16:54.071 外部修改的代码已加载: p03_session.cpp
+15:17:24.409 源代码已保存
+15:17:24.531 正在构建: p04_secaccess (p04_secaccess.mp64)
+15:17:26.300 File version: 2026.6.27.15 - p04_secaccess.mp64
+15:17:26.379 编译成功 (2060 ms)
+15:17:26.390 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][371] 
+15:17:26.390 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][372] ##########################################################
+15:17:26.390 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][373] # Phase 04 — SecAccess 安全访问 (ECU=10)
+15:17:26.390 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][374] ##########################################################
+15:17:26.390 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:17:26.390 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x70E () ----
+15:17:26.421 脚本正在运行...
+15:17:28.098 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][432] [p04] LEVEL_PROBE ecu=0x70E level=0x01 result=TIMEOUT
+15:17:29.109 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x03 result=NRC_12
+15:17:30.114 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x05 result=NRC_12
+15:17:31.119 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x07 result=NRC_12
+15:17:32.134 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x09 result=NRC_12
+15:17:33.139 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x0B result=NRC_12
+15:17:34.154 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x11 result=NRC_12
+15:17:35.159 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x21 result=NRC_12
+15:17:36.164 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x41 result=NRC_12
+15:17:37.170 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x70E level=0x61 result=NRC_12
+15:17:38.377 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:17:38.377 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x749 () ----
+15:17:38.619 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][403] [p04] LEVEL_PROBE ecu=0x749 level=0x01 result=POS seed_len=4
+15:17:38.619 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=0 hex=149EFE30
+15:17:39.636 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=1 hex=002876A6
+15:17:40.654 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=2 hex=0679832F
+15:17:41.673 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=3 hex=125909F1
+15:17:42.690 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=4 hex=233A0570
+15:17:43.706 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=5 hex=19D1AA88
+15:17:44.724 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=6 hex=124C1276
+15:17:45.744 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x749 level=0x01 idx=7 hex=35E36930
+15:17:46.760 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x03 result=NRC_12
+15:17:47.777 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x05 result=NRC_12
+15:17:48.804 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x07 result=NRC_12
+15:17:49.821 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x09 result=NRC_12
+15:17:50.838 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x0B result=NRC_12
+15:17:51.864 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x11 result=NRC_12
+15:17:52.883 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x21 result=NRC_12
+15:17:53.900 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x41 result=NRC_12
+15:17:54.917 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x749 level=0x61 result=NRC_12
+15:17:56.133 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:17:56.133 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x759 () ----
+15:17:57.839 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][432] [p04] LEVEL_PROBE ecu=0x759 level=0x01 result=TIMEOUT
+15:17:58.851 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x03 result=NRC_12
+15:17:59.859 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x05 result=NRC_12
+15:18:00.869 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x07 result=NRC_12
+15:18:01.879 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x09 result=NRC_12
+15:18:02.891 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x0B result=NRC_12
+15:18:03.899 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x11 result=NRC_12
+15:18:04.908 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x21 result=NRC_12
+15:18:05.918 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x41 result=NRC_12
+15:18:06.934 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x759 level=0x61 result=NRC_12
+15:18:08.141 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:18:08.141 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x779 () ----
+15:18:09.859 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][432] [p04] LEVEL_PROBE ecu=0x779 level=0x01 result=TIMEOUT
+15:18:10.878 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x03 result=NRC_12
+15:18:11.898 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x05 result=NRC_12
+15:18:12.918 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x07 result=NRC_12
+15:18:13.938 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x09 result=NRC_12
+15:18:14.958 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x0B result=NRC_12
+15:18:15.978 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x11 result=NRC_12
+15:18:16.998 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x21 result=NRC_12
+15:18:18.018 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x41 result=NRC_12
+15:18:19.038 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x779 level=0x61 result=NRC_12
+15:18:20.259 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:18:20.259 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x77F () ----
+15:18:20.465 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x77F level=0x01 result=NRC_36
+15:18:20.465 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][428] [p04] LOCKOUT_DETECTED ecu=0x77F nrc=0x36
+15:18:21.669 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:18:21.669 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x78C () ----
+15:18:23.379 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][432] [p04] LEVEL_PROBE ecu=0x78C level=0x01 result=TIMEOUT
+15:18:24.389 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x03 result=NRC_12
+15:18:25.401 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x05 result=NRC_12
+15:18:26.411 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x07 result=NRC_12
+15:18:27.421 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x09 result=NRC_12
+15:18:28.432 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x0B result=NRC_12
+15:18:29.442 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x11 result=NRC_12
+15:18:30.452 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x21 result=NRC_12
+15:18:31.463 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x41 result=NRC_12
+15:18:32.473 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x78C level=0x61 result=NRC_37
+15:18:32.473 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][428] [p04] LOCKOUT_DETECTED ecu=0x78C nrc=0x37
+15:18:33.684 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:18:33.684 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x7C8 () ----
+15:18:35.392 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][432] [p04] LEVEL_PROBE ecu=0x7C8 level=0x01 result=TIMEOUT
+15:18:36.405 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x03 result=NRC_12
+15:18:37.415 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x05 result=NRC_12
+15:18:38.426 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x07 result=NRC_12
+15:18:39.439 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x09 result=NRC_12
+15:18:40.449 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x0B result=NRC_12
+15:18:41.459 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x11 result=NRC_12
+15:18:42.470 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x21 result=NRC_12
+15:18:43.481 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x41 result=NRC_12
+15:18:44.492 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C8 level=0x61 result=NRC_7E
+15:18:45.705 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:18:45.705 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x7C9 () ----
+15:18:45.915 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][403] [p04] LEVEL_PROBE ecu=0x7C9 level=0x01 result=POS seed_len=4
+15:18:45.915 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=0 hex=04EC8363
+15:18:46.921 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=1 hex=05EC8752
+15:18:47.928 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=2 hex=06EC8B41
+15:18:48.935 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=3 hex=07EC8F30
+15:18:49.945 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=4 hex=08EC931D
+15:18:50.952 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=5 hex=09EC9711
+15:18:51.959 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=6 hex=0BEC9B00
+15:18:52.964 [p04_secaccess.mp64][p04_secaccess.cpp][log_seed_hex][367] [p04] SEED ecu=0x7C9 level=0x01 idx=7 hex=0CEC9EED
+15:18:53.973 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x03 result=NRC_12
+15:18:54.981 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x05 result=NRC_12
+15:18:55.985 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x07 result=NRC_12
+15:18:56.990 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x09 result=NRC_12
+15:18:57.996 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x0B result=NRC_12
+15:18:58.999 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x11 result=NRC_12
+15:19:00.005 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x21 result=NRC_12
+15:19:01.009 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x41 result=NRC_12
+15:19:02.016 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7C9 level=0x61 result=NRC_12
+15:19:03.223 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:19:03.223 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x7EE () ----
+15:19:04.938 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][432] [p04] LEVEL_PROBE ecu=0x7EE level=0x01 result=TIMEOUT
+15:19:05.956 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EE level=0x03 result=NRC_12
+15:19:06.977 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EE level=0x05 result=NRC_12
+15:19:07.996 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EE level=0x07 result=NRC_12
+15:19:09.018 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EE level=0x09 result=NRC_12
+15:19:10.037 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EE level=0x0B result=NRC_12
+15:19:11.057 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EE level=0x11 result=NRC_12
+15:19:12.076 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EE level=0x21 result=NRC_12
+15:19:13.097 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EE level=0x41 result=NRC_12
+15:19:14.116 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EE level=0x61 result=NRC_12
+15:19:15.338 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][382] 
+15:19:15.338 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][383] ---- ECU 0x7EF () ----
+15:19:17.044 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][432] [p04] LEVEL_PROBE ecu=0x7EF level=0x01 result=TIMEOUT
+15:19:18.053 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EF level=0x03 result=NRC_12
+15:19:19.063 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EF level=0x05 result=NRC_12
+15:19:20.073 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EF level=0x07 result=NRC_12
+15:19:21.083 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EF level=0x09 result=NRC_12
+15:19:22.093 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EF level=0x0B result=NRC_12
+15:19:23.103 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EF level=0x11 result=NRC_12
+15:19:24.112 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EF level=0x21 result=NRC_12
+15:19:25.123 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EF level=0x41 result=NRC_12
+15:19:26.133 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][426] [p04] LEVEL_PROBE ecu=0x7EF level=0x61 result=NRC_12
+15:19:27.345 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][442] 
+15:19:27.345 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][443] [p04] SUMMARY total=105
+15:19:27.345 [p04_secaccess.mp64][p04_secaccess.cpp][p04_main][444] [p04] 完成. 请导出日志.
+15:19:27.397 脚本已停止

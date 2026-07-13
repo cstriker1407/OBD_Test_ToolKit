@@ -1,0 +1,413 @@
+﻿{% extends "base.html" %}
+{% block title %}红线配置{% endblock %}
+{% block content %}
+
+<div class="alert alert-info mb-3">
+  <i class="bi bi-info-circle"></i>
+  <strong>红线 = 测试中绝对不触碰的边界.</strong>
+  各阶段脚本会读取这些规则, 自动跳过任何越界探测.
+  OEM 未提供具体黑名单时, 这里填的是行业通用安全默认.
+</div>
+
+<form method="post">
+
+  <!-- datalist 共享: 标准 SID/DID/Routine 列表 (用户也可手输自定义 hex) -->
+  <datalist id="dl-uds-sids">
+    {% for sid, lbl in UDS_SIDS %}<option value="{{ sid }}">{{ lbl }}</option>{% endfor %}
+  </datalist>
+  <datalist id="dl-cardinal-dids">
+    {% for did, lbl in CARDINAL_DIDS %}<option value="{{ did }}">{{ lbl }}</option>{% endfor %}
+  </datalist>
+  <datalist id="dl-routine-blacklist">
+    {% for rid, lbl in ROUTINE_BLACKLIST %}<option value="{{ rid }}">{{ lbl }}</option>{% endfor %}
+  </datalist>
+
+  <ul class="nav nav-tabs mb-3" role="tablist">
+    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab-sid"><i class="bi bi-slash-circle"></i> SID 黑名单</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-did"><i class="bi bi-slash-circle"></i> DID 黑名单</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-routine"><i class="bi bi-slash-circle"></i> Routine 黑名单</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-mem"><i class="bi bi-slash-circle"></i> 内存范围黑名单</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-secacc"><i class="bi bi-shield-lock"></i> SecAccess 约束</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-perecu"><i class="bi bi-journal-text"></i> ECU 注意事项</a></li>
+  </ul>
+
+  <div class="tab-content">
+
+    <!-- SID 黑名单 -->
+    <div class="tab-pane fade show active" id="tab-sid">
+      <div class="card shadow-sm">
+        <div class="card-body">
+
+          <h6 class="text-muted small mb-3">绝对不测的 SID</h6>
+          <table class="table table-sm mb-2">
+            <thead class="table-light">
+              <tr><th style="width:38%">SID</th><th>名称</th><th>原因</th><th class="text-end" style="width: 60px;"></th></tr>
+            </thead>
+            <tbody id="tbl-sids_never_test">
+              {% for r in (data.global.sids_never_test or []) %}
+              <tr>
+                <td>
+                  <input type="text" list="dl-uds-sids" autocomplete="off"
+                         class="form-control form-control-sm font-monospace"
+                         name="sids_never_test__{{ loop.index0 }}__sid" value="{{ r.sid }}"
+                         placeholder="0x11 或自定义 0xBA…">
+                </td>
+                <td><input type="text" class="form-control form-control-sm" name="sids_never_test__{{ loop.index0 }}__name" value="{{ r.name }}"></td>
+                <td><input type="text" class="form-control form-control-sm" name="sids_never_test__{{ loop.index0 }}__reason" value="{{ r.reason }}"></td>
+                <td class="text-end"><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove()"><i class="bi bi-trash"></i></button></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <button type="button" class="btn btn-sm btn-outline-primary"
+                  hx-get="/api/empty_row/sids_never_test/100"
+                  hx-target="#tbl-sids_never_test"
+                  hx-swap="beforeend">
+            <i class="bi bi-plus-circle"></i> 添加一行
+          </button>
+          <div class="form-text mt-2">
+            <i class="bi bi-info-circle"></i>
+            下拉里只列 ISO 14229 标准 SID, 中间 0x12/0x13/0x15-0x18 等是标准未分配.
+            <strong>OEM 自定义 SID</strong> (常见于 0x80-0xBF 段) 直接打字输入 hex 即可.
+          </div>
+
+          <hr class="my-3">
+          <button type="submit" form="reset-form-sid" class="btn btn-outline-warning btn-sm"
+                  onclick="return confirm('恢复 SID 黑名单为默认安全基线?\n仅这一个 tab 会被覆盖.')">
+            <i class="bi bi-arrow-counterclockwise"></i> 恢复此 tab 为默认
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- DID 黑名单 -->
+    <div class="tab-pane fade" id="tab-did">
+      <div class="card shadow-sm">
+        <div class="card-body">
+
+          <h6 class="text-muted small mb-3">绝对不写的 DID</h6>
+          <table class="table table-sm mb-2">
+            <thead class="table-light">
+              <tr><th style="width:42%">DID</th><th>名称</th><th class="text-end" style="width: 60px;"></th></tr>
+            </thead>
+            <tbody id="tbl-p06_never_write">
+              {% for r in (data.phase_06_did_write.never_write or []) %}
+              <tr>
+                <td>
+                  <input type="text" list="dl-cardinal-dids" autocomplete="off"
+                         class="form-control form-control-sm font-monospace"
+                         name="p06_never_write__{{ loop.index0 }}__did" value="{{ r.did }}"
+                         placeholder="0xF18C 或自定义 4 位 hex">
+                </td>
+                <td><input type="text" class="form-control form-control-sm" name="p06_never_write__{{ loop.index0 }}__name" value="{{ r.name }}"></td>
+                <td class="text-end"><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove()"><i class="bi bi-trash"></i></button></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <button type="button" class="btn btn-sm btn-outline-primary"
+                  hx-get="/api/empty_row/p06_never_write/100"
+                  hx-target="#tbl-p06_never_write"
+                  hx-swap="beforeend">
+            <i class="bi bi-plus-circle"></i> 添加一行
+          </button>
+          <div class="form-text mt-2">
+            <i class="bi bi-info-circle"></i>
+            下拉为 ISO 14229 常用 DID. OEM 自定义 DID (0xF1xx / 0x2xxx 等) 直接输入 hex 即可.
+          </div>
+
+          <hr class="my-4">
+
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" name="p06_read_then_write"
+                   {% if data.phase_06_did_write.read_then_write_same_mode %}checked{% endif %}>
+            <label class="form-check-label">启用"读原值-写回原值"无破坏模式</label>
+          </div>
+          <div class="form-text">推荐开启. 关闭后阶段 06 会跳过所有 DID 写测试.</div>
+
+          <hr class="my-3">
+          <button type="submit" form="reset-form-did" class="btn btn-outline-warning btn-sm"
+                  onclick="return confirm('恢复「DID 黑名单」为默认安全基线?\n仅此 tab 被覆盖, 其它 tab 不动.')">
+            <i class="bi bi-arrow-counterclockwise"></i> 恢复此 tab 为默认
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- 内存范围黑名单 -->
+    <div class="tab-pane fade" id="tab-mem">
+      <div class="card shadow-sm">
+        <div class="card-body">
+
+          <h6 class="text-muted small mb-3">绝对不读的内存范围</h6>
+          <table class="table table-sm mb-2">
+            <thead class="table-light">
+              <tr><th>起始地址</th><th>结束地址</th><th>原因</th><th class="text-end" style="width: 60px;"></th></tr>
+            </thead>
+            <tbody id="tbl-p07_unsafe">
+              {% for r in (data.phase_07_memory.unsafe_ranges or []) %}
+              <tr>
+                <td><input type="text" class="form-control form-control-sm font-monospace" name="p07_unsafe__{{ loop.index0 }}__begin" value="{{ r.begin }}"></td>
+                <td><input type="text" class="form-control form-control-sm font-monospace" name="p07_unsafe__{{ loop.index0 }}__end" value="{{ r.end }}"></td>
+                <td><input type="text" class="form-control form-control-sm" name="p07_unsafe__{{ loop.index0 }}__reason" value="{{ r.reason }}"></td>
+                <td class="text-end"><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove()"><i class="bi bi-trash"></i></button></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <button type="button" class="btn btn-sm btn-outline-primary"
+                  hx-get="/api/empty_row/p07_unsafe/100"
+                  hx-target="#tbl-p07_unsafe"
+                  hx-swap="beforeend">
+            <i class="bi bi-plus-circle"></i> 添加一行
+          </button>
+
+          <hr class="my-3">
+          <button type="submit" form="reset-form-mem" class="btn btn-outline-warning btn-sm"
+                  onclick="return confirm('恢复「内存范围黑名单」为默认安全基线?\n仅此 tab 被覆盖, 其它 tab 不动.')">
+            <i class="bi bi-arrow-counterclockwise"></i> 恢复此 tab 为默认
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Routine 黑名单 -->
+    <div class="tab-pane fade" id="tab-routine">
+      <div class="card shadow-sm">
+        <div class="card-body">
+
+          <h6 class="text-muted small mb-3">绝对不启动的 routine (sub 0x01)</h6>
+          <table class="table table-sm mb-2">
+            <thead class="table-light">
+              <tr><th style="width:42%">Routine ID</th><th>含义</th><th class="text-end" style="width: 60px;"></th></tr>
+            </thead>
+            <tbody id="tbl-p09_no_start">
+              {% for r in (data.phase_09_routine.no_start or []) %}
+              <tr>
+                <td>
+                  <input type="text" list="dl-routine-blacklist" autocomplete="off"
+                         class="form-control form-control-sm font-monospace"
+                         name="p09_no_start__{{ loop.index0 }}__id" value="{{ r.id }}"
+                         placeholder="0xFF00 或自定义 routine ID">
+                </td>
+                <td><input type="text" class="form-control form-control-sm" name="p09_no_start__{{ loop.index0 }}__name" value="{{ r.name }}"></td>
+                <td class="text-end"><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove()"><i class="bi bi-trash"></i></button></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <button type="button" class="btn btn-sm btn-outline-primary"
+                  hx-get="/api/empty_row/p09_no_start/100"
+                  hx-target="#tbl-p09_no_start"
+                  hx-swap="beforeend">
+            <i class="bi bi-plus-circle"></i> 添加一行
+          </button>
+          <div class="form-text mt-2">
+            <i class="bi bi-info-circle"></i>
+            下拉为 ISO 14229 通用 routine. OEM 自定义 routine ID 直接输入 hex 即可.
+          </div>
+
+          <hr class="my-4">
+
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" name="p09_sub03_only"
+                   {% if data.phase_09_routine.sub_03_only_default %}checked{% endif %}>
+            <label class="form-check-label">默认仅探测 sub 0x03 (requestResults, 纯只读)</label>
+          </div>
+          <div class="form-text">推荐开启. 关闭后阶段 09 在 routine 黑名单外可尝试 sub 0x01 启动测试.</div>
+
+          <hr class="my-3">
+          <button type="submit" form="reset-form-routine" class="btn btn-outline-warning btn-sm"
+                  onclick="return confirm('恢复「Routine 黑名单」为默认安全基线?\n仅此 tab 被覆盖, 其它 tab 不动.')">
+            <i class="bi bi-arrow-counterclockwise"></i> 恢复此 tab 为默认
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SecAccess 约束 -->
+    <div class="tab-pane fade" id="tab-secacc">
+      <div class="card shadow-sm">
+        <div class="card-body">
+
+          <h6 class="text-muted small mb-3">SecAccess 总开关</h6>
+          <div class="form-check form-switch mb-2">
+            <input class="form-check-input" type="checkbox" name="send_key_allowed"
+                   {% if data.global.secaccess_send_key_allowed %}checked{% endif %}>
+            <label class="form-check-label">允许 SendKey (0x27 sub even level)</label>
+          </div>
+          <div class="form-text mb-3">默认关闭. 启用后阶段 04 才会发 SendKey, 可能触发 lockout</div>
+
+          <hr class="my-4">
+
+          <h6 class="text-muted small mb-3">SecAccess level 枚举配置</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <label class="form-label small">最大枚举数</label>
+              <input type="number" class="form-control" name="p04_max_attempts"
+                     value="{{ data.phase_04_secaccess.level_enum_max_attempts or 12 }}">
+              <div class="form-text">超过此次数即停止</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small">枚举间隔 (秒)</label>
+              <input type="number" class="form-control" name="p04_interval_sec"
+                     value="{{ data.phase_04_secaccess.level_enum_interval_seconds or 1 }}" min="0" max="60">
+              <div class="form-text">两次 RequestSeed 间至少等多久</div>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" name="p04_abort_lockout"
+                       {% if data.phase_04_secaccess.abort_on_lockout %}checked{% endif %}>
+                <label class="form-check-label small">检测到 lockout 立即停止</label>
+              </div>
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          <h6 class="text-muted small mb-3">单次测试最大时长 (分钟)</h6>
+          <input type="number" class="form-control form-control-sm" style="width: 200px;"
+                 name="max_duration" value="{{ data.global.max_test_duration_minutes or 60 }}" min="1" max="600">
+          <div class="form-text">所有阶段单次跑超过此时长会终止</div>
+
+          <hr class="my-3">
+          <button type="submit" form="reset-form-secacc" class="btn btn-outline-warning btn-sm"
+                  onclick="return confirm('恢复「SecAccess 约束」为默认安全基线?\n仅此 tab 被覆盖 (SendKey/枚举/lockout/最大时长), 其它 tab 不动.')">
+            <i class="bi bi-arrow-counterclockwise"></i> 恢复此 tab 为默认
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- 每 ECU 注意事项 -->
+    <div class="tab-pane fade" id="tab-perecu">
+      <div class="card shadow-sm">
+        <div class="card-body">
+
+          <h6 class="text-muted small mb-3">已知 ECU 特殊行为备忘</h6>
+          <p class="text-muted small">例: "0x77F 锁机 >3 小时不恢复, 谨慎尝试"</p>
+          <table class="table table-sm mb-2">
+            <thead class="table-light">
+              <tr><th>ECU (响应 ID)</th><th>备忘内容</th><th class="text-end" style="width: 60px;"></th></tr>
+            </thead>
+            <tbody id="tbl-per_ecu">
+              {% for r in per_ecu_list %}
+              <tr>
+                <td><input type="text" class="form-control form-control-sm font-monospace" name="per_ecu__{{ loop.index0 }}__ecu" value="{{ r.ecu }}"></td>
+                <td><input type="text" class="form-control form-control-sm" name="per_ecu__{{ loop.index0 }}__note" value="{{ r.note }}"></td>
+                <td class="text-end"><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove()"><i class="bi bi-trash"></i></button></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <button type="button" class="btn btn-sm btn-outline-primary"
+                  hx-get="/api/empty_row/per_ecu/100"
+                  hx-target="#tbl-per_ecu"
+                  hx-swap="beforeend">
+            <i class="bi bi-plus-circle"></i> 添加一行
+          </button>
+
+          <hr class="my-3">
+          <button type="submit" form="reset-form-perecu" class="btn btn-outline-warning btn-sm"
+                  onclick="return confirm('清空「ECU 注意事项」?\n仅此 tab 被覆盖, 其它 tab 不动.\n注: 默认基线里这部分是空的, 所以效果是全部清空.')">
+            <i class="bi bi-arrow-counterclockwise"></i> 恢复此 tab 为默认 (清空)
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="d-flex justify-content-end gap-2 mt-3">
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">取消</a>
+    <button type="submit" class="btn btn-primary">
+      <i class="bi bi-check-circle"></i> 保存红线配置
+    </button>
+  </div>
+
+</form>
+
+<!-- 6 个独立 reset form (每个 tab 内的"恢复"按钮通过 form="reset-form-X" 关联到这里) -->
+<form id="reset-form-sid"     method="post" action="{{ url_for('config_red_lines_reset', section='sid') }}"     style="display:none"></form>
+<form id="reset-form-did"     method="post" action="{{ url_for('config_red_lines_reset', section='did') }}"     style="display:none"></form>
+<form id="reset-form-routine" method="post" action="{{ url_for('config_red_lines_reset', section='routine') }}" style="display:none"></form>
+<form id="reset-form-mem"     method="post" action="{{ url_for('config_red_lines_reset', section='mem') }}"     style="display:none"></form>
+<form id="reset-form-secacc"  method="post" action="{{ url_for('config_red_lines_reset', section='secacc') }}"  style="display:none"></form>
+<form id="reset-form-perecu"  method="post" action="{{ url_for('config_red_lines_reset', section='perecu') }}"  style="display:none"></form>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+// tab name -> 友好显示名
+const TAB_NAMES = {
+  'tab-sid':     'SID 黑名单',
+  'tab-did':     'DID 黑名单',
+  'tab-routine': 'Routine 黑名单',
+  'tab-mem':     '内存范围黑名单',
+  'tab-secacc':  'SecAccess 约束',
+  'tab-perecu':  'ECU 注意事项',
+};
+
+// 根据 URL hash 激活对应 tab + 更新标题/面包屑
+function syncTabFromHash() {
+  const hash = (window.location.hash || '').replace('#', '');
+  if (!hash || !TAB_NAMES[hash]) return;
+  const trigger = document.querySelector(`a[data-bs-toggle="tab"][href="#${hash}"]`);
+  if (trigger) {
+    new bootstrap.Tab(trigger).show();
+  }
+}
+function updateActiveTitle(tabId) {
+  const name = TAB_NAMES[tabId];
+  if (!name) return;
+  const titleEl = document.getElementById('active-tab-title');
+  const crumbEl = document.getElementById('breadcrumb-tab-name');
+  if (titleEl) titleEl.textContent = name;
+  if (crumbEl) crumbEl.textContent = name;
+  document.title = '红线配置 - ' + name + ' - OBD Test ToolKit';
+}
+
+// 进页面时 + hash 改变时同步
+window.addEventListener('DOMContentLoaded', () => {
+  syncTabFromHash();
+  const initial = (window.location.hash || '#tab-sid').replace('#', '');
+  updateActiveTitle(initial);
+
+  // 监听 tab 切换, 顺便把 hash 也改了 (方便复制链接)
+  document.querySelectorAll('a[data-bs-toggle="tab"]').forEach(a => {
+    a.addEventListener('shown.bs.tab', (e) => {
+      const id = e.target.getAttribute('href').replace('#', '');
+      updateActiveTitle(id);
+      history.replaceState(null, '', '#' + id);
+    });
+  });
+});
+window.addEventListener('hashchange', syncTabFromHash);
+
+// 当用户从 datalist 选了 / 输入了一个匹配项, 自动覆盖同一行的 name 输入框
+document.addEventListener('input', function(e){
+  const inp = e.target;
+  if(!inp.matches('input[list]')) return;
+  const tr = inp.closest('tr');
+  if(!tr) return;
+  const dl = document.getElementById(inp.getAttribute('list'));
+  if(!dl) return;
+  const val = (inp.value || '').trim().toUpperCase();
+  const nameInput = tr.querySelector('input[name$=__name]');
+  if(!nameInput) return;
+  for(const opt of dl.options){
+    if((opt.value || '').toUpperCase() === val){
+      nameInput.value = opt.textContent;
+      return;
+    }
+  }
+});
+</script>
+{% endblock %}
