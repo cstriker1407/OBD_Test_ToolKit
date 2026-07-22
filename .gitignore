@@ -1,0 +1,131 @@
+# =============================================================================
+# OBD_Test_ToolKit — .gitignore
+# =============================================================================
+
+# ---- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+develop-eggs/
+downloads/
+lib64/
+parts/
+sdist/
+wheels/
+share/python-wheels/
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+.installed.cfg
+MANIFEST
+
+# ---- Virtualenvs ----------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# ---- Flask ----------------------------------------------------------------
+instance/
+.webassets-cache
+flask_session/
+
+# ---- Test / Coverage ------------------------------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+coverage.xml
+*.cover
+
+# ---- Type checkers / Linters ----------------------------------------------
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# ---- Runtime state (project-specific) -------------------------------------
+# 每个项目独立复制一份, runtime 生成的东西不进 git
+data/runs/
+data/hardware.json
+data/*.log
+data/tmp/
+
+# 情报库 JSON: 里面是真实车辆测试结果, 不进公共仓库.
+# 保留 intel/README* 类文档.
+intel/*.json
+!intel/README*
+!intel/*.example.json
+
+# TSMaster 日志: 里面是原始 CAN 帧 + 明文诊断数据, 绝对不进 git
+tsmaster/logs/
+tsmaster/backup/
+tsmaster/bin/
+tsmaster/conf/
+tsmaster/Logging/*.blf
+tsmaster/Logging/*.txt
+tsmaster/MPLibrary/Build/
+tsmaster/MiniProgram/Build/
+tsmaster/**/__pycache__/
+tsmaster/**/*.pyc
+
+# 生成的报告: 里面是真实车辆的漏洞发现 + ECU 清单 + tester 姓名,
+# 一律不进公共仓库. 只留 README* 类文档.
+# ⚠️ 不要开 `!reports/demo_*.html` 例外 —— 我们的 demo 报告实际上就是
+#    真车项目的一份导出, 不是无害的合成样本.
+reports/*.html
+reports/*.md
+reports/*.pdf
+reports/*.docx
+!reports/README*
+
+# TSMaster 布局 / 项目文件 (窗口位置、用户偏好), 无功能价值又占 diff
+tsmaster/lyt/
+tsmaster/*.lyt
+
+# 编辑器 / IDE 备份 (保险起见, 内层 .gitignore 已挡 *.~*)
+*.~*
+*.orig
+*.bak
+*.rej
+
+# ---- IDE / Editors --------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# ---- OS -------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ---- Docs build -----------------------------------------------------------
+docs/_build/
+site/
+
+# ---- Node (if any tooling shows up later) --------------------------------
+node_modules/

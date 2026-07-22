@@ -27,7 +27,7 @@ from uds_consts import UDS_SIDS, ROUTINE_BLACKLIST, CARDINAL_DIDS, sid_label
 from red_lines_defaults import DEFAULT_RED_LINES
 
 app = Flask(__name__)
-app.secret_key = "obd_test_toolkit_local_only"
+app.secret_key = os.environ.get("OBD_TOOLKIT_SECRET") or os.urandom(32).hex()
 
 
 # 当前版本 + 变更日志 (供 /about 页展示 + 导航栏版本徽章)
@@ -96,8 +96,12 @@ def read_intel(name):
     p = INTEL_DIR / f"{name}.json"
     if not p.exists():
         return None
-    with open(p, "r", encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with p.open(encoding="utf-8") as f:
+            return json.load(f)
+    except (json.JSONDecodeError, OSError) as e:
+        app.logger.warning(f"intel/{name}.json 损坏: {e}")
+        return None
 
 
 def write_intel(name, data):
@@ -105,6 +109,16 @@ def write_intel(name, data):
     p.parent.mkdir(parents=True, exist_ok=True)
     with open(p, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def _form_int(val, default):
+    """把表单字段安全转成 int, 空/非法值回退 default. 不给用户看 500."""
+    if val is None:
+        return default
+    try:
+        return int(str(val).strip())
+    except (ValueError, TypeError):
+        return default
 
 
 def intel_satisfied(intel_name):
@@ -181,14 +195,17 @@ def _intel_summary():
 
     # 诊断服务: 矩阵里 result == POS 的总数
     sm = read_intel("sid_matrix")
-    if sm and sm.get("matrix"):
-        n_pos = sum(
-            1
-            for ecu_data in sm["matrix"].values()
-            for sess_data in ecu_data.values()
-            for r in sess_data.values()
-            if r == "POS"
-        )
+    if isinstance(sm, dict) and isinstance(sm.get("matrix"), dict):
+        n_pos = 0
+        for ecu_data in sm["matrix"].values():
+            if not isinstance(ecu_data, dict):
+                continue
+            for sess_data in ecu_data.values():
+                if not isinstance(sess_data, dict):
+                    continue
+                for r in sess_data.values():
+                    if r == "POS":
+                        n_pos += 1
         rows.append(("已支持诊断服务", n_pos, "info-sid", "bi-grid-3x3", "success"))
     else:
         rows.append(("已支持诊断服务", None, "info-sid", "bi-grid-3x3", "success"))
@@ -440,8 +457,8 @@ def phase_parse_log(phase_id):
 
         flash(f"日志解析完成, 已更新业务数据", "success")
     except Exception as e:
-        import traceback
-        flash(f"解析失败: {e}\n{traceback.format_exc()}", "error")
+        app.logger.exception("parse failed")
+        flash(f"解析失败: {type(e).__name__}: {e}", "error")
 
     return redirect(url_for("phase_view", phase_id=phase_id))
 
@@ -461,8 +478,8 @@ def config_project():
         data["tester"] = request.form.get("tester", "").strip()
         data["vehicle_type_redacted"] = request.form.get("vehicle_type_redacted", "").strip()
         data["obd_interface"] = {
-            "baudrate_kbps": int(request.form.get("baudrate_kbps", 500)),
-            "channel": int(request.form.get("channel", 0))
+            "baudrate_kbps": _form_int(request.form.get("baudrate_kbps"), 500),
+            "channel": _form_int(request.form.get("channel"), 0)
         }
         data["notes"] = request.form.get("notes", "").strip()
         write_intel("project_meta", data)
@@ -556,13 +573,22 @@ def config_ecus_new():
             "resp_id": request.form.get("resp_id", "").strip().upper(),
             "req_id": request.form.get("req_id", "").strip().upper(),
             "padding": request.form.get("padding", "0x00").strip().upper(),
-            "p2_max_ms": int(request.form.get("p2_max_ms", 50)),
+            "p2_max_ms": _form_int(request.form.get("p2_max_ms"), 50),
             "addressing": request.form.get("addressing", "oem"),
             "identity": request.form.get("identity", "").strip(),
             "notes": request.form.get("notes", "").strip()
         }
         data["ecus"].append(new_ecu)
-        data["ecus"].sort(key=lambda e: int(e["resp_id"], 16) if e["resp_id"].startswith("0X") else 0)
+
+        def _ecu_sort_key(e):
+            try:
+                rid = (e.get("resp_id") or "").strip()
+                if rid.startswith("0X") or rid.startswith("0x"):
+                    return int(rid, 16)
+            except (ValueError, TypeError):
+                pass
+            return 0
+        data["ecus"].sort(key=_ecu_sort_key)
         _ecus_save(data)
         flash("ECU 已添加", "success")
         return redirect(url_for("config_ecus"))
@@ -579,7 +605,7 @@ def config_ecus_edit(index):
         ecu["resp_id"] = request.form.get("resp_id", "").strip().upper()
         ecu["req_id"] = request.form.get("req_id", "").strip().upper()
         ecu["padding"] = request.form.get("padding", "0x00").strip().upper()
-        ecu["p2_max_ms"] = int(request.form.get("p2_max_ms", 50))
+        ecu["p2_max_ms"] = _form_int(request.form.get("p2_max_ms"), 50)
         ecu["addressing"] = request.form.get("addressing", "oem")
         ecu["identity"] = request.form.get("identity", "").strip()
         ecu["notes"] = request.form.get("notes", "").strip()
@@ -612,13 +638,13 @@ def config_red_lines():
         data["global"] = {
             "sids_never_test": _parse_list_field(request.form, "sids_never_test", ["sid", "name", "reason"]),
             "secaccess_send_key_allowed": request.form.get("send_key_allowed") == "on",
-            "max_test_duration_minutes": int(request.form.get("max_duration", 60))
+            "max_test_duration_minutes": _form_int(request.form.get("max_duration"), 60)
         }
 
         # Phase 04 SecAccess
         data["phase_04_secaccess"] = {
-            "level_enum_max_attempts": int(request.form.get("p04_max_attempts", 12)),
-            "level_enum_interval_seconds": int(request.form.get("p04_interval_sec", 1)),
+            "level_enum_max_attempts": _form_int(request.form.get("p04_max_attempts"), 12),
+            "level_enum_interval_seconds": _form_int(request.form.get("p04_interval_sec"), 1),
             "abort_on_lockout": request.form.get("p04_abort_lockout") == "on"
         }
 
@@ -852,8 +878,8 @@ def report_generate():
             f.write(rendered)
         flash(f"HTML 报告已生成: {out_path.name}", "success")
     except Exception as e:
-        import traceback
-        flash(f"生成失败: {e}\n{traceback.format_exc()}", "error")
+        app.logger.exception("parse failed")
+        flash(f"解析失败: {type(e).__name__}: {e}", "error")
     return redirect(url_for("report_view"))
 
 
@@ -874,6 +900,51 @@ def report_download():
         mimetype="text/html; charset=utf-8",
         headers={"Content-Disposition": f'attachment; filename="{stem}.html"'}
     )
+
+
+@app.route("/report/clear", methods=["POST"])
+def report_clear():
+    """清空所有 phase 输出 (intel/*.json) 使报告归零. 保留 project_meta / red_lines / ecus
+    (操作员配置). 对应 OBD_Hacker 的同名端点."""
+    # phase 输出 intel (12 phase + _phase_status + sid_matrix, 不含配置类)
+    preserved = {"project_meta", "red_lines", "ecus"}
+    cleared = []
+    for name in list(INTEL_LABELS.keys()):
+        if name in preserved:
+            continue
+        f = INTEL_DIR / f"{name}.json"
+        if f.exists():
+            try:
+                f.unlink()
+                cleared.append(f"{name}.json")
+            except Exception as e:
+                app.logger.warning(f"清空 {name}.json 失败: {e}")
+    # _phase_status 也一并清 (让首页/信息页的完成度重置)
+    ps = INTEL_DIR / "_phase_status.json"
+    if ps.exists():
+        try:
+            ps.unlink()
+            cleared.append("_phase_status.json")
+        except Exception:
+            pass
+    flash(f"已清空 phase 输出: {', '.join(cleared) if cleared else '(无内容需清空)'}. "
+          f"项目信息 / ECU 清单 / 红线配置 保留.", "success")
+    return redirect(url_for("report_view"))
+
+
+@app.route("/report/clear_archive", methods=["POST"])
+def report_clear_archive():
+    """清空 reports/ 目录下的历史 HTML 报告归档 (不动 intel)."""
+    cleared = 0
+    if REPORTS_DIR.exists():
+        for p in REPORTS_DIR.glob("*.html"):
+            try:
+                p.unlink()
+                cleared += 1
+            except Exception as e:
+                app.logger.warning(f"删除 {p.name} 失败: {e}")
+    flash(f"已清空 reports/ 目录: 删除 {cleared} 份历史 HTML 报告.", "success")
+    return redirect(url_for("report_view"))
 
 
 @app.route("/reports/<path:filename>")
@@ -906,4 +977,4 @@ if __name__ == "__main__":
     print(f"启动 http://localhost:8081 ...")
     for d in [INTEL_DIR, GENERATED_HEADER.parent, LOGS_DIR, REPORTS_DIR]:
         d.mkdir(parents=True, exist_ok=True)
-    app.run(host="127.0.0.1", port=8081, debug=True)
+    app.run(host="127.0.0.1", port=8081, debug=os.environ.get("OBD_TOOLKIT_DEBUG") == "1")

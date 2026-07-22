@@ -6,7 +6,36 @@
 ★ 同一个 .h 文件被全部 12 个 phase 脚本共用 — 因为脚本要的数据
   (ECU 列表 / 红线) 跨 phase 完全一致, 单文件管理最省事.
 """
+import logging
 from datetime import datetime
+
+
+_log = logging.getLogger(__name__)
+
+
+def _c_escape(s):
+    """把任意字符串转义为可安全嵌入 C 字符串字面量的形式."""
+    s = str(s)
+    out = []
+    for ch in s:
+        if ch == "\\":
+            out.append("\\\\")
+        elif ch == '"':
+            out.append('\\"')
+        elif ord(ch) < 0x20 or ord(ch) == 0x7F:
+            out.append(f"\\x{ord(ch):02x}")
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def _c_hex_or_zero(s, name):
+    """把 hex 字符串 (如 '0x7E8') 解析成 int, 失败则告警并回退 0."""
+    try:
+        return int(str(s).strip(), 16)
+    except (ValueError, TypeError):
+        _log.warning(f"invalid hex {s!r} for {name}, using 0")
+        return 0
 
 
 HEADER_PREAMBLE = """// =============================================================================
@@ -64,11 +93,11 @@ def generate(phase, intel_data):
         lines.append(f"#define N_ECUS  {len(ecus_list)}\n")
         lines.append("static const ecu_def_t g_ecus_list[] = {\n")
         for e in ecus_list:
-            resp = e.get("resp_id", "0x000")
-            req = e.get("req_id", "0x000")
-            padding = e.get("padding", "0x00")
-            identity = e.get("identity", "").replace('"', '\\"')
-            lines.append(f'    {{ {resp}, {req}, {padding}, "{identity}" }},\n')
+            resp = _c_hex_or_zero(e.get("resp_id", "0x000"), "resp_id")
+            req = _c_hex_or_zero(e.get("req_id", "0x000"), "req_id")
+            padding = _c_hex_or_zero(e.get("padding", "0x00"), "padding")
+            identity = _c_escape(e.get("identity", ""))
+            lines.append(f'    {{ 0x{resp:X}, 0x{req:X}, 0x{padding:X}, "{identity}" }},\n')
         lines.append("};\n\n")
     else:
         lines.append("// (intel/ecus.json 空, 给占位避免空数组)\n")

@@ -107,7 +107,7 @@ def evaluate(intel):
         direct = gw_data.get("direct_pos_count", 0)
         if direct > bcast + 3:
             add_finding(
-                "11", "网关访问控制试验",
+                "03", "网关访问控制试验",
                 "high",
                 f"{gw_ecu} 网关隔离仅过滤广播请求, 直接寻址可绕过",
                 f"{gw_ecu} 通过广播暴露 {bcast} 个 DID, 通过直接寻址暴露 {direct} 个. "
@@ -226,12 +226,12 @@ def evaluate(intel):
     # Phase 07: DID 写入
     # ========================================================================
     dw = (intel.get("did_write") or {}).get("summary", {})
-    if dw.get("total_writes", 0) > 0 and dw.get("all_protected"):
+    if dw.get("total_write_attempts", 0) > 0 and dw.get("all_protected"):
         add_finding(
             "07", "DID 写入防护试验",
             "good",
             "DID 写入防御机制完整",
-            f"已测 {dw['total_writes']} 个 (ECU × DID) 组合, 全部被认证拒绝.",
+            f"已测 {dw['total_write_attempts']} 个 (ECU × DID) 组合, 全部被认证拒绝.",
             "防御策略合理.",
             "保持现有防御策略."
         )

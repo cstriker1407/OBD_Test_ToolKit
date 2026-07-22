@@ -166,7 +166,7 @@
       <li><a href="#detailed-findings">详细发现</a>
         <ol>
         {% for v in verdicts %}
-          <li><a href="#verdict-{{ v.phase }}">{{ v.test_item }}</a></li>
+          <li><a href="#verdict-{{ v.test_item_id }}">{{ v.test_item }}</a></li>
         {% endfor %}
         </ol>
       </li>
@@ -294,7 +294,7 @@
     </p>
 
     {% for v in verdicts %}
-    <div class="verdict-item" id="verdict-{{ v.phase }}">
+    <div class="verdict-item" id="verdict-{{ v.test_item_id }}">
       <h3>4.{{ loop.index }} {{ v.test_item }}</h3>
       <p>
         <strong>判定: </strong>

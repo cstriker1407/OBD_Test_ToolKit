@@ -48,12 +48,19 @@
           <i class="bi bi-archive"></i> 生成并归档到 reports/
         </button>
       </form>
+      <form method="post" action="{{ url_for('report_clear') }}" style="display:inline; margin-left:auto"
+            onsubmit="return confirm('清空所有 phase 输出数据 (intel/*.json), 报告将回到初始状态.\n\n项目信息 / ECU 清单 / 红线配置 保留.\n历史归档报告 (reports/) 不受影响.');">
+        <button type="submit" class="btn btn-outline-danger">
+          <i class="bi bi-eraser"></i> 清空所有测试数据
+        </button>
+      </form>
     </div>
     <div class="small text-muted mt-2">
       <i class="bi bi-info-circle"></i>
       <strong>预览</strong>直接在浏览器打开 (不落盘) ·
       <strong>下载</strong>把当前状态存为 <code>项目ID_时间戳.html</code> ·
-      <strong>归档</strong>写到 <code>reports/</code> 目录, 见下方历史列表
+      <strong>归档</strong>写到 <code>reports/</code> 目录, 见下方历史列表 ·
+      <strong class="text-danger">清空</strong>删除全部 phase 输出让报告归零 (保留操作员配置)
     </div>
   </div>
 </div>
@@ -145,8 +152,14 @@
 {# 历史报告文件 #}
 {% if reports %}
 <div class="card shadow-sm">
-  <div class="card-header bg-white">
+  <div class="card-header bg-white d-flex justify-content-between align-items-center">
     <h6 class="mb-0"><i class="bi bi-archive text-primary"></i> 历史报告 ({{ reports|length }})</h6>
+    <form method="post" action="{{ url_for('report_clear_archive') }}" class="mb-0"
+          onsubmit="return confirm('删除 reports/ 目录下所有 {{ reports|length }} 份历史 HTML 报告?\n\n此操作不可恢复.');">
+      <button type="submit" class="btn btn-sm btn-outline-danger">
+        <i class="bi bi-trash"></i> 清空历史归档
+      </button>
+    </form>
   </div>
   <div class="card-body p-0">
     <table class="table mb-0">
